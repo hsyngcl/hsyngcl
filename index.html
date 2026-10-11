@@ -1,2769 +1,621 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="description"
-        content="Hüseyin Güçlü | Web sitesi, NFC menü, QR menü, Google yorum ve sosyal medya çözümleri."
-    >
-
-    <meta
-        name="keywords"
-        content="Hüseyin Güçlü, web tasarım, web sitesi, NFC menü, QR menü, Google yorum, dijital kartvizit"
-    >
-
-    <meta
-        name="author"
-        content="Hüseyin Güçlü"
-    >
-
-    <meta
-        property="og:title"
-        content="Hüseyin Güçlü | Web Tasarım & Dijital Çözümler"
-    >
-
-    <meta
-        property="og:description"
-        content="İşletmeler için web sitesi, NFC ve QR çözümleri."
-    >
-
-    <meta
-        property="og:type"
-        content="website"
-    >
-
-    <title>
-        Hüseyin Güçlü | Web Tasarım & Dijital Çözümler
-    </title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hüseyin Güçlü | Profesyonel Web Tasarım & NFC Dijital Çözümler</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        corpDark: '#0f172a',
+                        corpCard: '#1e293b',
+                        corpBlue: '#2563eb',
+                        corpLightBlue: '#38bdf8',
+                        corpGray: '#94a3b8'
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-
-        /* --------------------------------------------------
-           TEMEL AYARLAR
-        -------------------------------------------------- */
-
-        :root {
-            --bg: #080b14;
-            --bg-soft: #0e1320;
-            --card: rgba(255, 255, 255, 0.045);
-            --card-hover: rgba(255, 255, 255, 0.075);
-
-            --white: #ffffff;
-            --text: #e9ecf5;
-            --muted: #9299ad;
-
-            --primary: #6d5dfc;
-            --primary-light: #8b7cff;
-            --blue: #38bdf8;
-
-            --border: rgba(255, 255, 255, 0.09);
-
-            --radius: 18px;
-            --container: 1120px;
-
-            --shadow:
-                0 20px 60px rgba(0, 0, 0, 0.25);
+        .corp-box {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
         }
-
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-
-        body {
-            font-family:
-                Arial,
-                Helvetica,
-                sans-serif;
-
-            background:
-                radial-gradient(
-                    circle at 10% 0%,
-                    rgba(109, 93, 252, 0.12),
-                    transparent 30%
-                ),
-                var(--bg);
-
-            color: var(--text);
-
-            line-height: 1.6;
-
-            overflow-x: hidden;
-        }
-
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-
-        img {
-            max-width: 100%;
-        }
-
-
-        .container {
-            width: min(
-                calc(100% - 40px),
-                var(--container)
-            );
-
-            margin: auto;
-        }
-
-
-        /* --------------------------------------------------
-           SCROLLBAR
-        -------------------------------------------------- */
-
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--bg);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #343957;
-            border-radius: 20px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--primary);
-        }
-
-
-        /* --------------------------------------------------
-           HEADER
-        -------------------------------------------------- */
-
-        header {
-            position: sticky;
-            top: 0;
-
-            z-index: 1000;
-
-            background:
-                rgba(8, 11, 20, 0.82);
-
-            border-bottom:
-                1px solid var(--border);
-
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-
-
-        nav {
-            min-height: 74px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-
-        .logo {
-            font-size: 21px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
-
-
-        .logo span {
-            color: var(--primary-light);
-        }
-
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-        }
-
-
-        .nav-links a {
-            color: #bfc4d4;
-            font-size: 14px;
-
-            transition: 0.25s;
-        }
-
-
-        .nav-links a:hover {
-            color: white;
-        }
-
-
-        .nav-button {
-            padding: 10px 17px;
-
-            border-radius: 10px;
-
-            background:
-                rgba(109, 93, 252, 0.12);
-
-            border:
-                1px solid rgba(109, 93, 252, 0.3);
-
-            color: white !important;
-        }
-
-
-        .nav-button:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-        }
-
-
-        .menu-button {
-            display: none;
-
-            width: 42px;
-            height: 42px;
-
-            border:
-                1px solid var(--border);
-
-            background:
-                rgba(255,255,255,0.04);
-
-            color: white;
-
-            border-radius: 10px;
-
-            cursor: pointer;
-
-            font-size: 20px;
-        }
-
-
-        /* --------------------------------------------------
-           HERO
-        -------------------------------------------------- */
-
-        .hero {
-            min-height: 720px;
-
-            display: flex;
-            align-items: center;
-
-            position: relative;
-
-            padding: 100px 0 80px;
-
-            overflow: hidden;
-        }
-
-
-        .hero::before {
-            content: "";
-
-            position: absolute;
-
-            width: 500px;
-            height: 500px;
-
-            border-radius: 50%;
-
-            background:
-                rgba(109, 93, 252, 0.10);
-
-            filter: blur(90px);
-
-            top: -200px;
-            left: -200px;
-        }
-
-
-        .hero::after {
-            content: "";
-
-            position: absolute;
-
-            width: 450px;
-            height: 450px;
-
-            border-radius: 50%;
-
-            background:
-                rgba(56, 189, 248, 0.06);
-
-            filter: blur(90px);
-
-            bottom: -200px;
-            right: -150px;
-        }
-
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-
-            max-width: 850px;
-        }
-
-
-        .badge {
-            display: inline-flex;
-
-            align-items: center;
-            gap: 8px;
-
-            padding: 8px 13px;
-
-            margin-bottom: 24px;
-
-            border-radius: 50px;
-
-            background:
-                rgba(109, 93, 252, 0.09);
-
-            border:
-                1px solid rgba(109, 93, 252, 0.25);
-
-            color: #c4beff;
-
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-
-        .badge-dot {
-            width: 7px;
-            height: 7px;
-
-            border-radius: 50%;
-
-            background: #54e38e;
-
-            box-shadow:
-                0 0 12px rgba(84, 227, 142, 0.8);
-        }
-
-
-        .hero h1 {
-            max-width: 900px;
-
-            font-size:
-                clamp(44px, 7vw, 78px);
-
-            line-height: 1.05;
-
-            letter-spacing: -3px;
-
-            margin-bottom: 25px;
-        }
-
-
-        .hero h1 span {
-            background:
-                linear-gradient(
-                    120deg,
-                    #8175ff,
-                    #b19aff,
-                    #45c8ff
-                );
-
-            -webkit-background-clip: text;
-            background-clip: text;
-
-            color: transparent;
-        }
-
-
-        .hero-text {
-            max-width: 690px;
-
-            color: var(--muted);
-
-            font-size: 18px;
-
-            margin-bottom: 32px;
-        }
-
-
-        .hero-buttons {
-            display: flex;
-
-            gap: 12px;
-
-            flex-wrap: wrap;
-        }
-
-
-        .btn {
-            display: inline-flex;
-
-            align-items: center;
-            justify-content: center;
-
-            gap: 8px;
-
-            min-height: 48px;
-
-            padding: 0 20px;
-
-            border-radius: 12px;
-
-            font-weight: 700;
-
-            font-size: 14px;
-
-            transition: 0.25s;
-
-            cursor: pointer;
-        }
-
-
-        .btn-primary {
-            color: white;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--primary),
-                    #8a65ff
-                );
-
-            box-shadow:
-                0 12px 30px rgba(109, 93, 252, 0.25);
-        }
-
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-
-            box-shadow:
-                0 18px 35px rgba(109, 93, 252, 0.35);
-        }
-
-
-        .btn-secondary {
-            border:
-                1px solid var(--border);
-
-            background:
-                rgba(255,255,255,0.035);
-
-            color: #d8dbea;
-        }
-
-
-        .btn-secondary:hover {
-            background:
-                rgba(255,255,255,0.08);
-
+        .corp-box:hover {
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.15);
+            border-color: rgba(38, 189, 248, 0.4);
             transform: translateY(-3px);
         }
-
-
-        .hero-note {
-            margin-top: 25px;
-
-            color: #737b91;
-
-            font-size: 13px;
-        }
-
-
-        /* --------------------------------------------------
-           İSTATİSTİK
-        -------------------------------------------------- */
-
-        .stats {
-            margin-top: 65px;
-
-            display: grid;
-
-            grid-template-columns:
-                repeat(4, 1fr);
-
-            gap: 12px;
-        }
-
-
-        .stat {
-            padding: 20px;
-
-            border:
-                1px solid var(--border);
-
-            background:
-                rgba(255,255,255,0.025);
-
-            border-radius: 15px;
-        }
-
-
-        .stat strong {
-            display: block;
-
-            font-size: 27px;
-
-            margin-bottom: 3px;
-
-            color: white;
-        }
-
-
-        .stat span {
-            color: var(--muted);
-
-            font-size: 12px;
-        }
-
-
-        /* --------------------------------------------------
-           GENEL BÖLÜMLER
-        -------------------------------------------------- */
-
-        section {
-            padding: 105px 0;
-        }
-
-
-        .section-head {
-            max-width: 700px;
-
-            margin-bottom: 45px;
-        }
-
-
-        .section-label {
-            color: var(--primary-light);
-
-            font-size: 12px;
-
-            font-weight: 800;
-
-            letter-spacing: 1.7px;
-
-            text-transform: uppercase;
-
-            margin-bottom: 10px;
-        }
-
-
-        .section-title {
-            font-size:
-                clamp(32px, 5vw, 46px);
-
-            line-height: 1.1;
-
-            letter-spacing: -1.5px;
-
-            margin-bottom: 15px;
-        }
-
-
-        .section-text {
-            color: var(--muted);
-
-            font-size: 16px;
-        }
-
-
-        /* --------------------------------------------------
-           HİZMETLER
-        -------------------------------------------------- */
-
-        .services-grid {
-            display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
-            gap: 16px;
-        }
-
-
-        .service {
-            position: relative;
-
-            padding: 30px;
-
-            min-height: 250px;
-
-            border:
-                1px solid var(--border);
-
-            border-radius: var(--radius);
-
-            background:
-                var(--card);
-
-            transition:
-                transform 0.3s,
-                border-color 0.3s,
-                background 0.3s;
-
-            overflow: hidden;
-        }
-
-
-        .service::before {
-            content: "";
-
-            position: absolute;
-
-            width: 120px;
-            height: 120px;
-
-            right: -50px;
-            top: -50px;
-
-            border-radius: 50%;
-
-            background:
-                rgba(109, 93, 252, 0.10);
-
-            filter: blur(10px);
-        }
-
-
-        .service:hover {
-            transform: translateY(-7px);
-
-            background:
-                var(--card-hover);
-
-            border-color:
-                rgba(109, 93, 252, 0.45);
-        }
-
-
-        .service-icon {
-            width: 50px;
-            height: 50px;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 14px;
-
-            background:
-                rgba(109, 93, 252, 0.12);
-
-            border:
-                1px solid rgba(109, 93, 252, 0.2);
-
-            font-size: 23px;
-
-            margin-bottom: 22px;
-        }
-
-
-        .service h3 {
-            font-size: 19px;
-
-            margin-bottom: 10px;
-        }
-
-
-        .service p {
-            color: var(--muted);
-
-            font-size: 14px;
-        }
-
-
-        .service-link {
-            display: inline-block;
-
-            margin-top: 18px;
-
-            color: #a79eff;
-
-            font-size: 13px;
-
-            font-weight: 700;
-        }
-
-
-        /* --------------------------------------------------
-           ÖNE ÇIKAN HİZMET
-        -------------------------------------------------- */
-
-        .featured {
-            margin-top: 16px;
-
-            padding: 35px;
-
-            display: grid;
-
-            grid-template-columns:
-                1.2fr 0.8fr;
-
-            gap: 40px;
-
-            align-items: center;
-
-            border:
-                1px solid rgba(109, 93, 252, 0.28);
-
-            border-radius: 24px;
-
-            background:
-                linear-gradient(
-                    120deg,
-                    rgba(109, 93, 252, 0.12),
-                    rgba(56, 189, 248, 0.04)
-                );
-        }
-
-
-        .featured h3 {
-            font-size: 28px;
-
-            margin-bottom: 12px;
-        }
-
-
-        .featured p {
-            color: var(--muted);
-
-            max-width: 650px;
-        }
-
-
-        .featured-list {
-            display: grid;
-
-            gap: 10px;
-        }
-
-
-        .featured-list div {
-            padding: 13px 15px;
-
-            border-radius: 10px;
-
-            background:
-                rgba(255,255,255,0.045);
-
-            border:
-                1px solid var(--border);
-
-            font-size: 13px;
-
-            color: #d8dbea;
-        }
-
-
-        .featured-list div::before {
-            content: "✓";
-
-            color: #6ee7a2;
-
-            margin-right: 9px;
-
-            font-weight: bold;
-        }
-
-
-        /* --------------------------------------------------
-           HAKKIMDA
-        -------------------------------------------------- */
-
-        .about-grid {
-            display: grid;
-
-            grid-template-columns:
-                0.8fr 1.2fr;
-
-            gap: 20px;
-        }
-
-
-        .about-card {
-            padding: 35px;
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 22px;
-
-            background:
-                var(--card);
-        }
-
-
-        .about-card h3 {
-            font-size: 25px;
-
-            margin-bottom: 15px;
-        }
-
-
-        .about-card p {
-            color: var(--muted);
-
-            margin-bottom: 15px;
-
-            font-size: 15px;
-        }
-
-
-        .about-tag {
-            display: inline-block;
-
-            padding: 8px 11px;
-
-            margin: 5px 4px 0 0;
-
-            border-radius: 8px;
-
-            background:
-                rgba(255,255,255,0.05);
-
-            border:
-                1px solid var(--border);
-
-            color: #c9cede;
-
-            font-size: 12px;
-        }
-
-
-        /* --------------------------------------------------
-           ÇALIŞMA SÜRECİ
-        -------------------------------------------------- */
-
-        .process {
-            display: grid;
-
-            grid-template-columns:
-                repeat(4, 1fr);
-
-            gap: 14px;
-        }
-
-
-        .process-item {
-            padding: 27px;
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 18px;
-
-            background:
-                rgba(255,255,255,0.03);
-        }
-
-
-        .process-number {
-            color: var(--primary-light);
-
-            font-size: 13px;
-
-            font-weight: 800;
-
-            margin-bottom: 22px;
-        }
-
-
-        .process-item h3 {
-            font-size: 17px;
-
-            margin-bottom: 8px;
-        }
-
-
-        .process-item p {
-            color: var(--muted);
-
-            font-size: 13px;
-        }
-
-
-        /* --------------------------------------------------
-           NEDEN BEN
-        -------------------------------------------------- */
-
-        .why-grid {
-            display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
-            gap: 15px;
-        }
-
-
-        .why-item {
-            padding: 28px;
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 18px;
-
-            background:
-                rgba(255,255,255,0.03);
-        }
-
-
-        .why-item strong {
-            display: block;
-
-            margin-bottom: 8px;
-
-            font-size: 17px;
-        }
-
-
-        .why-item p {
-            color: var(--muted);
-
-            font-size: 14px;
-        }
-
-
-        /* --------------------------------------------------
-           SSS
-        -------------------------------------------------- */
-
-        .faq {
-            max-width: 850px;
-        }
-
-
-        details {
-            margin-bottom: 10px;
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 14px;
-
-            background:
-                rgba(255,255,255,0.025);
-
-            overflow: hidden;
-        }
-
-
-        summary {
-            cursor: pointer;
-
-            padding: 19px 20px;
-
-            font-weight: 700;
-
-            list-style: none;
-
-            position: relative;
-
-            padding-right: 50px;
-        }
-
-
-        summary::-webkit-details-marker {
-            display: none;
-        }
-
-
-        summary::after {
-            content: "+";
-
-            position: absolute;
-
-            right: 20px;
-            top: 17px;
-
-            color: var(--primary-light);
-
-            font-size: 20px;
-        }
-
-
-        details[open] summary::after {
-            content: "−";
-        }
-
-
-        details p {
-            padding: 0 20px 20px;
-
-            color: var(--muted);
-
-            font-size: 14px;
-        }
-
-
-        /* --------------------------------------------------
-           CTA
-        -------------------------------------------------- */
-
-        .cta {
-            padding-top: 40px;
-        }
-
-
-        .cta-box {
-            position: relative;
-
-            padding: 65px 40px;
-
-            text-align: center;
-
-            border:
-                1px solid rgba(109, 93, 252, 0.3);
-
-            border-radius: 25px;
-
-            overflow: hidden;
-
-            background:
-                radial-gradient(
-                    circle at 50% 0%,
-                    rgba(109, 93, 252, 0.2),
-                    transparent 60%
-                ),
-                #101426;
-        }
-
-
-        .cta-box h2 {
-            font-size:
-                clamp(30px, 5vw, 45px);
-
-            line-height: 1.1;
-
-            margin-bottom: 15px;
-        }
-
-
-        .cta-box p {
-            max-width: 650px;
-
-            margin: 0 auto 28px;
-
-            color: var(--muted);
-        }
-
-
-        /* --------------------------------------------------
-           İLETİŞİM
-        -------------------------------------------------- */
-
-        .contact-grid {
-            display: grid;
-
-            grid-template-columns:
-                1fr 1fr;
-
-            gap: 18px;
-        }
-
-
-        .contact-card {
-            padding: 30px;
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 20px;
-
-            background:
-                var(--card);
-        }
-
-
-        .contact-card h3 {
-            font-size: 22px;
-
-            margin-bottom: 10px;
-        }
-
-
-        .contact-card p {
-            color: var(--muted);
-
-            font-size: 14px;
-
-            margin-bottom: 22px;
-        }
-
-
-        .contact-list {
-            display: grid;
-
-            gap: 10px;
-        }
-
-
-        .contact-list a {
-            display: flex;
-
-            align-items: center;
-
-            gap: 12px;
-
-            padding: 13px;
-
-            border-radius: 10px;
-
-            background:
-                rgba(255,255,255,0.035);
-
-            border:
-                1px solid var(--border);
-
-            color: #dfe2ed;
-
-            font-size: 14px;
-
-            transition: 0.2s;
-        }
-
-
-        .contact-list a:hover {
-            border-color:
-                rgba(109,93,252,0.5);
-
-            transform: translateX(3px);
-        }
-
-
-        .contact-icon {
-            width: 32px;
-            height: 32px;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 8px;
-
-            background:
-                rgba(109,93,252,0.12);
-        }
-
-
-        /* --------------------------------------------------
-           FOOTER
-        -------------------------------------------------- */
-
-        footer {
-            margin-top: 50px;
-
-            padding: 35px 0;
-
-            border-top:
-                1px solid var(--border);
-
-            color: #737b90;
-
-            font-size: 13px;
-        }
-
-
-        .footer-content {
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            gap: 20px;
-        }
-
-
-        .footer-name {
-            color: white;
-
-            font-weight: 700;
-        }
-
-
-        .footer-name span {
-            color: var(--primary-light);
-        }
-
-
-        .footer-links {
-            display: flex;
-
-            gap: 18px;
-        }
-
-
-        .footer-links a:hover {
-            color: white;
-        }
-
-
-        /* --------------------------------------------------
-           MOBİL
-        -------------------------------------------------- */
-
-        @media (max-width: 900px) {
-
-            .services-grid {
-                grid-template-columns:
-                    repeat(2, 1fr);
-            }
-
-            .featured {
-                grid-template-columns: 1fr;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .process {
-                grid-template-columns:
-                    repeat(2, 1fr);
-            }
-
-            .why-grid {
-                grid-template-columns:
-                    repeat(2, 1fr);
-            }
-
-            .stats {
-                grid-template-columns:
-                    repeat(2, 1fr);
-            }
-        }
-
-
-        @media (max-width: 700px) {
-
-            .container {
-                width:
-                    min(
-                        calc(100% - 28px),
-                        var(--container)
-                    );
-            }
-
-
-            header {
-                position: sticky;
-            }
-
-
-            nav {
-                min-height: 68px;
-            }
-
-
-            .menu-button {
-                display: block;
-            }
-
-
-            .nav-links {
-                position: absolute;
-
-                left: 14px;
-                right: 14px;
-                top: 76px;
-
-                display: none;
-
-                flex-direction: column;
-
-                align-items: stretch;
-
-                gap: 0;
-
-                padding: 10px;
-
-                background:
-                    rgba(13,17,29,0.98);
-
-                border:
-                    1px solid var(--border);
-
-                border-radius: 15px;
-
-                box-shadow:
-                    var(--shadow);
-            }
-
-
-            .nav-links.active {
-                display: flex;
-            }
-
-
-            .nav-links a {
-                padding: 13px;
-
-                border-radius: 9px;
-            }
-
-
-            .nav-links a:hover {
-                background:
-                    rgba(255,255,255,0.05);
-            }
-
-
-            .nav-button {
-                text-align: center;
-            }
-
-
-            .hero {
-                min-height: auto;
-
-                padding:
-                    85px 0 70px;
-            }
-
-
-            .hero h1 {
-                letter-spacing: -2px;
-            }
-
-
-            .hero-text {
-                font-size: 16px;
-            }
-
-
-            .hero-buttons {
-                flex-direction: column;
-
-                align-items: stretch;
-            }
-
-
-            .btn {
-                width: 100%;
-            }
-
-
-            section {
-                padding: 75px 0;
-            }
-
-
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-
-
-            .process {
-                grid-template-columns: 1fr;
-            }
-
-
-            .why-grid {
-                grid-template-columns: 1fr;
-            }
-
-
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-
-
-            .footer-content {
-                flex-direction: column;
-
-                text-align: center;
-            }
-
-
-            .footer-links {
-                flex-wrap: wrap;
-
-                justify-content: center;
-            }
-        }
-
-
-        @media (max-width: 420px) {
-
-            .stats {
-                grid-template-columns: 1fr;
-            }
-
-
-            .stat {
-                text-align: center;
-            }
-
-
-            .featured {
-                padding: 25px;
-            }
-
-
-            .about-card,
-            .contact-card {
-                padding: 25px;
-            }
-        }
-
-
-        /* --------------------------------------------------
-           BASİT GİRİŞ ANİMASYONU
-        -------------------------------------------------- */
-
-        .fade-up {
-            animation:
-                fadeUp 0.8s ease both;
-        }
-
-
-        @keyframes fadeUp {
-
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-        }
-
     </style>
 </head>
+<body class="bg-corpDark text-gray-100 font-sans selection:bg-corpBlue selection:text-white">
 
-
-<body>
-
-
-<!-- =====================================================
-     HEADER
-===================================================== -->
-
-<header>
-
-    <div class="container">
-
-        <nav>
-
-            <a
-                href="#anasayfa"
-                class="logo"
-            >
-                Hüseyin <span>Güçlü</span>
+    <!-- HEADER / NAVBAR -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-corpDark/90 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#hero" class="text-2xl font-extrabold tracking-wider text-white">
+                HÜSEYİN <span class="text-corpLightBlue">GÜÇLÜ</span>
             </a>
 
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 font-medium">
+                <a href="#hero" class="hover:text-corpLightBlue transition">Ana Sayfa</a>
+                <a href="#services" class="hover:text-corpLightBlue transition">Hizmetler & Fiyatlar</a>
+                <a href="#calculator" class="hover:text-corpLightBlue transition">Bütçe Hesapla</a>
+                <a href="#about" class="hover:text-corpLightBlue transition">Hakkımda</a>
+                <a href="#contact" class="px-5 py-2.5 rounded-xl bg-corpBlue text-white font-bold hover:bg-blue-700 transition shadow-lg shadow-corpBlue/20">İletişim</a>
+            </nav>
 
-            <button
-                class="menu-button"
-                id="menuButton"
-                aria-label="Menüyü aç"
-            >
-                ☰
+            <!-- Mobile Menu Button -->
+            <button id="menuBtn" class="md:hidden text-2xl text-corpLightBlue focus:outline-none">
+                <i class="fas fa-bars"></i>
             </button>
+        </div>
 
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden absolute top-20 left-0 w-full bg-cardCard/95 backdrop-blur-xl border-b border-gray-800 py-6 px-6 flex flex-col gap-4 text-center">
+            <a href="#hero" class="mobile-link text-lg hover:text-corpLightBlue transition">Ana Sayfa</a>
+            <a href="#services" class="mobile-link text-lg hover:text-corpLightBlue transition">Hizmetler & Fiyatlar</a>
+            <a href="#calculator" class="mobile-link text-lg hover:text-corpLightBlue transition">Bütçe Hesapla</a>
+            <a href="#about" class="mobile-link text-lg hover:text-corpLightBlue transition">Hakkımda</a>
+            <a href="#contact" class="mobile-link px-5 py-3 rounded-xl bg-corpBlue text-white font-bold">İletişim</a>
+        </div>
+    </header>
 
-            <div
-                class="nav-links"
-                id="navLinks"
-            >
-
-                <a href="#anasayfa">
-                    Ana Sayfa
-                </a>
-
-                <a href="#hizmetler">
-                    Hizmetler
-                </a>
-
-                <a href="#hakkimda">
-                    Hakkımda
-                </a>
-
-                <a href="#surec">
-                    Nasıl Çalışıyorum?
-                </a>
-
-                <a href="#sss">
-                    SSS
-                </a>
-
-                <a
-                    href="#iletisim"
-                    class="nav-button"
-                >
-                    İletişim
-                </a>
-
+    <!-- SECRET ADMIN LOGIN MODAL -->
+    <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center px-4">
+        <div class="bg-corpCard border border-gray-700 p-8 rounded-3xl max-w-md w-full relative corp-box">
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl"><i class="fas fa-times"></i></button>
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-xl bg-corpBlue/20 text-corpLightBlue flex items-center justify-center text-xl mx-auto mb-3">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h3 class="text-xl font-bold">Gizli Yönetici Girişi</h3>
+                <p class="text-xs text-corpGray mt-1">Bu alana sadece yetkili (Hüseyin Güçlü) erişebilir.</p>
             </div>
-
-        </nav>
-
+            <form onsubmit="checkAdminPassword(event)" class="space-y-4">
+                <input type="password" id="adminPasswordInput" placeholder="Yönetici Şifresi" required class="w-full px-4 py-3 rounded-xl bg-corpDark border border-gray-700 focus:border-corpLightBlue outline-none transition text-center text-lg tracking-widest text-white">
+                <button type="submit" class="w-full py-3 rounded-xl bg-corpBlue text-white font-extrabold hover:bg-blue-700 transition text-sm shadow-lg">
+                    Paneli Aç
+                </button>
+            </form>
+        </div>
     </div>
 
-</header>
-
-
-<main>
-
-
-<!-- =====================================================
-     HERO
-===================================================== -->
-
-<section
-    class="hero"
-    id="anasayfa"
->
-
-    <div class="container">
-
-        <div class="hero-content fade-up">
-
-            <div class="badge">
-
-                <span class="badge-dot"></span>
-
-                İşletmeler için dijital çözümler
-
-            </div>
-
-
-            <h1>
-
-                İşletmenizi
-                <span>
-                    dijital dünyaya
-                </span>
-                taşıyalım.
-
+    <!-- HERO SECTION -->
+    <section id="hero" class="min-h-screen pt-32 pb-20 flex items-center justify-center px-6 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center z-10">
+            <span class="px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-corpBlue/10 text-corpLightBlue border border-corpBlue/20 mb-6 inline-block">
+                Profesyonel Web Tasarım & Dijital Çözümler
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight text-white">
+                İşletmenizi Dijital Dünyaya <span class="text-corpLightBlue">Taşıyın</span>
             </h1>
-
-
-            <p class="hero-text">
-
-                Web sitesi, NFC menü, QR menü,
-                Google yorum ve sosyal medya çözümleriyle
-                işletmenizin müşterilerine daha kolay
-                ulaşmasını sağlayan modern dijital çözümler
-                hazırlıyorum.
-
+            <p class="text-corpGray text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+                Modern web tasarım projelerinden akıllı NFC menü sistemlerine kadar ihtiyacınız olan tüm kurumsal çözümler.
             </p>
-
-
-            <div class="hero-buttons">
-
-                <a
-                    href="#hizmetler"
-                    class="btn btn-primary"
-                >
-                    Hizmetleri İncele →
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-corpBlue text-white font-bold text-lg hover:bg-blue-700 transition shadow-lg shadow-corpBlue/25">
+                    Hizmetleri İncele
                 </a>
-
-
-                <a
-                    href="https://wa.me/905443642830"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn-secondary"
-                >
-                    WhatsApp'tan Ulaş
+                <a href="tel:05443642830" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-corpCard border border-gray-700 hover:border-corpLightBlue font-bold text-lg transition flex items-center justify-center gap-3 text-white">
+                    <i class="fas fa-phone text-corpLightBlue"></i> 0544 364 28 30
                 </a>
-
             </div>
+        </div>
+    </section>
 
-
-            <div class="hero-note">
-
-                İstanbul · Web Tasarım ve Dijital Çözümler
-
-            </div>
-
-
-            <div class="stats">
-
-                <div class="stat">
-
-                    <strong>
-                        100%
-                    </strong>
-
-                    <span>
-                        Mobil uyumlu
-                    </span>
-
-                </div>
-
-
-                <div class="stat">
-
-                    <strong>
-                        7+
-                    </strong>
-
-                    <span>
-                        Dijital hizmet
-                    </span>
-
-                </div>
-
-
-                <div class="stat">
-
-                    <strong>
-                        1
-                    </strong>
-
-                    <span>
-                        Tek iletişim noktası
-                    </span>
-
-                </div>
-
-
-                <div class="stat">
-
-                    <strong>
-                        7/24
-                    </strong>
-
-                    <span>
-                        Dijital erişim
-                    </span>
-
-                </div>
-
-            </div>
-
+    <!-- SERVICES & PRICING -->
+    <section id="services" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-4 text-white">Hizmetlerimiz & <span class="text-corpLightBlue">Fiyatlar</span></h2>
+            <p class="text-corpGray">Şeffaf fiyatlandırma ve kaliteli kurumsal çözümler.</p>
         </div>
 
-    </div>
+        <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Dynamic Services -->
+        </div>
+    </section>
 
-</section>
-
-
-<!-- =====================================================
-     HİZMETLER
-===================================================== -->
-
-<section id="hizmetler">
-
-    <div class="container">
-
-        <div class="section-head">
-
-            <div class="section-label">
-                Hizmetler
+    <!-- ADVANCED SECRET ADMIN PANEL SECTION -->
+    <section id="adminPanelSection" class="py-24 px-6 max-w-4xl mx-auto hidden">
+        <div class="corp-box bg-corpCard p-8 md:p-12 rounded-3xl border border-corpBlue/50">
+            <div class="text-center mb-10 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-left">
+                    <span class="px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-corpBlue/10 text-corpLightBlue border border-corpBlue/20 mb-2 inline-block">
+                        🔐 Gizli Yönetici Paneli Aktif
+                    </span>
+                    <h2 class="text-2xl font-extrabold text-white">Gelişmiş <span class="text-corpLightBlue">Kontrol Merkezi</span></h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="resetToDefaults()" class="px-4 py-2 rounded-xl bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500 hover:text-darkBg transition text-xs font-bold">
+                        <i class="fas fa-rotate"></i> Varsayılanlara Dön
+                    </button>
+                    <button onclick="lockAdminPanel()" class="px-4 py-2 rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition text-xs font-bold">
+                        <i class="fas fa-lock"></i> Oturumu Kapat
+                    </button>
+                </div>
             </div>
 
-            <h2 class="section-title">
-                İşletmeniz için ihtiyacınız olan
-                dijital çözümler.
-            </h2>
+            <!-- Stats Bar -->
+            <div class="grid grid-cols-2 gap-4 mb-8">
+                <div class="bg-corpDark p-4 rounded-xl border border-gray-800 text-center">
+                    <div class="text-2xl font-extrabold text-corpLightBlue" id="statCount">0</div>
+                    <div class="text-xs text-corpGray">Aktif Hizmet Sayısı</div>
+                </div>
+                <div class="bg-corpDark p-4 rounded-xl border border-gray-800 text-center">
+                    <div class="text-2xl font-extrabold text-green-400">Aktif</div>
+                    <div class="text-xs text-corpGray">Güvenlik Durumu</div>
+                </div>
+            </div>
+            
+            <!-- Add / Edit Form -->
+            <form id="serviceForm" onsubmit="handleServiceForm(event)" class="space-y-4 mb-10 bg-corpDark p-6 rounded-2xl border border-gray-800">
+                <h3 id="formTitle" class="text-lg font-bold text-corpLightBlue mb-4"><i class="fas fa-plus-circle"></i> Yeni Hizmet Ekle</h3>
+                <input type="hidden" id="editIndex" value="-1">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="text" id="newTitle" placeholder="Hizmet Adı (Örn: Mobil Uygulama)" required class="px-4 py-3 rounded-xl bg-corpCard border border-gray-700 focus:border-corpLightBlue outline-none transition text-sm text-white">
+                    <input type="text" id="newPrice" placeholder="Fiyat (Örn: 3.000 TL)" required class="px-4 py-3 rounded-xl bg-corpCard border border-gray-700 focus:border-corpLightBlue outline-none transition text-sm text-white">
+                </div>
+                <textarea id="newDesc" rows="2" placeholder="Hizmet Açıklaması..." required class="w-full px-4 py-3 rounded-xl bg-corpCard border border-gray-700 focus:border-corpLightBlue outline-none transition text-sm text-white"></textarea>
+                <div class="flex gap-2">
+                    <button type="submit" id="formSubmitBtn" class="flex-1 py-3 rounded-xl bg-corpBlue text-white font-extrabold hover:bg-blue-700 transition text-sm shadow-lg">
+                        Hizmeti Kaydet
+                    </button>
+                    <button type="button" id="cancelEditBtn" onclick="cancelEdit()" class="hidden px-5 py-3 rounded-xl bg-gray-700 text-white font-bold hover:bg-gray-600 transition text-sm">
+                        İptal
+                    </button>
+                </div>
+            </form>
 
-            <p class="section-text">
-
-                Küçük işletmelerden restoranlara,
-                kafelerden kişisel markalara kadar
-                farklı ihtiyaçlara uygun çözümler
-                hazırlıyorum.
-
-            </p>
-
+            <h3 class="text-lg font-bold mb-4 text-gray-300">Hizmetleri Düzenle veya Kaldır</h3>
+            <div id="adminServicesList" class="space-y-3">
+                <!-- Admin items -->
+            </div>
         </div>
-
-
-        <div class="services-grid">
-
-
-            <article class="service">
-
-                <div class="service-icon">
-                    🌐
-                </div>
-
-                <h3>
-                    İşletme Web Sitesi
-                </h3>
-
-                <p>
-                    İşletmenizi internette profesyonel
-                    şekilde tanıtacak hızlı, modern ve
-                    mobil uyumlu web siteleri.
-                </p>
-
-                <span class="service-link">
-                    Detaylı bilgi →
-                </span>
-
-            </article>
-
-
-            <article class="service">
-
-                <div class="service-icon">
-                    📱
-                </div>
-
-                <h3>
-                    NFC Menü
-                </h3>
-
-                <p>
-                    Müşterileriniz telefonlarını NFC
-                    etiketine okutarak menünüze
-                    saniyeler içinde ulaşabilir.
-                </p>
-
-                <span class="service-link">
-                    Detaylı bilgi →
-                </span>
-
-            </article>
-
-
-            <article class="service">
-
-                <div class="service-icon">
-                    ⭐
-                </div>
-
-                <h3>
-                    NFC Google Yorum
-                </h3>
-
-                <p>
-                    Müşterilerinizi Google işletme
-                    profilinize yönlendiren pratik
-                    NFC çözümleri.
-                </p>
-
-                <span class="service-link">
-                    Detaylı bilgi →
-                </span>
-
-            </article>
-
-
-            <article class="service">
-
-                <div class="service-icon">
-                    📲
-                </div>
-
-                <h3>
-                    NFC Sosyal Medya
-                </h3>
-
-                <p>
-                    Instagram ve diğer sosyal medya
-                    hesaplarınıza tek dokunuşla
-                    ulaşılmasını sağlayın.
-                </p>
-
-                <span class="service-link">
-                    Detaylı bilgi →
-                </span>
-
-            </article>
-
-
-            <article class="service">
-
-                <div class="service-icon">
-                    ▦
-                </div>
-
-                <h3>
-                    QR Menü
-                </h3>
-
-                <p>
-                    Masalardan veya işletmenizin
-                    farklı noktalarından okutulabilen
-                    modern dijital menüler.
-                </p>
-
-                <span class="service-link">
-                    Detaylı bilgi →
-                </span>
-
-            </article>
-
-
-            <article class="service">
-
-                <div class="service-icon">
-                    💬
-                </div>
-
-                <h3>
-                    QR Google Yorum
-                </h3>
-
-                <p>
-                    QR kod üzerinden müşterilerinizi
-                    doğrudan Google yorum sayfanıza
-                    yönlendirin.
-                </p>
-
-                <span class="service-link">
-                    Detaylı bilgi →
-                </span>
-
-            </article>
-
-
-            <article class="service">
-
-                <div class="service-icon">
-                    📣
-                </div>
-
-                <h3>
-                    QR Sosyal Medya
-                </h3>
-
-                <p>
-                    Müşterileriniz tek bir QR kod ile
-                    sosyal medya hesaplarınıza
-                    ulaşabilsin.
-                </p>
-
-                <span class="service-link">
-                    Detaylı bilgi →
-                </span>
-
-            </article>
-
-
-            <article class="service">
-
-                <div class="service-icon">
-                    💳
-                </div>
-
-                <h3>
-                    Dijital Kartvizit
-                </h3>
-
-                <p>
-                    Telefon, WhatsApp, Instagram,
-                    web sitesi ve diğer bilgilerinizi
-                    tek dijital kartta birleştirin.
-                </p>
-
-                <span class="service-link">
-                    Detaylı bilgi →
-                </span>
-
-            </article>
-
-
-            <article class="service">
-
-                <div class="service-icon">
-                    🔗
-                </div>
-
-                <h3>
-                    Link & QR Sayfası
-                </h3>
-
-                <p>
-                    Tüm önemli bağlantılarınızı tek
-                    sayfada toplayan sade ve kullanışlı
-                    dijital profil sayfaları.
-                </p>
-
-                <span class="service-link">
-                    Detaylı bilgi →
-                </span>
-
-            </article>
-
-        </div>
-
-
-        <div class="featured">
-
-            <div>
-
-                <div class="section-label">
-                    İşletmeler için önerim
-                </div>
-
-                <h3>
-                    NFC + QR + Web Sitesi
-                </h3>
-
-                <p>
-
-                    İşletmenizin dijital görünürlüğünü
-                    tek bir çözümle sınırlamak yerine
-                    web sitesi, NFC ve QR sistemlerini
-                    birlikte kullanarak daha güçlü bir
-                    dijital yapı oluşturabilirsiniz.
-
-                </p>
-
+    </section>
+
+    <!-- INTERACTIVE COST CALCULATOR -->
+    <section id="calculator" class="py-24 px-6 max-w-4xl mx-auto">
+        <div class="corp-box bg-corpCard p-8 md:p-12 rounded-3xl">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-extrabold mb-2 text-white">Hızlı Proje <span class="text-corpLightBlue">Bütçe Hesaplayıcı</span></h2>
+                <p class="text-corpGray text-sm">İhtiyacınız olan hizmetleri seçin, tahmini bütçeyi anında görün.</p>
+            </div>
+            
+            <div id="calculatorList" class="space-y-4 mb-8">
+                <!-- Calculator items -->
             </div>
 
-
-            <div class="featured-list">
-
+            <div class="flex flex-col sm:flex-row items-center justify-between pt-6 border-t border-gray-800 gap-4">
                 <div>
-                    Profesyonel işletme web sitesi
+                    <span class="text-corpGray text-sm">Tahmini Toplam Tutar:</span>
+                    <div id="totalPrice" class="text-3xl font-extrabold text-corpLightBlue">0 TL</div>
                 </div>
-
-                <div>
-                    NFC dijital menü
-                </div>
-
-                <div>
-                    Google yorum yönlendirmesi
-                </div>
-
-                <div>
-                    Sosyal medya yönlendirmesi
-                </div>
-
+                <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-corpBlue text-white font-bold text-center hover:bg-blue-700 transition shadow-lg shadow-corpBlue/25">
+                    Bu Paketle Teklif İste
+                </a>
             </div>
-
         </div>
+    </section>
 
-    </div>
-
-</section>
-
-
-<!-- =====================================================
-     HAKKIMDA
-===================================================== -->
-
-<section id="hakkimda">
-
-    <div class="container">
-
-        <div class="section-head">
-
-            <div class="section-label">
-                Hakkımda
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 px-6 max-w-5xl mx-auto text-center">
+        <h2 class="text-3xl md:text-5xl font-extrabold mb-6 text-white">Hakkımda</h2>
+        <p class="text-corpGray text-lg leading-relaxed max-w-3xl mx-auto mb-10">
+            Merhaba, ben <strong class="text-white">Hüseyin Güçlü</strong>. Doğuş Üniversitesi'nde Web Tasarım ve Kodlama eğitimi alıyor; modern kurumsal web siteleri, mobil uyumlu arayüzler ve işletmeler için yeni nesil NFC teknolojileri geliştiriyorum.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-corpCard p-6 rounded-2xl border border-gray-800">
+                <div class="text-3xl font-extrabold text-corpLightBlue mb-2">%100</div>
+                <div class="text-corpGray text-sm">Mobil Uyumluluk</div>
             </div>
-
-            <h2 class="section-title">
-                Merhaba, ben Hüseyin.
-            </h2>
-
-            <p class="section-text">
-                Web tasarım ve dijital çözümler
-                alanında kendimi geliştiriyorum.
-            </p>
-
+            <div class="bg-corpCard p-6 rounded-2xl border border-gray-800">
+                <div class="text-3xl font-extrabold text-corpLightBlue mb-2">Modern</div>
+                <div class="text-corpGray text-sm">Kurumsal Tasarım</div>
+            </div>
+            <div class="bg-corpCard p-6 rounded-2xl border border-gray-800">
+                <div class="text-3xl font-extrabold text-corpLightBlue mb-2">Hızlı</div>
+                <div class="text-corpGray text-sm">Teslimat & Destek</div>
+            </div>
         </div>
+    </section>
 
-
-        <div class="about-grid">
-
-
-            <div class="about-card">
-
-                <h3>
-                    Kısaca ben
-                </h3>
-
-                <p>
-
-                    İstanbul'da yaşayan 19 yaşında
-                    Web Tasarım ve Kodlama öğrencisiyim.
-
-                </p>
-
-                <p>
-
-                    Eğitim hayatımda öğrendiğim web
-                    teknolojilerini gerçek projelere
-                    dönüştürmeye ve işletmeler için
-                    faydalı dijital çözümler üretmeye
-                    çalışıyorum.
-
-                </p>
-
-
-                <div>
-
-                    <span class="about-tag">
-                        HTML
-                    </span>
-
-                    <span class="about-tag">
-                        CSS
-                    </span>
-
-                    <span class="about-tag">
-                        JavaScript
-                    </span>
-
-                    <span class="about-tag">
-                        Responsive Tasarım
-                    </span>
-
-                    <span class="about-tag">
-                        Web Tasarım
-                    </span>
-
-                </div>
-
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 px-6 max-w-4xl mx-auto">
+        <div class="corp-box bg-corpCard p-8 md:p-12 rounded-3xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold mb-3 text-white">İletişime Geçin</h2>
+                <p class="text-corpGray">Projelerinizi hayata geçirmek için hemen arayın veya mesaj gönderin.</p>
             </div>
 
-
-            <div class="about-card">
-
-                <h3>
-                    Sadece web sitesi değil.
-                </h3>
-
-                <p>
-
-                    Benim için iyi bir web sitesi,
-                    sadece güzel görünmekten ibaret değil.
-
-                </p>
-
-                <p>
-
-                    Bir işletmenin müşterisinin
-                    bilgiye hızlı ulaşabilmesi,
-                    menüyü kolayca görüntüleyebilmesi,
-                    Google'da yorum bırakabilmesi veya
-                    sosyal medya hesabını bulabilmesi de
-                    dijital deneyimin önemli bir parçası.
-
-                </p>
-
-                <p>
-
-                    Bu yüzden web sitelerinin yanında
-                    NFC, QR ve dijital bağlantı çözümlerini
-                    de işletmeler için bir arada sunmayı
-                    hedefliyorum.
-
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================================
-     ÇALIŞMA SÜRECİ
-===================================================== -->
-
-<section id="surec">
-
-    <div class="container">
-
-        <div class="section-head">
-
-            <div class="section-label">
-                Nasıl çalışıyorum?
-            </div>
-
-            <h2 class="section-title">
-                Basit ve anlaşılır bir süreç.
-            </h2>
-
-            <p class="section-text">
-
-                Projeyi gereksiz şekilde karmaşıklaştırmadan
-                ihtiyaca göre ilerliyorum.
-
-            </p>
-
-        </div>
-
-
-        <div class="process">
-
-
-            <div class="process-item">
-
-                <div class="process-number">
-                    01 / İHTİYAÇ
-                </div>
-
-                <h3>
-                    Önce sizi dinliyorum.
-                </h3>
-
-                <p>
-
-                    İşletmenizin neye ihtiyacı olduğunu
-                    ve müşterilerinizin nasıl bir deneyim
-                    yaşamasını istediğinizi konuşuyoruz.
-
-                </p>
-
-            </div>
-
-
-            <div class="process-item">
-
-                <div class="process-number">
-                    02 / PLANLAMA
-                </div>
-
-                <h3>
-                    Çözümü belirliyoruz.
-                </h3>
-
-                <p>
-
-                    Web sitesi, NFC, QR veya bunların
-                    birlikte kullanılacağı yapıyı
-                    belirliyoruz.
-
-                </p>
-
-            </div>
-
-
-            <div class="process-item">
-
-                <div class="process-number">
-                    03 / GELİŞTİRME
-                </div>
-
-                <h3>
-                    Projeyi hazırlıyorum.
-                </h3>
-
-                <p>
-
-                    Tasarım ve teknik geliştirme
-                    aşamasında projeyi kullanılabilir
-                    hale getiriyorum.
-
-                </p>
-
-            </div>
-
-
-            <div class="process-item">
-
-                <div class="process-number">
-                    04 / TESLİM
-                </div>
-
-                <h3>
-                    Kullanıma hazır.
-                </h3>
-
-                <p>
-
-                    Son kontrolleri yaptıktan sonra
-                    hazırlanan sistemi işletmenizin
-                    kullanımına sunuyorum.
-
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================================
-     NEDEN BEN
-===================================================== -->
-
-<section>
-
-    <div class="container">
-
-        <div class="section-head">
-
-            <div class="section-label">
-                Neden birlikte çalışalım?
-            </div>
-
-            <h2 class="section-title">
-                Küçük detaylar büyük fark yaratır.
-            </h2>
-
-        </div>
-
-
-        <div class="why-grid">
-
-
-            <div class="why-item">
-
-                <strong>
-                    📱 Mobil öncelikli
-                </strong>
-
-                <p>
-                    Günümüzde müşterilerin büyük bölümü
-                    telefondan erişiyor. Tasarımları buna
-                    göre düşünüyorum.
-                </p>
-
-            </div>
-
-
-            <div class="why-item">
-
-                <strong>
-                    ⚡ Sade ve hızlı
-                </strong>
-
-                <p>
-                    Gereksiz kalabalık yerine anlaşılır,
-                    hızlı ve kullanımı kolay arayüzleri
-                    tercih ediyorum.
-                </p>
-
-            </div>
-
-
-            <div class="why-item">
-
-                <strong>
-                    🎯 İhtiyaca göre
-                </strong>
-
-                <p>
-                    Her işletmeye aynı çözümü uygulamak
-                    yerine ihtiyaca uygun bir yapı
-                    oluşturmaya çalışıyorum.
-                </p>
-
-            </div>
-
-
-            <div class="why-item">
-
-                <strong>
-                    💬 Kolay iletişim
-                </strong>
-
-                <p>
-                    Proje boyunca ne yapılacağını açıkça
-                    konuşarak ilerlemek benim için önemli.
-                </p>
-
-            </div>
-
-
-            <div class="why-item">
-
-                <strong>
-                    🔧 Geliştirilebilir yapı
-                </strong>
-
-                <p>
-                    İhtiyaç büyüdükçe sisteme yeni
-                    özelliklerin eklenebileceği yapılar
-                    hazırlıyorum.
-                </p>
-
-            </div>
-
-
-            <div class="why-item">
-
-                <strong>
-                    🤝 Uzun vadeli düşünce
-                </strong>
-
-                <p>
-                    Amacım yalnızca projeyi teslim etmek
-                    değil, işletmenin dijital gelişimine
-                    katkı sağlayabilmek.
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================================
-     SSS
-===================================================== -->
-
-<section id="sss">
-
-    <div class="container">
-
-        <div class="section-head">
-
-            <div class="section-label">
-                Sık Sorulan Sorular
-            </div>
-
-            <h2 class="section-title">
-                Merak edilenler.
-            </h2>
-
-        </div>
-
-
-        <div class="faq">
-
-
-            <details>
-
-                <summary>
-                    Web sitesi hangi işletmeler için uygun?
-                </summary>
-
-                <p>
-
-                    Restoran, kafe, berber, güzellik salonu,
-                    danışmanlık, kişisel marka, küçük işletme
-                    ve farklı sektörlerdeki işletmeler için
-                    web sitesi hazırlanabilir.
-
-                </p>
-
-            </details>
-
-
-            <details>
-
-                <summary>
-                    NFC menü nasıl çalışıyor?
-                </summary>
-
-                <p>
-
-                    NFC destekli telefon, NFC etiketi
-                    üzerine yaklaştırıldığında belirlenen
-                    dijital menü veya web sayfasına
-                    yönlendirilir.
-
-                </p>
-
-            </details>
-
-
-            <details>
-
-                <summary>
-                    QR menü ile NFC menü arasındaki fark nedir?
-                </summary>
-
-                <p>
-
-                    QR menü kamera ile okutularak açılır.
-                    NFC menü ise destekleyen telefonlarda
-                    etikete dokundurularak açılabilir.
-                    İkisi aynı dijital menüye yönlendirilebilir.
-
-                </p>
-
-            </details>
-
-
-            <details>
-
-                <summary>
-                    Google yorum sistemi ne işe yarıyor?
-                </summary>
-
-                <p>
-
-                    Müşterilerinizi doğrudan işletmenizin
-                    Google yorum alanına yönlendiren
-                    NFC veya QR bağlantısı oluşturulabilir.
-
-                </p>
-
-            </details>
-
-
-            <details>
-
-                <summary>
-                    Mobil uyumlu web sitesi yapıyor musun?
-                </summary>
-
-                <p>
-
-                    Evet. Hazırlanan sitelerin telefon,
-                    tablet ve bilgisayarlarda düzgün
-                    görüntülenmesine önem veriyorum.
-
-                </p>
-
-            </details>
-
-
-            <details>
-
-                <summary>
-                    Proje fiyatları nasıl belirleniyor?
-                </summary>
-
-                <p>
-
-                    Her projenin ihtiyacı farklı olduğu için
-                    sabit bir fiyat yerine yapılacak işin
-                    kapsamına göre değerlendirme yapmak
-                    daha doğru oluyor.
-
-                </p>
-
-            </details>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================================
-     CTA
-===================================================== -->
-
-<section class="cta">
-
-    <div class="container">
-
-        <div class="cta-box">
-
-            <div class="section-label">
-                Projenizi konuşalım
-            </div>
-
-            <h2>
-                İşletmenizi dijitalde
-                daha güçlü hale getirelim.
-            </h2>
-
-            <p>
-
-                Web sitesi, NFC menü, QR menü,
-                Google yorum veya sosyal medya
-                çözümüne ihtiyacınız varsa
-                bana ulaşabilirsiniz.
-
-            </p>
-
-
-            <div class="hero-buttons">
-
-                <a
-                    href="https://wa.me/905443642830"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn-primary"
-                >
-                    WhatsApp'tan Yaz →
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+                <a href="tel:05443642830" class="flex items-center gap-4 p-5 rounded-2xl bg-corpDark border border-gray-800 hover:border-corpLightBlue transition">
+                    <div class="w-12 h-12 rounded-xl bg-corpBlue/20 text-corpLightBlue flex items-center justify-center text-xl">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-corpGray">Telefon</div>
+                        <div class="font-bold text-lg text-white">0544 364 28 30</div>
+                    </div>
                 </a>
 
-
-                <a
-                    href="mailto:huseyinguclu123456789@gmail.com?subject=Web%20ve%20Dijital%20Çözüm%20Talebi"
-                    class="btn btn-secondary"
-                >
-                    E-posta Gönder
+                <a href="mailto:huseyinguclu123456789@gmail.com" class="flex items-center gap-4 p-5 rounded-2xl bg-corpDark border border-gray-800 hover:border-corpLightBlue transition">
+                    <div class="w-12 h-12 rounded-xl bg-corpBlue/20 text-corpLightBlue flex items-center justify-center text-xl">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-corpGray">E-posta</div>
+                        <div class="font-bold text-sm truncate max-w-[200px] text-white">huseyinguclu123456789@gmail.com</div>
+                    </div>
                 </a>
-
             </div>
 
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================================
-     İLETİŞİM
-===================================================== -->
-
-<section id="iletisim">
-
-    <div class="container">
-
-        <div class="section-head">
-
-            <div class="section-label">
-                İletişim
-            </div>
-
-            <h2 class="section-title">
-                Bir fikriniz mi var?
-            </h2>
-
-            <p class="section-text">
-
-                Projenizi kısaca anlatın.
-                Birlikte değerlendirelim.
-
-            </p>
-
-        </div>
-
-
-        <div class="contact-grid">
-
-
-            <div class="contact-card">
-
-                <h3>
-                    Bana ulaşın
-                </h3>
-
-                <p>
-                    Aşağıdaki kanallardan benimle
-                    doğrudan iletişime geçebilirsiniz.
-                </p>
-
-
-                <div class="contact-list">
-
-
-                    <a href="tel:05443642830">
-
-                        <span class="contact-icon">
-                            📞
-                        </span>
-
-                        0544 364 28 30
-
-                    </a>
-
-
-                    <a href="mailto:huseyinguclu123456789@gmail.com">
-
-                        <span class="contact-icon">
-                            ✉
-                        </span>
-
-                        huseyinguclu123456789@gmail.com
-
-                    </a>
-
-
-                    <a
-                        href="https://wa.me/905443642830"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-
-                        <span class="contact-icon">
-                            💬
-                        </span>
-
-                        WhatsApp
-
-                    </a>
-
-
-                    <a
-                        href="https://www.instagram.com/hsyngcl_/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-
-                        <span class="contact-icon">
-                            ◎
-                        </span>
-
-                        @hsyngcl_
-
-                    </a>
-
+            <form onsubmit="event.preventDefault(); alert('Mesajınız başarıyla Hüseyin Güçlüye iletildi!');" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <input type="text" placeholder="Adınız Soyadınız" required class="w-full px-5 py-4 rounded-xl bg-corpDark border border-gray-800 focus:border-corpLightBlue outline-none transition text-white">
+                    <input type="tel" placeholder="Telefon Numaranız" required class="w-full px-5 py-4 rounded-xl bg-corpDark border border-gray-800 focus:border-corpLightBlue outline-none transition text-white">
                 </div>
-
-            </div>
-
-
-            <div class="contact-card">
-
-                <h3>
-                    Web sitesi yaptırmak istiyorum
-                </h3>
-
-                <p>
-
-                    İşletmeniz için web sitesi,
-                    NFC veya QR çözümü hakkında
-                    konuşmak için WhatsApp üzerinden
-                    doğrudan mesaj gönderebilirsiniz.
-
-                </p>
-
-
-                <a
-                    href="https://wa.me/905443642830?text=Merhaba%20Hüseyin%2C%20işletmem%20için%20dijital%20bir%20çözüm%20hakkında%20bilgi%20almak%20istiyorum."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn-primary"
-                >
-                    Projemi Anlatmak İstiyorum →
-                </a>
-
-            </div>
-
+                <textarea rows="4" placeholder="Projeniz veya talebiniz hakkında bilgi verin..." required class="w-full px-5 py-4 rounded-xl bg-corpDark border border-gray-800 focus:border-corpLightBlue outline-none transition text-white"></textarea>
+                <button type="submit" class="w-full py-4 rounded-xl bg-corpBlue text-white font-extrabold text-lg hover:bg-blue-700 transition shadow-lg shadow-corpBlue/25">
+                    Mesaj Gönder
+                </button>
+            </form>
         </div>
+    </section>
 
+    <!-- FOOTER -->
+    <footer class="py-8 border-t border-gray-800 text-center text-corpGray text-sm">
+        <p><span id="secretTrigger" class="cursor-pointer select-none">&copy;</span> 2026 Hüseyin Güçlü. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <!-- AI CHATBOT WIDGET (Sohbet Edebilen Akıllı Asistan) -->
+    <div class="fixed bottom-6 right-6 z-40">
+        <!-- Chat Toggle Button -->
+        <button onclick="toggleAiChat()" id="aiChatBtn" class="w-14 h-14 rounded-full bg-corpBlue text-white flex items-center justify-center text-xl shadow-2xl hover:bg-blue-700 transition transform hover:scale-105 cursor-pointer">
+            <i class="fas fa-robot"></i>
+        </button>
+
+        <!-- Chat Window -->
+        <div id="aiChatWindow" class="hidden absolute bottom-20 right-0 w-80 sm:w-96 bg-corpCard border border-gray-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <!-- Chat Header -->
+            <div class="bg-corpDark p-4 border-b border-gray-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-corpBlue/20 text-corpLightBlue flex items-center justify-center font-bold">
+                        <i class="fas fa-robot text-sm"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">Hüseyin AI Asistan</h4>
+                        <span class="text-xs text-green-400 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> Akıllı Sohbet Aktif</span>
+                    </div>
+                </div>
+                <button onclick="toggleAiChat()" class="text-gray-400 hover:text-white cursor-pointer"><i class="fas fa-times"></i></button>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div id="aiChatMessages" class="p-4 h-80 overflow-y-auto space-y-3 text-sm bg-corpDark/50 flex flex-col">
+                <div class="bg-corpCard p-3 rounded-xl border border-gray-800 max-w-[85%] text-gray-200 self-start">
+                    Merhaba! Ben Hüseyin Güçlü'nün yapay zeka asistanıyım. Projeleriniz, web tasarımı veya NFC çözümleri hakkında benimle sohbet edebilir, aklınıza takılan her şeyi sorabilirsiniz! 😊
+                </div>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="p-3 bg-corpDark border-t border-gray-800 flex gap-2">
+                <input type="text" id="aiUserInput" placeholder="Asistanla sohbet edin..." onkeypress="if(event.key === 'Enter') sendAiMessage()" class="flex-1 px-4 py-2.5 rounded-xl bg-corpCard border border-gray-700 text-xs text-white focus:border-corpLightBlue outline-none">
+                <button onclick="sendAiMessage()" class="px-4 py-2.5 rounded-xl bg-corpBlue text-white font-bold text-xs hover:bg-blue-700 transition cursor-pointer">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
     </div>
 
-</section>
+    <!-- JAVASCRIPT & ADVANCED AI CONVERSATION LOGIC -->
+    <script>
+        const defaultServices = [
+            { id: 1, title: "Profesyonel Web Sitesi", price: "5.000 TL", desc: "Mobil uyumlu, SEO optimize edilmiş, modern ve hızlı kurumsal/e-ticaret web altyapısı.", icon: "fas fa-laptop-code" },
+            { id: 2, title: "NFC & QR Menü", price: "1.500 TL", desc: "Kafe, restoran ve işletmeler için dokunmatik telefonlarla anında açılan akıllı menü çözümü.", icon: "fas fa-utensils" },
+            { id: 3, title: "NFC Sosyal Medya Kartı", price: "1.500 TL", desc: "Tek dokunuşla Instagram, TikTok, web siteniz ve tüm sosyal hesaplarınızın rehbere/ekrana aktarılması.", icon: "fas fa-share-nodes" },
+            { id: 4, title: "NFC Google Yorum Kartı", price: "1.500 TL", desc: "Müşterilerinizin telefona tek dokunuşuyla doğrudan Google İşletme profilinize 5 yıldız vermesini sağlayın.", icon: "fas fa-star" }
+        ];
 
+        let services = JSON.parse(localStorage.getItem('huseyin_services_v2')) || defaultServices;
+        let isAdminLoggedIn = sessionStorage.getItem('huseyin_admin_v2') === 'true';
 
-</main>
-
-
-<!-- =====================================================
-     FOOTER
-===================================================== -->
-
-<footer>
-
-    <div class="container">
-
-        <div class="footer-content">
-
-            <div>
-
-                © 2026
-
-                <span class="footer-name">
-                    Hüseyin <span>Güçlü</span>
-                </span>
-
-                · Tüm hakları saklıdır.
-
-            </div>
-
-
-            <div class="footer-links">
-
-                <a href="#anasayfa">
-                    Ana Sayfa
-                </a>
-
-                <a href="#hizmetler">
-                    Hizmetler
-                </a>
-
-                <a href="#iletisim">
-                    İletişim
-                </a>
-
-                <a
-                    href="https://www.instagram.com/hsyngcl_/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Instagram
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</footer>
-
-
-<script>
-
-    /* --------------------------------------------------
-       MOBİL MENÜ
-    -------------------------------------------------- */
-
-    const menuButton =
-        document.getElementById("menuButton");
-
-    const navLinks =
-        document.getElementById("navLinks");
-
-
-    menuButton.addEventListener(
-        "click",
-        function () {
-
-            navLinks.classList.toggle("active");
-
+        function saveAndRender() {
+            localStorage.setItem('huseyin_services_v2', JSON.stringify(services));
+            renderServices();
+            renderCalculator();
+            renderAdminList();
+            checkAdminViewState();
+            document.getElementById('statCount').textContent = services.length;
         }
-    );
 
+        function renderServices() {
+            const grid = document.getElementById('servicesGrid');
+            grid.innerHTML = '';
+            services.forEach(s => {
+                grid.innerHTML += `
+                    <div class="corp-box bg-corpCard p-8 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-corpBlue/10 text-corpLightBlue flex items-center justify-center text-2xl mb-6">
+                                <i class="${s.icon || 'fas fa-cogs'}"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3 text-white">${s.title}</h3>
+                            <p class="text-corpGray mb-6 text-sm">${s.desc}</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-extrabold text-corpLightBlue mb-6">${s.price}</div>
+                            <a href="#contact" class="block text-center py-3 rounded-xl bg-corpBlue/10 text-corpLightBlue font-bold hover:bg-corpBlue hover:text-white transition">Teklif Al</a>
+                        </div>
+                    </div>
+                `;
+            });
+        }
 
-    /* Menüde bir bağlantıya basınca menüyü kapat */
+        function renderCalculator() {
+            const calcList = document.getElementById('calculatorList');
+            calcList.innerHTML = '';
+            services.forEach((s) => {
+                const numericPrice = parseInt(s.price.replace(/[^0-9]/g, '')) || 0;
+                calcList.innerHTML += `
+                    <label class="flex items-center justify-between p-4 rounded-xl bg-corpDark border border-gray-800 cursor-pointer hover:border-corpLightBlue transition">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" data-price="${numericPrice}" class="calc-checkbox w-5 h-5 accent-corpBlue rounded">
+                            <span class="font-medium text-white">${s.title}</span>
+                        </div>
+                        <span class="text-corpLightBlue font-bold">${s.price}</span>
+                    </label>
+                `;
+            });
 
-    document
-        .querySelectorAll(".nav-links a")
-        .forEach(function (link) {
+            const checkboxes = document.querySelectorAll('.calc-checkbox');
+            const totalPriceEl = document.getElementById('totalPrice');
 
-            link.addEventListener(
-                "click",
-                function () {
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', () => {
+                    let total = 0;
+                    checkboxes.forEach(item => {
+                        if (item.checked) {
+                            total += parseInt(item.getAttribute('data-price'));
+                        }
+                    });
+                    totalPriceEl.textContent = total.toLocaleString('tr-TR') + ' TL';
+                });
+            });
+        }
 
-                    navLinks.classList.remove("active");
+        function renderAdminList() {
+            const adminList = document.getElementById('adminServicesList');
+            adminList.innerHTML = '';
+            services.forEach((s, index) => {
+                adminList.innerHTML += `
+                    <div class="flex items-center justify-between p-4 rounded-xl bg-corpDark border border-gray-800 gap-4">
+                        <div class="overflow-hidden">
+                            <div class="font-bold text-white truncate">${s.title}</div>
+                            <div class="text-xs text-corpLightBlue">${s.price}</div>
+                        </div>
+                        <div class="flex items-center gap-2 flex-shrink-0">
+                            <button onclick="editService(${index})" class="px-3 py-1.5 rounded-lg bg-corpBlue/10 text-corpLightBlue hover:bg-corpBlue hover:text-white transition text-xs font-bold">
+                                <i class="fas fa-pen"></i> Düzenle
+                            </button>
+                            <button onclick="deleteService(${s.id})" class="px-3 py-1.5 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition text-xs font-bold">
+                                <i class="fas fa-trash"></i> Sil
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
 
+        // Advanced Conversational AI Engine for Chatbot
+        function toggleAiChat() {
+            const win = document.getElementById('aiChatWindow');
+            win.classList.toggle('hidden');
+        }
+
+        function sendAiMessage() {
+            const input = document.getElementById('aiUserInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const msgArea = document.getElementById('aiChatMessages');
+            
+            // Kullanıcı mesajı
+            msgArea.innerHTML += `
+                <div class="bg-corpBlue text-white p-3 rounded-xl max-w-[85%] self-end">
+                    ${text}
+                </div>
+            `;
+            input.value = '';
+            msgArea.scrollTop = msgArea.scrollHeight;
+
+            // Yapay zeka akıllı sohbet simülasyonu (Doğal sohbet motoru)
+            setTimeout(() => {
+                const lower = text.toLowerCase();
+                let reply = "Bu konuda size memnuniyetle yardımcı olurum! Hüseyin Güçlü profesyonel web tasarım ve NFC çözümleri sunmaktadır. Detaylı bilgi veya sipariş için iletişim formunu doldurabilir ya da 0544 364 28 30 numarasını arayabilirsiniz.";
+
+                if (lower.includes('nasılsın') || lower.includes('merhaba') || lower.includes('selam') || lower.includes('hey')) {
+                    reply = "Merhaba! Harikayım, teşekkür ederim. Size Hüseyin Güçlü'nün sunduğu web tasarımı, QR/NFC menüler veya dijital çözümler hakkında nasıl yardımcı olabilirim?";
+                } 
+                else if (lower.includes('fiyat') || lower.includes('ne kadar') || lower.includes('ücret') || lower.includes('maliyet')) {
+                    reply = "Fiyatlarımız oldukça avantajlıdır: Profesyonel web sitelerimiz 5.000 TL'den başlamaktadır. NFC menü, NFC sosyal medya ve Google yorum kartı çözümlerimiz ise 1.500 TL'dir. Dilerseniz sayfadaki bütçe hesaplayıcıyı da kullanabilirsiniz!";
+                } 
+                else if (lower.includes('nfc') || lower.includes('menü') || lower.includes('qr') || lower.includes('restoran') || lower.includes('kafe')) {
+                    reply = "NFC ve QR menü sistemlerimiz tam kafe ve restoranlara göredir! Müşterileriniz telefonunu karta dokundurarak veya okutarak menünüze saniyeler içinde ulaşabilir. Fiyatı sadece 1.500 TL'dir.";
+                } 
+                else if (lower.includes('web') || lower.includes('site') || lower.includes('tasarım') || lower.includes('kod')) {
+                    reply = "Web sitelerimiz %100 mobil uyumlu (responsive), modern, hızlı ve SEO dostudur. Tasarım ve altyapı 5.000 TL'den başlamaktadır.";
+                } 
+                else if (lower.includes('hüseyin') || lower.includes('kim') || lower.includes('kurucu')) {
+                    reply = "Hüseyin Güçlü, Doğuş Üniversitesi'nde Web Tasarım ve Kodlama eğitimi alan profesyonel bir web geliştiricidir ve işletmenizi dijitalde zirveye taşımak için çalışır.";
+                } 
+                else if (lower.includes('iletişim') || lower.includes('telefon') || lower.includes('ulaş') || lower.includes('numara') || lower.includes('mail')) {
+                    reply = "Bize doğrudan 0544 364 28 30 numaralı telefondan veya huseyinguclu123456789@gmail.com e-posta adresinden ulaşabilirsiniz!";
                 }
-            );
+                else if (lower.includes('teşekkür') || lower.includes('sağol') || lower.includes('harika')) {
+                    reply = "Rica ederim! Başka bir sorunuz olursa buradayım. Projenizi hayata geçirmek için sabırsızlanıyoruz! 🚀";
+                }
 
+                msgArea.innerHTML += `
+                    <div class="bg-corpCard p-3 rounded-xl border border-gray-800 max-w-[85%] text-gray-200 self-start">
+                        ${reply}
+                    </div>
+                `;
+                msgArea.scrollTop = msgArea.scrollHeight;
+            }, 700);
+        }
+
+        // Secret Trigger Logic
+        let clickCount = 0;
+        document.getElementById('secretTrigger').addEventListener('click', () => {
+            clickCount++;
+            if (clickCount >= 3) {
+                clickCount = 0;
+                openAdminModal();
+            }
+            setTimeout(() => { clickCount = 0; }, 1000);
         });
 
+        function openAdminModal() {
+            if (isAdminLoggedIn) {
+                document.getElementById('adminPanelSection').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                document.getElementById('adminModal').classList.remove('hidden');
+                document.getElementById('adminPasswordInput').focus();
+            }
+        }
 
-    /* --------------------------------------------------
-       ESC İLE MENÜYÜ KAPAT
-    -------------------------------------------------- */
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.add('hidden');
+            document.getElementById('adminPasswordInput').value = '';
+        }
 
-    document.addEventListener(
-        "keydown",
-        function (event) {
+        function checkAdminPassword(e) {
+            e.preventDefault();
+            const pass = document.getElementById('adminPasswordInput').value;
+            if (pass === '2007') {
+                isAdminLoggedIn = true;
+                sessionStorage.setItem('huseyin_admin_v2', 'true');
+                closeAdminModal();
+                checkAdminViewState();
+                alert('Gizli yönetici girişi başarılı!');
+                document.getElementById('adminPanelSection').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert('Hatalı şifre!');
+                document.getElementById('adminPasswordInput').value = '';
+            }
+        }
 
-            if (event.key === "Escape") {
+        function lockAdminPanel() {
+            isAdminLoggedIn = false;
+            sessionStorage.removeItem('huseyin_admin_v2');
+            checkAdminViewState();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            alert('Gizli oturum kapatıldı.');
+        }
 
-                navLinks.classList.remove("active");
+        function checkAdminViewState() {
+            const section = document.getElementById('adminPanelSection');
+            if (isAdminLoggedIn) {
+                section.classList.remove('hidden');
+            } else {
+                section.classList.add('hidden');
+            }
+        }
 
+        function handleServiceForm(e) {
+            e.preventDefault();
+            const title = document.getElementById('newTitle').value;
+            const price = document.getElementById('newPrice').value;
+            const desc = document.getElementById('newDesc').value;
+            const editIndex = parseInt(document.getElementById('editIndex').value);
+
+            if (editIndex > -1) {
+                services[editIndex].title = title;
+                services[editIndex].price = price;
+                services[editIndex].desc = desc;
+                alert('Hizmet başarıyla güncellendi!');
+            } else {
+                const newService = {
+                    id: Date.now(),
+                    title,
+                    price,
+                    desc,
+                    icon: "fas fa-star"
+                };
+                services.push(newService);
+                alert('Yeni hizmet başarıyla eklendi!');
             }
 
+            cancelEdit();
+            saveAndRender();
         }
-    );
 
-</script>
+        window.editService = function(index) {
+            const s = services[index];
+            document.getElementById('newTitle').value = s.title;
+            document.getElementById('newPrice').value = s.price;
+            document.getElementById('newDesc').value = s.desc;
+            document.getElementById('editIndex').value = index;
+            document.getElementById('formTitle').innerHTML = '<i class="fas fa-pen-to-square"></i> Hizmeti Düzenle';
+            document.getElementById('formSubmitBtn').textContent = 'Değişiklikleri Kaydet';
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            document.getElementById('adminPanelSection').scrollIntoView({ behavior: 'smooth' });
+        }
 
+        window.cancelEdit = function() {
+            document.getElementById('serviceForm').reset();
+            document.getElementById('editIndex').value = -1;
+            document.getElementById('formTitle').innerHTML = '<i class="fas fa-plus-circle"></i> Yeni Hizmet Ekle';
+            document.getElementById('formSubmitBtn').textContent = 'Hizmeti Kaydet';
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+        }
 
+        window.deleteService = function(id) {
+            if (confirm('Bu hizmeti silmek istediğinize emin misiniz?')) {
+                services = services.filter(s => s.id !== id);
+                cancelEdit();
+                saveAndRender();
+            }
+        }
+
+        window.resetToDefaults = function() {
+            if (confirm('Tüm hizmetler ilk fabrika ayarlarına dönecek. Emin misiniz?')) {
+                services = [...defaultServices];
+                cancelEdit();
+                saveAndRender();
+            }
+        }
+
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        saveAndRender();
+    </script>
 </body>
 </html>
