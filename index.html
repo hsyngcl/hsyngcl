@@ -22,7 +22,6 @@
                         corpBlue: '#2563eb',
                         corpLightBlue: '#38bdf8',
                         corpGray: '#94a3b8',
-                        // Light mode equivalents
                         lightBg: '#f8fafc',
                         lightCard: '#ffffff',
                         lightText: '#0f172a',
@@ -37,10 +36,7 @@
         }
     </script>
     <style>
-        .corp-box {
-            transition: all 0.3s ease;
-        }
-        /* Dark mode box style */
+        .corp-box { transition: all 0.3s ease; }
         .dark .corp-box {
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -51,7 +47,6 @@
             border-color: rgba(38, 189, 248, 0.4);
             transform: translateY(-3px);
         }
-        /* Light mode box style */
         .light .corp-box {
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
             border: 1px solid #e2e8f0;
@@ -180,7 +175,7 @@
             <div class="text-center mb-10 flex flex-col md:flex-row items-center justify-between gap-4">
                 <div class="text-left">
                     <span class="px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-corpBlue/10 text-corpLightBlue border border-corpBlue/20 mb-2 inline-block">
-                        🔐 Gizli Yönetici Paneli Aktif
+                        🔐 GitHub Bulut Paneli Aktif
                     </span>
                     <h2 class="text-2xl font-extrabold text-white dark:text-white light:text-lightText">Gelişmiş <span class="text-corpLightBlue">Kontrol Merkezi</span></h2>
                 </div>
@@ -201,8 +196,8 @@
                     <div class="text-xs text-corpGray">Aktif Hizmet Sayısı</div>
                 </div>
                 <div class="bg-corpDark dark:bg-corpDark light:bg-lightBg p-4 rounded-xl border border-gray-800 dark:border-gray-800 light:border-lightBorder text-center">
-                    <div class="text-2xl font-extrabold text-green-400">Aktif</div>
-                    <div class="text-xs text-corpGray">Güvenlik Durumu</div>
+                    <div class="text-2xl font-extrabold text-green-400">GitHub Senkronize</div>
+                    <div class="text-xs text-corpGray">Bulut Durumu</div>
                 </div>
             </div>
             
@@ -217,7 +212,7 @@
                 <textarea id="newDesc" rows="2" placeholder="Hizmet Açıklaması..." required class="w-full px-4 py-3 rounded-xl corp-box outline-none transition text-sm text-white dark:text-white light:text-lightText"></textarea>
                 <div class="flex gap-2">
                     <button type="submit" id="formSubmitBtn" class="flex-1 py-3 rounded-xl bg-corpBlue text-white font-extrabold hover:bg-blue-700 transition text-sm shadow-lg">
-                        Hizmeti Kaydet
+                        Hizmeti GitHub'a Kaydet
                     </button>
                     <button type="button" id="cancelEditBtn" onclick="cancelEdit()" class="hidden px-5 py-3 rounded-xl bg-gray-700 text-white font-bold hover:bg-gray-600 transition text-sm">
                         İptal
@@ -328,16 +323,13 @@
         <p><span id="secretTrigger" class="cursor-pointer select-none">&copy;</span> 2026 Hüseyin Güçlü. <span data-i18n="footer_rights">Tüm hakları saklıdır.</span></p>
     </footer>
 
-    <!-- AI CHATBOT WIDGET (Sohbet Edebilen Akıllı Asistan) -->
+    <!-- AI CHATBOT WIDGET -->
     <div class="fixed bottom-6 right-6 z-40">
-        <!-- Chat Toggle Button -->
         <button onclick="toggleAiChat()" id="aiChatBtn" class="w-14 h-14 rounded-full bg-corpBlue text-white flex items-center justify-center text-xl shadow-2xl hover:bg-blue-700 transition transform hover:scale-105 cursor-pointer">
             <i class="fas fa-robot"></i>
         </button>
 
-        <!-- Chat Window -->
         <div id="aiChatWindow" class="hidden absolute bottom-20 right-0 w-80 sm:w-96 corp-box rounded-2xl shadow-2xl overflow-hidden flex flex-col">
-            <!-- Chat Header -->
             <div class="bg-corpDark dark:bg-corpDark light:bg-lightCard p-4 border-b border-gray-800 dark:border-gray-800 light:border-lightBorder flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-full bg-corpBlue/20 text-corpLightBlue flex items-center justify-center font-bold">
@@ -351,14 +343,12 @@
                 <button onclick="toggleAiChat()" class="text-gray-400 hover:text-white cursor-pointer"><i class="fas fa-times"></i></button>
             </div>
 
-            <!-- Chat Messages Area -->
             <div id="aiChatMessages" class="p-4 h-80 overflow-y-auto space-y-3 text-sm bg-corpDark/50 dark:bg-corpDark/50 light:bg-lightBg flex flex-col">
                 <div id="aiInitialMsg" class="corp-box p-3 rounded-xl max-w-[85%] text-gray-200 dark:text-gray-200 light:text-lightText self-start">
                     Merhaba! Ben Hüseyin Güçlü'nün yapay zeka asistanıyım. Projeleriniz, web tasarımı veya NFC çözümleri hakkında benimle sohbet edebilir, aklınıza takılan her şeyi sorabilirsiniz! 😊
                 </div>
             </div>
 
-            <!-- Chat Input Area -->
             <div class="p-3 bg-corpDark dark:bg-corpDark light:bg-lightCard border-t border-gray-800 dark:border-gray-800 light:border-lightBorder flex gap-2">
                 <input type="text" id="aiUserInput" placeholder="Asistanla sohbet edin..." data-i18n-placeholder="ai_input_placeholder" onkeypress="if(event.key === 'Enter') sendAiMessage()" class="flex-1 px-4 py-2.5 rounded-xl corp-box text-xs text-white dark:text-white light:text-lightText outline-none">
                 <button onclick="sendAiMessage()" class="px-4 py-2.5 rounded-xl bg-corpBlue text-white font-bold text-xs hover:bg-blue-700 transition cursor-pointer">
@@ -368,9 +358,14 @@
         </div>
     </div>
 
-    <!-- JAVASCRIPT & MULTI-LANGUAGE / THEME ENGINE -->
+    <!-- JAVASCRIPT & GITHUB CLOUD ENGINE -->
     <script>
-        // Translations Dictionary
+        // GITHUB CONFIGURATION
+        const GH_USER = "hsyngcl";
+        const GH_REPO = "hsyngcl";
+        const GH_FILE = "services.json";
+        const GH_TOKEN = "Ghp_YMnLqQRpmhF2dvSzWzQXUxjLxJmS6335SSfQ"; // Tanımlanan GitHub Token
+
         const translations = {
             tr: {
                 metaTitle: "Hüseyin Güçlü | Profesyonel Web Tasarım & NFC Dijital Çözümler",
@@ -471,20 +466,61 @@
             { id: 4, title: "NFC Google Yorum Kartı", price: "1.500 TL", desc: "Müşterilerinizin telefona tek dokunuşuyla doğrudan Google İşletme profilinize 5 yıldız vermesini sağlayın.", icon: "fas fa-star" }
         ];
 
-        const defaultServicesEn = [
-            { id: 1, title: "Professional Website", price: "$180", desc: "Mobile-friendly, SEO-optimized, modern and fast corporate/e-commerce web infrastructure.", icon: "fas fa-laptop-code" },
-            { id: 2, title: "NFC & QR Menu", price: "$55", desc: "Smart menu solution for cafes, restaurants and businesses that opens instantly with touch phones.", icon: "fas fa-utensils" },
-            { id: 3, title: "NFC Social Media Card", price: "$55", desc: "Transferring Instagram, TikTok, your website and all social accounts to phone with a single tap.", icon: "fas fa-share-nodes" },
-            { id: 4, title: "NFC Google Review Card", price: "$55", desc: "Let your customers give 5 stars directly to your Google Business profile with a single tap.", icon: "fas fa-star" }
-        ];
-
         let currentLang = localStorage.getItem('huseyin_lang') || 'tr';
         let currentTheme = localStorage.getItem('huseyin_theme') || 'dark';
-        
-        let services = JSON.parse(localStorage.getItem('huseyin_services_v3')) || (currentLang === 'en' ? defaultServicesEn : defaultServicesTr);
+        let services = [];
+        let fileSha = ""; // GitHub dosyasının güncelleme hash kodu
         let isAdminLoggedIn = sessionStorage.getItem('huseyin_admin_v3') === 'true';
 
-        // Theme Initialization & Logic
+        // GitHub'dan Verileri Çekme Fonksiyonu
+        async function fetchServicesFromGitHub() {
+            try {
+                const response = await fetch(`https://api.github.com/repos/${GH_USER}/${GH_REPO}/contents/${GH_FILE}`, {
+                    headers: { 'Authorization': `token ${GH_TOKEN}` }
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    fileSha = data.sha;
+                    const decodedContent = decodeURIComponent(escape(atob(data.content)));
+                    services = JSON.parse(decodedContent);
+                } else {
+                    services = [...defaultServicesTr];
+                }
+            } catch (err) {
+                services = [...defaultServicesTr];
+            }
+            renderAll();
+        }
+
+        // GitHub'a Verileri Kaydetme Fonksiyonu
+        async function saveServicesToGitHub() {
+            const contentEncoded = btoa(unescape(encodeURIComponent(JSON.stringify(services, null, 2))));
+            try {
+                const response = await fetch(`https://api.github.com/repos/${GH_USER}/${GH_REPO}/contents/${GH_FILE}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `token ${GH_TOKEN}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: "Update services.json via Admin Panel",
+                        content: contentEncoded,
+                        sha: fileSha
+                    })
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    fileSha = data.content.sha;
+                    alert(currentLang === 'tr' ? 'Değişiklikler GitHub Buluta başarıyla kaydedildi! Diğer kullanıcılar artık yeni listeyi görebilecek.' : 'Successfully saved to GitHub Cloud!');
+                } else {
+                    alert('GitHub kayıt hatası oluştu!');
+                }
+            } catch (err) {
+                alert('Bağlantı hatası!');
+            }
+            renderAll();
+        }
+
         function applyTheme() {
             const html = document.getElementById('htmlRoot');
             const body = document.getElementById('bodyElement');
@@ -514,41 +550,32 @@
             applyTheme();
         }
 
-        // Language Toggle & Translation Logic
         function applyLanguage() {
             document.getElementById('langText').textContent = currentLang === 'tr' ? 'EN' : 'TR';
             document.getElementById('langTextMobile').textContent = currentLang === 'tr' ? 'EN' : 'TR';
             document.getElementById('metaTitle').textContent = translations[currentLang].metaTitle;
             document.getElementById('aiInitialMsg').textContent = translations[currentLang].ai_welcome;
 
-            // Translate data-i18n elements
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (translations[currentLang][key]) {
-                    el.textContent = translations[currentLang][key];
-                }
+                if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
             });
 
-            // Translate placeholders
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
                 const key = el.getAttribute('data-i18n-placeholder');
-                if (translations[currentLang][key]) {
-                    el.placeholder = translations[currentLang][key];
-                }
+                if (translations[currentLang][key]) el.placeholder = translations[currentLang][key];
             });
 
             localStorage.setItem('huseyin_lang', currentLang);
-            saveAndRender();
+            renderAll();
         }
 
         function toggleLanguage() {
             currentLang = currentLang === 'tr' ? 'en' : 'tr';
-            // Dil değiştiğinde varsayılan servis dilini de uyarlayalım (eğer özel ekleme yapılmadıysa)
             applyLanguage();
         }
 
-        function saveAndRender() {
-            localStorage.setItem('huseyin_services_v3', JSON.stringify(services));
+        function renderAll() {
             renderServices();
             renderCalculator();
             renderAdminList();
@@ -602,9 +629,7 @@
                 cb.addEventListener('change', () => {
                     let total = 0;
                     checkboxes.forEach(item => {
-                        if (item.checked) {
-                            total += parseInt(item.getAttribute('data-price'));
-                        }
+                        if (item.checked) total += parseInt(item.getAttribute('data-price'));
                     });
                     const currency = currentLang === 'tr' ? ' TL' : '$';
                     totalPriceEl.textContent = total.toLocaleString(currentLang === 'tr' ? 'tr-TR' : 'en-US') + currency;
@@ -635,48 +660,24 @@
             });
         }
 
-        // Conversational AI Engine for Chatbot
         function toggleAiChat() {
-            const win = document.getElementById('aiChatWindow');
-            win.classList.toggle('hidden');
+            document.getElementById('aiChatWindow').classList.toggle('hidden');
         }
 
         function sendAiMessage() {
             const input = document.getElementById('aiUserInput');
             const text = input.value.trim();
             if (!text) return;
-
             const msgArea = document.getElementById('aiChatMessages');
-            
-            msgArea.innerHTML += `
-                <div class="bg-corpBlue text-white p-3 rounded-xl max-w-[85%] self-end">
-                    ${text}
-                </div>
-            `;
+            msgArea.innerHTML += `<div class="bg-corpBlue text-white p-3 rounded-xl max-w-[85%] self-end">${text}</div>`;
             input.value = '';
             msgArea.scrollTop = msgArea.scrollHeight;
 
             setTimeout(() => {
-                const lower = text.toLowerCase();
                 let reply = currentLang === 'tr' 
-                    ? "Bu konuda size memnuniyetle yardımcı olurum! Hüseyin Güçlü profesyonel web tasarım ve NFC çözümleri sunmaktadır. Detaylı bilgi için iletişim formunu doldurabilir ya da 0544 364 28 30 numarasını arayabilirsiniz."
-                    : "I'll be happy to help you with that! Hüseyin Güçlü offers professional web design and NFC solutions. You can fill out the contact form or call 0544 364 28 30 for detailed information.";
-
-                if (lower.includes('nasılsın') || lower.includes('merhaba') || lower.includes('selam') || lower.includes('hello') || lower.includes('hi')) {
-                    reply = currentLang === 'tr' ? "Merhaba! Harikayım, teşekkür ederim. Size nasıl yardımcı olabilirim?" : "Hello! I'm great, thank you. How can I help you today?";
-                } 
-                else if (lower.includes('fiyat') || lower.includes('price') || lower.includes('cost') || lower.includes('ücret')) {
-                    reply = currentLang === 'tr' ? "Web siteleri 5.000 TL, NFC çözümlerimiz 1.500 TL'den başlamaktadır." : "Websites start at $180, and NFC solutions start at $55.";
-                }
-                else if (lower.includes('iletisim') || lower.includes('contact') || lower.includes('phone') || lower.includes('telefon')) {
-                    reply = currentLang === 'tr' ? "Bize 0544 364 28 30 numarasından ulaşabilirsiniz!" : "You can reach us at 0544 364 28 30!";
-                }
-
-                msgArea.innerHTML += `
-                    <div class="corp-box p-3 rounded-xl max-w-[85%] self-start">
-                        ${reply}
-                    </div>
-                `;
+                    ? "Bu konuda size memnuniyetle yardımcı olurum! Hüseyin Güçlü profesyonel web tasarım ve NFC çözümleri sunmaktadır." 
+                    : "I'll be happy to help you with that! Hüseyin Güçlü offers professional web design and NFC solutions.";
+                msgArea.innerHTML += `<div class="corp-box p-3 rounded-xl max-w-[85%] self-start">${reply}</div>`;
                 msgArea.scrollTop = msgArea.scrollHeight;
             }, 700);
         }
@@ -708,8 +709,7 @@
 
         function checkAdminPassword(e) {
             e.preventDefault();
-            const pass = document.getElementById('adminPasswordInput').value;
-            if (pass === '2007') {
+            if (document.getElementById('adminPasswordInput').value === '2007') {
                 isAdminLoggedIn = true;
                 sessionStorage.setItem('huseyin_admin_v3', 'true');
                 closeAdminModal();
@@ -731,11 +731,8 @@
 
         function checkAdminViewState() {
             const section = document.getElementById('adminPanelSection');
-            if (isAdminLoggedIn) {
-                section.classList.remove('hidden');
-            } else {
-                section.classList.add('hidden');
-            }
+            if (isAdminLoggedIn) section.classList.remove('hidden');
+            else section.classList.add('hidden');
         }
 
         function handleServiceForm(e) {
@@ -749,21 +746,12 @@
                 services[editIndex].title = title;
                 services[editIndex].price = price;
                 services[editIndex].desc = desc;
-                alert('Başarıyla güncellendi!');
             } else {
-                const newService = {
-                    id: Date.now(),
-                    title,
-                    price,
-                    desc,
-                    icon: "fas fa-star"
-                };
-                services.push(newService);
-                alert('Yeni hizmet eklendi!');
+                services.push({ id: Date.now(), title, price, desc, icon: "fas fa-star" });
             }
 
             cancelEdit();
-            saveAndRender();
+            saveServicesToGitHub();
         }
 
         window.editService = function(index) {
@@ -781,38 +769,31 @@
         }
 
         window.deleteService = function(id) {
-            if (confirm(currentLang === 'tr' ? 'Silmek istediğinize emin misiniz?' : 'Are you sure you want to delete?')) {
+            if (confirm(currentLang === 'tr' ? 'Silmek istediğinize emin misiniz?' : 'Are you sure?')) {
                 services = services.filter(s => s.id !== id);
                 cancelEdit();
-                saveAndRender();
+                saveServicesToGitHub();
             }
         }
 
         window.resetToDefaults = function() {
             if (confirm('Fabrika ayarlarına dönülsün mü?')) {
-                services = currentLang === 'en' ? [...defaultServicesEn] : [...defaultServicesTr];
+                services = [...defaultServicesTr];
                 cancelEdit();
-                saveAndRender();
+                saveServicesToGitHub();
             }
         }
 
         const menuBtn = document.getElementById('menuBtn');
         const mobileMenu = document.getElementById('mobileMenu');
         const mobileLinks = document.querySelectorAll('.mobile-link');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileLinks.forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-
-        // Initial setup calls
+        // Initial setup
         applyTheme();
         applyLanguage();
+        fetchServicesFromGitHub();
     </script>
 </body>
 </html>
