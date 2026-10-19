@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr" class="scroll-smooth">
+<html lang="tr" class="scroll-smooth" id="htmlRoot">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hüseyin Güçlü | Profesyonel Web Tasarım & NFC Dijital Çözümler</title>
+    <title id="metaTitle">Hüseyin Güçlü | Profesyonel Web Tasarım & NFC Dijital Çözümler</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -13,6 +13,7 @@
     
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
@@ -20,7 +21,13 @@
                         corpCard: '#1e293b',
                         corpBlue: '#2563eb',
                         corpLightBlue: '#38bdf8',
-                        corpGray: '#94a3b8'
+                        corpGray: '#94a3b8',
+                        // Light mode equivalents
+                        lightBg: '#f8fafc',
+                        lightCard: '#ffffff',
+                        lightText: '#0f172a',
+                        lightGray: '#64748b',
+                        lightBorder: '#e2e8f0'
                     },
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', 'sans-serif']
@@ -31,65 +38,99 @@
     </script>
     <style>
         .corp-box {
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.08);
             transition: all 0.3s ease;
         }
-        .corp-box:hover {
+        /* Dark mode box style */
+        .dark .corp-box {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background-color: #1e293b;
+        }
+        .dark .corp-box:hover {
             box-shadow: 0 10px 30px rgba(37, 99, 235, 0.15);
             border-color: rgba(38, 189, 248, 0.4);
             transform: translateY(-3px);
         }
+        /* Light mode box style */
+        .light .corp-box {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            background-color: #ffffff;
+        }
+        .light .corp-box:hover {
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.1);
+            border-color: rgba(37, 99, 235, 0.4);
+            transform: translateY(-3px);
+        }
     </style>
 </head>
-<body class="bg-corpDark text-gray-100 font-sans selection:bg-corpBlue selection:text-white">
+<body class="bg-corpDark text-gray-100 font-sans selection:bg-corpBlue selection:text-white transition-colors duration-300" id="bodyElement">
 
     <!-- HEADER / NAVBAR -->
-    <header class="fixed top-0 left-0 w-full z-50 bg-corpDark/90 backdrop-blur-md border-b border-gray-800">
+    <header class="fixed top-0 left-0 w-full z-50 bg-corpDark/90 dark:bg-corpDark/90 light:bg-white/90 backdrop-blur-md border-b border-gray-800 dark:border-gray-800 light:border-lightBorder transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="#hero" class="text-2xl font-extrabold tracking-wider text-white">
+            <a href="#hero" class="text-2xl font-extrabold tracking-wider text-white dark:text-white light:text-lightText">
                 HÜSEYİN <span class="text-corpLightBlue">GÜÇLÜ</span>
             </a>
 
             <!-- Desktop Menu -->
-            <nav class="hidden md:flex items-center gap-8 font-medium">
-                <a href="#hero" class="hover:text-corpLightBlue transition">Ana Sayfa</a>
-                <a href="#services" class="hover:text-corpLightBlue transition">Hizmetler & Fiyatlar</a>
-                <a href="#calculator" class="hover:text-corpLightBlue transition">Bütçe Hesapla</a>
-                <a href="#about" class="hover:text-corpLightBlue transition">Hakkımda</a>
-                <a href="#contact" class="px-5 py-2.5 rounded-xl bg-corpBlue text-white font-bold hover:bg-blue-700 transition shadow-lg shadow-corpBlue/20">İletişim</a>
+            <nav class="hidden lg:flex items-center gap-6 font-medium">
+                <a href="#hero" data-i18n="nav_home" class="hover:text-corpLightBlue transition">Ana Sayfa</a>
+                <a href="#services" data-i18n="nav_services" class="hover:text-corpLightBlue transition">Hizmetler & Fiyatlar</a>
+                <a href="#calculator" data-i18n="nav_calc" class="hover:text-corpLightBlue transition">Bütçe Hesapla</a>
+                <a href="#about" data-i18n="nav_about" class="hover:text-corpLightBlue transition">Hakkımda</a>
+                
+                <!-- Theme Toggle Button -->
+                <button onclick="toggleTheme()" id="themeToggleBtn" class="w-10 h-10 rounded-xl bg-corpCard light:bg-lightBorder text-corpLightBlue flex items-center justify-center hover:scale-105 transition cursor-pointer" title="Tema Değiştir">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+
+                <!-- Language Toggle Button -->
+                <button onclick="toggleLanguage()" id="langToggleBtn" class="px-3 py-2 rounded-xl bg-corpBlue/20 text-corpLightBlue font-bold text-xs hover:bg-corpBlue hover:text-white transition cursor-pointer flex items-center gap-1.5">
+                    <i class="fas fa-globe"></i> <span id="langText">EN</span>
+                </button>
+
+                <a href="#contact" data-i18n="nav_contact" class="px-5 py-2.5 rounded-xl bg-corpBlue text-white font-bold hover:bg-blue-700 transition shadow-lg shadow-corpBlue/20">İletişim</a>
             </nav>
 
-            <!-- Mobile Menu Button -->
-            <button id="menuBtn" class="md:hidden text-2xl text-corpLightBlue focus:outline-none">
-                <i class="fas fa-bars"></i>
-            </button>
+            <!-- Mobile Action Buttons & Menu Trigger -->
+            <div class="flex items-center gap-3 lg:hidden">
+                <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-corpCard light:bg-lightBorder text-corpLightBlue flex items-center justify-center">
+                    <i class="fas fa-moon" id="themeIconMobile"></i>
+                </button>
+                <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg bg-corpBlue/20 text-corpLightBlue font-bold text-xs flex items-center gap-1">
+                    <i class="fas fa-globe"></i> <span id="langTextMobile">EN</span>
+                </button>
+                <button id="menuBtn" class="text-2xl text-corpLightBlue focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
         </div>
 
         <!-- Mobile Menu -->
-        <div id="mobileMenu" class="hidden md:hidden absolute top-20 left-0 w-full bg-cardCard/95 backdrop-blur-xl border-b border-gray-800 py-6 px-6 flex flex-col gap-4 text-center">
-            <a href="#hero" class="mobile-link text-lg hover:text-corpLightBlue transition">Ana Sayfa</a>
-            <a href="#services" class="mobile-link text-lg hover:text-corpLightBlue transition">Hizmetler & Fiyatlar</a>
-            <a href="#calculator" class="mobile-link text-lg hover:text-corpLightBlue transition">Bütçe Hesapla</a>
-            <a href="#about" class="mobile-link text-lg hover:text-corpLightBlue transition">Hakkımda</a>
-            <a href="#contact" class="mobile-link px-5 py-3 rounded-xl bg-corpBlue text-white font-bold">İletişim</a>
+        <div id="mobileMenu" class="hidden lg:hidden absolute top-20 left-0 w-full bg-corpCard light:bg-white backdrop-blur-xl border-b border-gray-800 dark:border-gray-800 light:border-lightBorder py-6 px-6 flex flex-col gap-4 text-center">
+            <a href="#hero" data-i18n="nav_home" class="mobile-link text-lg hover:text-corpLightBlue transition">Ana Sayfa</a>
+            <a href="#services" data-i18n="nav_services" class="mobile-link text-lg hover:text-corpLightBlue transition">Hizmetler & Fiyatlar</a>
+            <a href="#calculator" data-i18n="nav_calc" class="mobile-link text-lg hover:text-corpLightBlue transition">Bütçe Hesapla</a>
+            <a href="#about" data-i18n="nav_about" class="mobile-link text-lg hover:text-corpLightBlue transition">Hakkımda</a>
+            <a href="#contact" data-i18n="nav_contact" class="mobile-link px-5 py-3 rounded-xl bg-corpBlue text-white font-bold">İletişim</a>
         </div>
     </header>
 
     <!-- SECRET ADMIN LOGIN MODAL -->
     <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center px-4">
-        <div class="bg-corpCard border border-gray-700 p-8 rounded-3xl max-w-md w-full relative corp-box">
+        <div class="corp-box p-8 rounded-3xl max-w-md w-full relative">
             <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl"><i class="fas fa-times"></i></button>
             <div class="text-center mb-6">
                 <div class="w-12 h-12 rounded-xl bg-corpBlue/20 text-corpLightBlue flex items-center justify-center text-xl mx-auto mb-3">
                     <i class="fas fa-user-shield"></i>
                 </div>
-                <h3 class="text-xl font-bold">Gizli Yönetici Girişi</h3>
-                <p class="text-xs text-corpGray mt-1">Bu alana sadece yetkili (Hüseyin Güçlü) erişebilir.</p>
+                <h3 class="text-xl font-bold" data-i18n="admin_title">Gizli Yönetici Girişi</h3>
+                <p class="text-xs text-corpGray mt-1" data-i18n="admin_desc">Bu alana sadece yetkili (Hüseyin Güçlü) erişebilir.</p>
             </div>
             <form onsubmit="checkAdminPassword(event)" class="space-y-4">
-                <input type="password" id="adminPasswordInput" placeholder="Yönetici Şifresi" required class="w-full px-4 py-3 rounded-xl bg-corpDark border border-gray-700 focus:border-corpLightBlue outline-none transition text-center text-lg tracking-widest text-white">
-                <button type="submit" class="w-full py-3 rounded-xl bg-corpBlue text-white font-extrabold hover:bg-blue-700 transition text-sm shadow-lg">
+                <input type="password" id="adminPasswordInput" placeholder="Yönetici Şifresi" data-i18n-placeholder="admin_pass_placeholder" required class="w-full px-4 py-3 rounded-xl bg-corpDark dark:bg-corpDark light:bg-lightBg border border-gray-700 dark:border-gray-700 light:border-lightBorder focus:border-corpLightBlue outline-none transition text-center text-lg tracking-widest text-white dark:text-white light:text-lightText">
+                <button type="submit" data-i18n="admin_btn" class="w-full py-3 rounded-xl bg-corpBlue text-white font-extrabold hover:bg-blue-700 transition text-sm shadow-lg">
                     Paneli Aç
                 </button>
             </form>
@@ -99,20 +140,20 @@
     <!-- HERO SECTION -->
     <section id="hero" class="min-h-screen pt-32 pb-20 flex items-center justify-center px-6 relative overflow-hidden">
         <div class="max-w-4xl mx-auto text-center z-10">
-            <span class="px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-corpBlue/10 text-corpLightBlue border border-corpBlue/20 mb-6 inline-block">
+            <span data-i18n="hero_badge" class="px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-corpBlue/10 text-corpLightBlue border border-corpBlue/20 mb-6 inline-block">
                 Profesyonel Web Tasarım & Dijital Çözümler
             </span>
-            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight text-white">
-                İşletmenizi Dijital Dünyaya <span class="text-corpLightBlue">Taşıyın</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight text-white dark:text-white light:text-lightText">
+                <span data-i18n="hero_title_1">İşletmenizi Dijital Dünyaya</span> <span class="text-corpLightBlue" data-i18n="hero_title_2">Taşıyın</span>
             </h1>
-            <p class="text-corpGray text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+            <p data-i18n="hero_desc" class="text-corpGray text-lg md:text-xl mb-10 max-w-2xl mx-auto">
                 Modern web tasarım projelerinden akıllı NFC menü sistemlerine kadar ihtiyacınız olan tüm kurumsal çözümler.
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-corpBlue text-white font-bold text-lg hover:bg-blue-700 transition shadow-lg shadow-corpBlue/25">
+                <a href="#services" data-i18n="hero_btn_services" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-corpBlue text-white font-bold text-lg hover:bg-blue-700 transition shadow-lg shadow-corpBlue/25">
                     Hizmetleri İncele
                 </a>
-                <a href="tel:05443642830" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-corpCard border border-gray-700 hover:border-corpLightBlue font-bold text-lg transition flex items-center justify-center gap-3 text-white">
+                <a href="tel:05443642830" class="w-full sm:w-auto px-8 py-4 rounded-xl corp-box font-bold text-lg transition flex items-center justify-center gap-3 text-white dark:text-white light:text-lightText">
                     <i class="fas fa-phone text-corpLightBlue"></i> 0544 364 28 30
                 </a>
             </div>
@@ -122,8 +163,10 @@
     <!-- SERVICES & PRICING -->
     <section id="services" class="py-24 px-6 max-w-7xl mx-auto">
         <div class="text-center mb-16">
-            <h2 class="text-3xl md:text-5xl font-extrabold mb-4 text-white">Hizmetlerimiz & <span class="text-corpLightBlue">Fiyatlar</span></h2>
-            <p class="text-corpGray">Şeffaf fiyatlandırma ve kaliteli kurumsal çözümler.</p>
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-4 text-white dark:text-white light:text-lightText">
+                <span data-i18n="services_title_1">Hizmetlerimiz &</span> <span class="text-corpLightBlue" data-i18n="services_title_2">Fiyatlar</span>
+            </h2>
+            <p data-i18n="services_desc" class="text-corpGray">Şeffaf fiyatlandırma ve kaliteli kurumsal çözümler.</p>
         </div>
 
         <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -133,13 +176,13 @@
 
     <!-- ADVANCED SECRET ADMIN PANEL SECTION -->
     <section id="adminPanelSection" class="py-24 px-6 max-w-4xl mx-auto hidden">
-        <div class="corp-box bg-corpCard p-8 md:p-12 rounded-3xl border border-corpBlue/50">
+        <div class="corp-box p-8 md:p-12 rounded-3xl border border-corpBlue/50">
             <div class="text-center mb-10 flex flex-col md:flex-row items-center justify-between gap-4">
                 <div class="text-left">
                     <span class="px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-corpBlue/10 text-corpLightBlue border border-corpBlue/20 mb-2 inline-block">
                         🔐 Gizli Yönetici Paneli Aktif
                     </span>
-                    <h2 class="text-2xl font-extrabold text-white">Gelişmiş <span class="text-corpLightBlue">Kontrol Merkezi</span></h2>
+                    <h2 class="text-2xl font-extrabold text-white dark:text-white light:text-lightText">Gelişmiş <span class="text-corpLightBlue">Kontrol Merkezi</span></h2>
                 </div>
                 <div class="flex items-center gap-3">
                     <button onclick="resetToDefaults()" class="px-4 py-2 rounded-xl bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500 hover:text-darkBg transition text-xs font-bold">
@@ -153,25 +196,25 @@
 
             <!-- Stats Bar -->
             <div class="grid grid-cols-2 gap-4 mb-8">
-                <div class="bg-corpDark p-4 rounded-xl border border-gray-800 text-center">
+                <div class="bg-corpDark dark:bg-corpDark light:bg-lightBg p-4 rounded-xl border border-gray-800 dark:border-gray-800 light:border-lightBorder text-center">
                     <div class="text-2xl font-extrabold text-corpLightBlue" id="statCount">0</div>
                     <div class="text-xs text-corpGray">Aktif Hizmet Sayısı</div>
                 </div>
-                <div class="bg-corpDark p-4 rounded-xl border border-gray-800 text-center">
+                <div class="bg-corpDark dark:bg-corpDark light:bg-lightBg p-4 rounded-xl border border-gray-800 dark:border-gray-800 light:border-lightBorder text-center">
                     <div class="text-2xl font-extrabold text-green-400">Aktif</div>
                     <div class="text-xs text-corpGray">Güvenlik Durumu</div>
                 </div>
             </div>
             
             <!-- Add / Edit Form -->
-            <form id="serviceForm" onsubmit="handleServiceForm(event)" class="space-y-4 mb-10 bg-corpDark p-6 rounded-2xl border border-gray-800">
+            <form id="serviceForm" onsubmit="handleServiceForm(event)" class="space-y-4 mb-10 bg-corpDark dark:bg-corpDark light:bg-lightBg p-6 rounded-2xl border border-gray-800 dark:border-gray-800 light:border-lightBorder">
                 <h3 id="formTitle" class="text-lg font-bold text-corpLightBlue mb-4"><i class="fas fa-plus-circle"></i> Yeni Hizmet Ekle</h3>
                 <input type="hidden" id="editIndex" value="-1">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <input type="text" id="newTitle" placeholder="Hizmet Adı (Örn: Mobil Uygulama)" required class="px-4 py-3 rounded-xl bg-corpCard border border-gray-700 focus:border-corpLightBlue outline-none transition text-sm text-white">
-                    <input type="text" id="newPrice" placeholder="Fiyat (Örn: 3.000 TL)" required class="px-4 py-3 rounded-xl bg-corpCard border border-gray-700 focus:border-corpLightBlue outline-none transition text-sm text-white">
+                    <input type="text" id="newTitle" placeholder="Hizmet Adı (Örn: Mobil Uygulama)" required class="px-4 py-3 rounded-xl corp-box outline-none transition text-sm text-white dark:text-white light:text-lightText">
+                    <input type="text" id="newPrice" placeholder="Fiyat (Örn: 3.000 TL)" required class="px-4 py-3 rounded-xl corp-box outline-none transition text-sm text-white dark:text-white light:text-lightText">
                 </div>
-                <textarea id="newDesc" rows="2" placeholder="Hizmet Açıklaması..." required class="w-full px-4 py-3 rounded-xl bg-corpCard border border-gray-700 focus:border-corpLightBlue outline-none transition text-sm text-white"></textarea>
+                <textarea id="newDesc" rows="2" placeholder="Hizmet Açıklaması..." required class="w-full px-4 py-3 rounded-xl corp-box outline-none transition text-sm text-white dark:text-white light:text-lightText"></textarea>
                 <div class="flex gap-2">
                     <button type="submit" id="formSubmitBtn" class="flex-1 py-3 rounded-xl bg-corpBlue text-white font-extrabold hover:bg-blue-700 transition text-sm shadow-lg">
                         Hizmeti Kaydet
@@ -182,7 +225,7 @@
                 </div>
             </form>
 
-            <h3 class="text-lg font-bold mb-4 text-gray-300">Hizmetleri Düzenle veya Kaldır</h3>
+            <h3 class="text-lg font-bold mb-4 text-gray-300 dark:text-gray-300 light:text-lightText">Hizmetleri Düzenle veya Kaldır</h3>
             <div id="adminServicesList" class="space-y-3">
                 <!-- Admin items -->
             </div>
@@ -191,22 +234,24 @@
 
     <!-- INTERACTIVE COST CALCULATOR -->
     <section id="calculator" class="py-24 px-6 max-w-4xl mx-auto">
-        <div class="corp-box bg-corpCard p-8 md:p-12 rounded-3xl">
+        <div class="corp-box p-8 md:p-12 rounded-3xl">
             <div class="text-center mb-10">
-                <h2 class="text-2xl md:text-3xl font-extrabold mb-2 text-white">Hızlı Proje <span class="text-corpLightBlue">Bütçe Hesaplayıcı</span></h2>
-                <p class="text-corpGray text-sm">İhtiyacınız olan hizmetleri seçin, tahmini bütçeyi anında görün.</p>
+                <h2 class="text-2xl md:text-3xl font-extrabold mb-2 text-white dark:text-white light:text-lightText">
+                    <span data-i18n="calc_title_1">Hızlı Proje</span> <span class="text-corpLightBlue" data-i18n="calc_title_2">Bütçe Hesaplayıcı</span>
+                </h2>
+                <p data-i18n="calc_desc" class="text-corpGray text-sm">İhtiyacınız olan hizmetleri seçin, tahmini bütçeyi anında görün.</p>
             </div>
             
             <div id="calculatorList" class="space-y-4 mb-8">
                 <!-- Calculator items -->
             </div>
 
-            <div class="flex flex-col sm:flex-row items-center justify-between pt-6 border-t border-gray-800 gap-4">
+            <div class="flex flex-col sm:flex-row items-center justify-between pt-6 border-t border-gray-800 dark:border-gray-800 light:border-lightBorder gap-4">
                 <div>
-                    <span class="text-corpGray text-sm">Tahmini Toplam Tutar:</span>
+                    <span data-i18n="calc_total" class="text-corpGray text-sm">Tahmini Toplam Tutar:</span>
                     <div id="totalPrice" class="text-3xl font-extrabold text-corpLightBlue">0 TL</div>
                 </div>
-                <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-corpBlue text-white font-bold text-center hover:bg-blue-700 transition shadow-lg shadow-corpBlue/25">
+                <a href="#contact" data-i18n="calc_btn" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-corpBlue text-white font-bold text-center hover:bg-blue-700 transition shadow-lg shadow-corpBlue/25">
                     Bu Paketle Teklif İste
                 </a>
             </div>
@@ -215,63 +260,63 @@
 
     <!-- ABOUT SECTION -->
     <section id="about" class="py-24 px-6 max-w-5xl mx-auto text-center">
-        <h2 class="text-3xl md:text-5xl font-extrabold mb-6 text-white">Hakkımda</h2>
-        <p class="text-corpGray text-lg leading-relaxed max-w-3xl mx-auto mb-10">
-            Merhaba, ben <strong class="text-white">Hüseyin Güçlü</strong>. Doğuş Üniversitesi'nde Web Tasarım ve Kodlama eğitimi alıyor; modern kurumsal web siteleri, mobil uyumlu arayüzler ve işletmeler için yeni nesil NFC teknolojileri geliştiriyorum.
+        <h2 data-i18n="about_title" class="text-3xl md:text-5xl font-extrabold mb-6 text-white dark:text-white light:text-lightText">Hakkımda</h2>
+        <p data-i18n="about_desc" class="text-corpGray text-lg leading-relaxed max-w-3xl mx-auto mb-10">
+            Merhaba, ben <strong class="text-white dark:text-white light:text-lightText">Hüseyin Güçlü</strong>. Doğuş Üniversitesi'nde Web Tasarım ve Kodlama eğitimi alıyor; modern kurumsal web siteleri, mobil uyumlu arayüzler ve işletmeler için yeni nesil NFC teknolojileri geliştiriyorum.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-corpCard p-6 rounded-2xl border border-gray-800">
+            <div class="corp-box p-6 rounded-2xl">
                 <div class="text-3xl font-extrabold text-corpLightBlue mb-2">%100</div>
-                <div class="text-corpGray text-sm">Mobil Uyumluluk</div>
+                <div data-i18n="about_box1" class="text-corpGray text-sm">Mobil Uyumluluk</div>
             </div>
-            <div class="bg-corpCard p-6 rounded-2xl border border-gray-800">
-                <div class="text-3xl font-extrabold text-corpLightBlue mb-2">Modern</div>
-                <div class="text-corpGray text-sm">Kurumsal Tasarım</div>
+            <div class="corp-box p-6 rounded-2xl">
+                <div class="text-3xl font-extrabold text-corpLightBlue mb-2" data-i18n="about_box2_val">Modern</div>
+                <div data-i18n="about_box2" class="text-corpGray text-sm">Kurumsal Tasarım</div>
             </div>
-            <div class="bg-corpCard p-6 rounded-2xl border border-gray-800">
-                <div class="text-3xl font-extrabold text-corpLightBlue mb-2">Hızlı</div>
-                <div class="text-corpGray text-sm">Teslimat & Destek</div>
+            <div class="corp-box p-6 rounded-2xl">
+                <div class="text-3xl font-extrabold text-corpLightBlue mb-2" data-i18n="about_box3_val">Hızlı</div>
+                <div data-i18n="about_box3" class="text-corpGray text-sm">Teslimat & Destek</div>
             </div>
         </div>
     </section>
 
     <!-- CONTACT SECTION -->
     <section id="contact" class="py-24 px-6 max-w-4xl mx-auto">
-        <div class="corp-box bg-corpCard p-8 md:p-12 rounded-3xl">
+        <div class="corp-box p-8 md:p-12 rounded-3xl">
             <div class="text-center mb-12">
-                <h2 class="text-3xl font-extrabold mb-3 text-white">İletişime Geçin</h2>
-                <p class="text-corpGray">Projelerinizi hayata geçirmek için hemen arayın veya mesaj gönderin.</p>
+                <h2 data-i18n="contact_title" class="text-3xl font-extrabold mb-3 text-white dark:text-white light:text-lightText">İletişime Geçin</h2>
+                <p data-i18n="contact_desc" class="text-corpGray">Projelerinizi hayata geçirmek için hemen arayın veya mesaj gönderin.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-                <a href="tel:05443642830" class="flex items-center gap-4 p-5 rounded-2xl bg-corpDark border border-gray-800 hover:border-corpLightBlue transition">
+                <a href="tel:05443642830" class="flex items-center gap-4 p-5 rounded-2xl bg-corpDark dark:bg-corpDark light:bg-lightBg border border-gray-800 dark:border-gray-800 light:border-lightBorder hover:border-corpLightBlue transition">
                     <div class="w-12 h-12 rounded-xl bg-corpBlue/20 text-corpLightBlue flex items-center justify-center text-xl">
                         <i class="fas fa-phone"></i>
                     </div>
                     <div>
-                        <div class="text-xs text-corpGray">Telefon</div>
-                        <div class="font-bold text-lg text-white">0544 364 28 30</div>
+                        <div data-i18n="contact_phone_label" class="text-xs text-corpGray">Telefon</div>
+                        <div class="font-bold text-lg text-white dark:text-white light:text-lightText">0544 364 28 30</div>
                     </div>
                 </a>
 
-                <a href="mailto:huseyinguclu123456789@gmail.com" class="flex items-center gap-4 p-5 rounded-2xl bg-corpDark border border-gray-800 hover:border-corpLightBlue transition">
+                <a href="mailto:huseyinguclu123456789@gmail.com" class="flex items-center gap-4 p-5 rounded-2xl bg-corpDark dark:bg-corpDark light:bg-lightBg border border-gray-800 dark:border-gray-800 light:border-lightBorder hover:border-corpLightBlue transition">
                     <div class="w-12 h-12 rounded-xl bg-corpBlue/20 text-corpLightBlue flex items-center justify-center text-xl">
                         <i class="fas fa-envelope"></i>
                     </div>
                     <div>
-                        <div class="text-xs text-corpGray">E-posta</div>
-                        <div class="font-bold text-sm truncate max-w-[200px] text-white">huseyinguclu123456789@gmail.com</div>
+                        <div data-i18n="contact_email_label" class="text-xs text-corpGray">E-posta</div>
+                        <div class="font-bold text-sm truncate max-w-[200px] text-white dark:text-white light:text-lightText">huseyinguclu123456789@gmail.com</div>
                     </div>
                 </a>
             </div>
 
-            <form onsubmit="event.preventDefault(); alert('Mesajınız başarıyla Hüseyin Güçlüye iletildi!');" class="space-y-6">
+            <form onsubmit="event.preventDefault(); alert(currentLang === 'tr' ? 'Mesajınız başarıyla Hüseyin Güçlüye iletildi!' : 'Your message has been successfully sent to Hüseyin Güçlü!');" class="space-y-6">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <input type="text" placeholder="Adınız Soyadınız" required class="w-full px-5 py-4 rounded-xl bg-corpDark border border-gray-800 focus:border-corpLightBlue outline-none transition text-white">
-                    <input type="tel" placeholder="Telefon Numaranız" required class="w-full px-5 py-4 rounded-xl bg-corpDark border border-gray-800 focus:border-corpLightBlue outline-none transition text-white">
+                    <input type="text" placeholder="Adınız Soyadınız" data-i18n-placeholder="form_name" required class="w-full px-5 py-4 rounded-xl bg-corpDark dark:bg-corpDark light:bg-lightBg border border-gray-800 dark:border-gray-800 light:border-lightBorder focus:border-corpLightBlue outline-none transition text-white dark:text-white light:text-lightText">
+                    <input type="tel" placeholder="Telefon Numaranız" data-i18n-placeholder="form_phone" required class="w-full px-5 py-4 rounded-xl bg-corpDark dark:bg-corpDark light:bg-lightBg border border-gray-800 dark:border-gray-800 light:border-lightBorder focus:border-corpLightBlue outline-none transition text-white dark:text-white light:text-lightText">
                 </div>
-                <textarea rows="4" placeholder="Projeniz veya talebiniz hakkında bilgi verin..." required class="w-full px-5 py-4 rounded-xl bg-corpDark border border-gray-800 focus:border-corpLightBlue outline-none transition text-white"></textarea>
-                <button type="submit" class="w-full py-4 rounded-xl bg-corpBlue text-white font-extrabold text-lg hover:bg-blue-700 transition shadow-lg shadow-corpBlue/25">
+                <textarea rows="4" placeholder="Projeniz veya talebiniz hakkında bilgi verin..." data-i18n-placeholder="form_msg" required class="w-full px-5 py-4 rounded-xl bg-corpDark dark:bg-corpDark light:bg-lightBg border border-gray-800 dark:border-gray-800 light:border-lightBorder focus:border-corpLightBlue outline-none transition text-white dark:text-white light:text-lightText"></textarea>
+                <button type="submit" data-i18n="form_btn" class="w-full py-4 rounded-xl bg-corpBlue text-white font-extrabold text-lg hover:bg-blue-700 transition shadow-lg shadow-corpBlue/25">
                     Mesaj Gönder
                 </button>
             </form>
@@ -279,8 +324,8 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="py-8 border-t border-gray-800 text-center text-corpGray text-sm">
-        <p><span id="secretTrigger" class="cursor-pointer select-none">&copy;</span> 2026 Hüseyin Güçlü. Tüm hakları saklıdır.</p>
+    <footer class="py-8 border-t border-gray-800 dark:border-gray-800 light:border-lightBorder text-center text-corpGray text-sm">
+        <p><span id="secretTrigger" class="cursor-pointer select-none">&copy;</span> 2026 Hüseyin Güçlü. <span data-i18n="footer_rights">Tüm hakları saklıdır.</span></p>
     </footer>
 
     <!-- AI CHATBOT WIDGET (Sohbet Edebilen Akıllı Asistan) -->
@@ -291,31 +336,31 @@
         </button>
 
         <!-- Chat Window -->
-        <div id="aiChatWindow" class="hidden absolute bottom-20 right-0 w-80 sm:w-96 bg-corpCard border border-gray-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+        <div id="aiChatWindow" class="hidden absolute bottom-20 right-0 w-80 sm:w-96 corp-box rounded-2xl shadow-2xl overflow-hidden flex flex-col">
             <!-- Chat Header -->
-            <div class="bg-corpDark p-4 border-b border-gray-800 flex items-center justify-between">
+            <div class="bg-corpDark dark:bg-corpDark light:bg-lightCard p-4 border-b border-gray-800 dark:border-gray-800 light:border-lightBorder flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-full bg-corpBlue/20 text-corpLightBlue flex items-center justify-center font-bold">
                         <i class="fas fa-robot text-sm"></i>
                     </div>
                     <div>
-                        <h4 class="font-bold text-sm text-white">Hüseyin AI Asistan</h4>
-                        <span class="text-xs text-green-400 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> Akıllı Sohbet Aktif</span>
+                        <h4 data-i18n="ai_name" class="font-bold text-sm text-white dark:text-white light:text-lightText">Hüseyin AI Asistan</h4>
+                        <span data-i18n="ai_status" class="text-xs text-green-400 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> Akıllı Sohbet Aktif</span>
                     </div>
                 </div>
                 <button onclick="toggleAiChat()" class="text-gray-400 hover:text-white cursor-pointer"><i class="fas fa-times"></i></button>
             </div>
 
             <!-- Chat Messages Area -->
-            <div id="aiChatMessages" class="p-4 h-80 overflow-y-auto space-y-3 text-sm bg-corpDark/50 flex flex-col">
-                <div class="bg-corpCard p-3 rounded-xl border border-gray-800 max-w-[85%] text-gray-200 self-start">
+            <div id="aiChatMessages" class="p-4 h-80 overflow-y-auto space-y-3 text-sm bg-corpDark/50 dark:bg-corpDark/50 light:bg-lightBg flex flex-col">
+                <div id="aiInitialMsg" class="corp-box p-3 rounded-xl max-w-[85%] text-gray-200 dark:text-gray-200 light:text-lightText self-start">
                     Merhaba! Ben Hüseyin Güçlü'nün yapay zeka asistanıyım. Projeleriniz, web tasarımı veya NFC çözümleri hakkında benimle sohbet edebilir, aklınıza takılan her şeyi sorabilirsiniz! 😊
                 </div>
             </div>
 
             <!-- Chat Input Area -->
-            <div class="p-3 bg-corpDark border-t border-gray-800 flex gap-2">
-                <input type="text" id="aiUserInput" placeholder="Asistanla sohbet edin..." onkeypress="if(event.key === 'Enter') sendAiMessage()" class="flex-1 px-4 py-2.5 rounded-xl bg-corpCard border border-gray-700 text-xs text-white focus:border-corpLightBlue outline-none">
+            <div class="p-3 bg-corpDark dark:bg-corpDark light:bg-lightCard border-t border-gray-800 dark:border-gray-800 light:border-lightBorder flex gap-2">
+                <input type="text" id="aiUserInput" placeholder="Asistanla sohbet edin..." data-i18n-placeholder="ai_input_placeholder" onkeypress="if(event.key === 'Enter') sendAiMessage()" class="flex-1 px-4 py-2.5 rounded-xl corp-box text-xs text-white dark:text-white light:text-lightText outline-none">
                 <button onclick="sendAiMessage()" class="px-4 py-2.5 rounded-xl bg-corpBlue text-white font-bold text-xs hover:bg-blue-700 transition cursor-pointer">
                     <i class="fas fa-paper-plane"></i>
                 </button>
@@ -323,20 +368,187 @@
         </div>
     </div>
 
-    <!-- JAVASCRIPT & ADVANCED AI CONVERSATION LOGIC -->
+    <!-- JAVASCRIPT & MULTI-LANGUAGE / THEME ENGINE -->
     <script>
-        const defaultServices = [
+        // Translations Dictionary
+        const translations = {
+            tr: {
+                metaTitle: "Hüseyin Güçlü | Profesyonel Web Tasarım & NFC Dijital Çözümler",
+                nav_home: "Ana Sayfa",
+                nav_services: "Hizmetler & Fiyatlar",
+                nav_calc: "Bütçe Hesapla",
+                nav_about: "Hakkımda",
+                nav_contact: "İletişim",
+                admin_title: "Gizli Yönetici Girişi",
+                admin_desc: "Bu alana sadece yetkili (Hüseyin Güçlü) erişebilir.",
+                admin_pass_placeholder: "Yönetici Şifresi",
+                admin_btn: "Paneli Aç",
+                hero_badge: "Profesyonel Web Tasarım & Dijital Çözümler",
+                hero_title_1: "İşletmenizi Dijital Dünyaya",
+                hero_title_2: "Taşıyın",
+                hero_desc: "Modern web tasarım projelerinden akıllı NFC menü sistemlerine kadar ihtiyacınız olan tüm kurumsal çözümler.",
+                hero_btn_services: "Hizmetleri İncele",
+                services_title_1: "Hizmetlerimiz &",
+                services_title_2: "Fiyatlar",
+                services_desc: "Şeffaf fiyatlandırma ve kaliteli kurumsal çözümler.",
+                calc_title_1: "Hızlı Proje",
+                calc_title_2: "Bütçe Hesaplayıcı",
+                calc_desc: "İhtiyacınız olan hizmetleri seçin, tahmini bütçeyi anında görün.",
+                calc_total: "Tahmini Toplam Tutar:",
+                calc_btn: "Bu Paketle Teklif İste",
+                about_title: "Hakkımda",
+                about_desc: "Merhaba, ben Hüseyin Güçlü. Doğuş Üniversitesi'nde Web Tasarım ve Kodlama eğitimi alıyor; modern kurumsal web siteleri, mobil uyumlu arayüzler ve işletmeler için yeni nesil NFC teknolojileri geliştiriyorum.",
+                about_box1: "Mobil Uyumluluk",
+                about_box2_val: "Modern",
+                about_box2: "Kurumsal Tasarım",
+                about_box3_val: "Hızlı",
+                about_box3: "Teslimat & Destek",
+                contact_title: "İletişime Geçin",
+                contact_desc: "Projelerinizi hayata geçirmek için hemen arayın veya mesaj gönderin.",
+                contact_phone_label: "Telefon",
+                contact_email_label: "E-posta",
+                form_name: "Adınız Soyadınız",
+                form_phone: "Telefon Numaranız",
+                form_msg: "Projeniz veya talebiniz hakkında bilgi verin...",
+                form_btn: "Mesaj Gönder",
+                footer_rights: "Tüm hakları saklıdır.",
+                ai_name: "Hüseyin AI Asistan",
+                ai_status: "Akıllı Sohbet Aktif",
+                ai_input_placeholder: "Asistanla sohbet edin...",
+                ai_welcome: "Merhaba! Ben Hüseyin Güçlü'nün yapay zeka asistanıyım. Projeleriniz, web tasarımı veya NFC çözümleri hakkında benimle sohbet edebilir, aklınıza takılan her şeyi sorabilirsiniz! 😊"
+            },
+            en: {
+                metaTitle: "Hüseyin Güçlü | Professional Web Design & NFC Digital Solutions",
+                nav_home: "Home",
+                nav_services: "Services & Pricing",
+                nav_calc: "Cost Calculator",
+                nav_about: "About Me",
+                nav_contact: "Contact",
+                admin_title: "Secret Admin Login",
+                admin_desc: "Only authorized personnel (Hüseyin Güçlü) can access this area.",
+                admin_pass_placeholder: "Admin Password",
+                admin_btn: "Open Panel",
+                hero_badge: "Professional Web Design & Digital Solutions",
+                hero_title_1: "Take Your Business to the",
+                hero_title_2: "Digital World",
+                hero_desc: "All the corporate solutions you need, from modern web design projects to smart NFC menu systems.",
+                hero_btn_services: "Explore Services",
+                services_title_1: "Our Services &",
+                services_title_2: "Pricing",
+                services_desc: "Transparent pricing and quality corporate solutions.",
+                calc_title_1: "Quick Project",
+                calc_title_2: "Cost Calculator",
+                calc_desc: "Select the services you need and instantly see the estimated budget.",
+                calc_total: "Estimated Total:",
+                calc_btn: "Request Quote with This Package",
+                about_title: "About Me",
+                about_desc: "Hello, I am Hüseyin Güçlü. I am studying Web Design and Coding at Doğuş University, developing modern corporate websites, mobile-friendly interfaces, and next-generation NFC technologies for businesses.",
+                about_box1: "Mobile Compatibility",
+                about_box2_val: "Modern",
+                about_box2: "Corporate Design",
+                about_box3_val: "Fast",
+                about_box3: "Delivery & Support",
+                contact_title: "Get in Touch",
+                contact_desc: "Call immediately or send a message to bring your projects to life.",
+                contact_phone_label: "Phone",
+                contact_email_label: "E-mail",
+                form_name: "Your Name & Surname",
+                form_phone: "Your Phone Number",
+                form_msg: "Provide info about your project or request...",
+                form_btn: "Send Message",
+                footer_rights: "All rights reserved.",
+                ai_name: "Hüseyin AI Assistant",
+                ai_status: "Smart Chat Active",
+                ai_input_placeholder: "Chat with assistant...",
+                ai_welcome: "Hello! I am Hüseyin Güçlü's AI assistant. You can chat with me about your projects, web design, or NFC solutions, and ask anything on your mind! 😊"
+            }
+        };
+
+        const defaultServicesTr = [
             { id: 1, title: "Profesyonel Web Sitesi", price: "5.000 TL", desc: "Mobil uyumlu, SEO optimize edilmiş, modern ve hızlı kurumsal/e-ticaret web altyapısı.", icon: "fas fa-laptop-code" },
             { id: 2, title: "NFC & QR Menü", price: "1.500 TL", desc: "Kafe, restoran ve işletmeler için dokunmatik telefonlarla anında açılan akıllı menü çözümü.", icon: "fas fa-utensils" },
             { id: 3, title: "NFC Sosyal Medya Kartı", price: "1.500 TL", desc: "Tek dokunuşla Instagram, TikTok, web siteniz ve tüm sosyal hesaplarınızın rehbere/ekrana aktarılması.", icon: "fas fa-share-nodes" },
             { id: 4, title: "NFC Google Yorum Kartı", price: "1.500 TL", desc: "Müşterilerinizin telefona tek dokunuşuyla doğrudan Google İşletme profilinize 5 yıldız vermesini sağlayın.", icon: "fas fa-star" }
         ];
 
-        let services = JSON.parse(localStorage.getItem('huseyin_services_v2')) || defaultServices;
-        let isAdminLoggedIn = sessionStorage.getItem('huseyin_admin_v2') === 'true';
+        const defaultServicesEn = [
+            { id: 1, title: "Professional Website", price: "$180", desc: "Mobile-friendly, SEO-optimized, modern and fast corporate/e-commerce web infrastructure.", icon: "fas fa-laptop-code" },
+            { id: 2, title: "NFC & QR Menu", price: "$55", desc: "Smart menu solution for cafes, restaurants and businesses that opens instantly with touch phones.", icon: "fas fa-utensils" },
+            { id: 3, title: "NFC Social Media Card", price: "$55", desc: "Transferring Instagram, TikTok, your website and all social accounts to phone with a single tap.", icon: "fas fa-share-nodes" },
+            { id: 4, title: "NFC Google Review Card", price: "$55", desc: "Let your customers give 5 stars directly to your Google Business profile with a single tap.", icon: "fas fa-star" }
+        ];
+
+        let currentLang = localStorage.getItem('huseyin_lang') || 'tr';
+        let currentTheme = localStorage.getItem('huseyin_theme') || 'dark';
+        
+        let services = JSON.parse(localStorage.getItem('huseyin_services_v3')) || (currentLang === 'en' ? defaultServicesEn : defaultServicesTr);
+        let isAdminLoggedIn = sessionStorage.getItem('huseyin_admin_v3') === 'true';
+
+        // Theme Initialization & Logic
+        function applyTheme() {
+            const html = document.getElementById('htmlRoot');
+            const body = document.getElementById('bodyElement');
+            const icon1 = document.getElementById('themeIcon');
+            const icon2 = document.getElementById('themeIconMobile');
+
+            if (currentTheme === 'light') {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                body.classList.remove('bg-corpDark', 'text-gray-100');
+                body.classList.add('bg-lightBg', 'text-lightText');
+                if(icon1) icon1.className = "fas fa-sun";
+                if(icon2) icon2.className = "fas fa-sun";
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+                body.classList.remove('bg-lightBg', 'text-lightText');
+                body.classList.add('bg-corpDark', 'text-gray-100');
+                if(icon1) icon1.className = "fas fa-moon";
+                if(icon2) icon2.className = "fas fa-moon";
+            }
+            localStorage.setItem('huseyin_theme', currentTheme);
+        }
+
+        function toggleTheme() {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            applyTheme();
+        }
+
+        // Language Toggle & Translation Logic
+        function applyLanguage() {
+            document.getElementById('langText').textContent = currentLang === 'tr' ? 'EN' : 'TR';
+            document.getElementById('langTextMobile').textContent = currentLang === 'tr' ? 'EN' : 'TR';
+            document.getElementById('metaTitle').textContent = translations[currentLang].metaTitle;
+            document.getElementById('aiInitialMsg').textContent = translations[currentLang].ai_welcome;
+
+            // Translate data-i18n elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+
+            // Translate placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[currentLang][key]) {
+                    el.placeholder = translations[currentLang][key];
+                }
+            });
+
+            localStorage.setItem('huseyin_lang', currentLang);
+            saveAndRender();
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'tr' ? 'en' : 'tr';
+            // Dil değiştiğinde varsayılan servis dilini de uyarlayalım (eğer özel ekleme yapılmadıysa)
+            applyLanguage();
+        }
 
         function saveAndRender() {
-            localStorage.setItem('huseyin_services_v2', JSON.stringify(services));
+            localStorage.setItem('huseyin_services_v3', JSON.stringify(services));
             renderServices();
             renderCalculator();
             renderAdminList();
@@ -348,18 +560,19 @@
             const grid = document.getElementById('servicesGrid');
             grid.innerHTML = '';
             services.forEach(s => {
+                const btnText = currentLang === 'tr' ? 'Teklif Al' : 'Get Quote';
                 grid.innerHTML += `
-                    <div class="corp-box bg-corpCard p-8 rounded-2xl flex flex-col justify-between">
+                    <div class="corp-box p-8 rounded-2xl flex flex-col justify-between">
                         <div>
                             <div class="w-14 h-14 rounded-xl bg-corpBlue/10 text-corpLightBlue flex items-center justify-center text-2xl mb-6">
                                 <i class="${s.icon || 'fas fa-cogs'}"></i>
                             </div>
-                            <h3 class="text-2xl font-bold mb-3 text-white">${s.title}</h3>
+                            <h3 class="text-2xl font-bold mb-3">${s.title}</h3>
                             <p class="text-corpGray mb-6 text-sm">${s.desc}</p>
                         </div>
                         <div>
                             <div class="text-3xl font-extrabold text-corpLightBlue mb-6">${s.price}</div>
-                            <a href="#contact" class="block text-center py-3 rounded-xl bg-corpBlue/10 text-corpLightBlue font-bold hover:bg-corpBlue hover:text-white transition">Teklif Al</a>
+                            <a href="#contact" class="block text-center py-3 rounded-xl bg-corpBlue/10 text-corpLightBlue font-bold hover:bg-corpBlue hover:text-white transition">${btnText}</a>
                         </div>
                     </div>
                 `;
@@ -372,10 +585,10 @@
             services.forEach((s) => {
                 const numericPrice = parseInt(s.price.replace(/[^0-9]/g, '')) || 0;
                 calcList.innerHTML += `
-                    <label class="flex items-center justify-between p-4 rounded-xl bg-corpDark border border-gray-800 cursor-pointer hover:border-corpLightBlue transition">
+                    <label class="flex items-center justify-between p-4 rounded-xl corp-box cursor-pointer transition">
                         <div class="flex items-center gap-3">
                             <input type="checkbox" data-price="${numericPrice}" class="calc-checkbox w-5 h-5 accent-corpBlue rounded">
-                            <span class="font-medium text-white">${s.title}</span>
+                            <span class="font-medium">${s.title}</span>
                         </div>
                         <span class="text-corpLightBlue font-bold">${s.price}</span>
                     </label>
@@ -393,7 +606,8 @@
                             total += parseInt(item.getAttribute('data-price'));
                         }
                     });
-                    totalPriceEl.textContent = total.toLocaleString('tr-TR') + ' TL';
+                    const currency = currentLang === 'tr' ? ' TL' : '$';
+                    totalPriceEl.textContent = total.toLocaleString(currentLang === 'tr' ? 'tr-TR' : 'en-US') + currency;
                 });
             });
         }
@@ -403,17 +617,17 @@
             adminList.innerHTML = '';
             services.forEach((s, index) => {
                 adminList.innerHTML += `
-                    <div class="flex items-center justify-between p-4 rounded-xl bg-corpDark border border-gray-800 gap-4">
+                    <div class="flex items-center justify-between p-4 rounded-xl corp-box gap-4">
                         <div class="overflow-hidden">
-                            <div class="font-bold text-white truncate">${s.title}</div>
+                            <div class="font-bold truncate">${s.title}</div>
                             <div class="text-xs text-corpLightBlue">${s.price}</div>
                         </div>
                         <div class="flex items-center gap-2 flex-shrink-0">
                             <button onclick="editService(${index})" class="px-3 py-1.5 rounded-lg bg-corpBlue/10 text-corpLightBlue hover:bg-corpBlue hover:text-white transition text-xs font-bold">
-                                <i class="fas fa-pen"></i> Düzenle
+                                <i class="fas fa-pen"></i> ${currentLang === 'tr' ? 'Düzenle' : 'Edit'}
                             </button>
                             <button onclick="deleteService(${s.id})" class="px-3 py-1.5 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition text-xs font-bold">
-                                <i class="fas fa-trash"></i> Sil
+                                <i class="fas fa-trash"></i> ${currentLang === 'tr' ? 'Sil' : 'Delete'}
                             </button>
                         </div>
                     </div>
@@ -421,7 +635,7 @@
             });
         }
 
-        // Advanced Conversational AI Engine for Chatbot
+        // Conversational AI Engine for Chatbot
         function toggleAiChat() {
             const win = document.getElementById('aiChatWindow');
             win.classList.toggle('hidden');
@@ -434,7 +648,6 @@
 
             const msgArea = document.getElementById('aiChatMessages');
             
-            // Kullanıcı mesajı
             msgArea.innerHTML += `
                 <div class="bg-corpBlue text-white p-3 rounded-xl max-w-[85%] self-end">
                     ${text}
@@ -443,35 +656,24 @@
             input.value = '';
             msgArea.scrollTop = msgArea.scrollHeight;
 
-            // Yapay zeka akıllı sohbet simülasyonu (Doğal sohbet motoru)
             setTimeout(() => {
                 const lower = text.toLowerCase();
-                let reply = "Bu konuda size memnuniyetle yardımcı olurum! Hüseyin Güçlü profesyonel web tasarım ve NFC çözümleri sunmaktadır. Detaylı bilgi veya sipariş için iletişim formunu doldurabilir ya da 0544 364 28 30 numarasını arayabilirsiniz.";
+                let reply = currentLang === 'tr' 
+                    ? "Bu konuda size memnuniyetle yardımcı olurum! Hüseyin Güçlü profesyonel web tasarım ve NFC çözümleri sunmaktadır. Detaylı bilgi için iletişim formunu doldurabilir ya da 0544 364 28 30 numarasını arayabilirsiniz."
+                    : "I'll be happy to help you with that! Hüseyin Güçlü offers professional web design and NFC solutions. You can fill out the contact form or call 0544 364 28 30 for detailed information.";
 
-                if (lower.includes('nasılsın') || lower.includes('merhaba') || lower.includes('selam') || lower.includes('hey')) {
-                    reply = "Merhaba! Harikayım, teşekkür ederim. Size Hüseyin Güçlü'nün sunduğu web tasarımı, QR/NFC menüler veya dijital çözümler hakkında nasıl yardımcı olabilirim?";
+                if (lower.includes('nasılsın') || lower.includes('merhaba') || lower.includes('selam') || lower.includes('hello') || lower.includes('hi')) {
+                    reply = currentLang === 'tr' ? "Merhaba! Harikayım, teşekkür ederim. Size nasıl yardımcı olabilirim?" : "Hello! I'm great, thank you. How can I help you today?";
                 } 
-                else if (lower.includes('fiyat') || lower.includes('ne kadar') || lower.includes('ücret') || lower.includes('maliyet')) {
-                    reply = "Fiyatlarımız oldukça avantajlıdır: Profesyonel web sitelerimiz 5.000 TL'den başlamaktadır. NFC menü, NFC sosyal medya ve Google yorum kartı çözümlerimiz ise 1.500 TL'dir. Dilerseniz sayfadaki bütçe hesaplayıcıyı da kullanabilirsiniz!";
-                } 
-                else if (lower.includes('nfc') || lower.includes('menü') || lower.includes('qr') || lower.includes('restoran') || lower.includes('kafe')) {
-                    reply = "NFC ve QR menü sistemlerimiz tam kafe ve restoranlara göredir! Müşterileriniz telefonunu karta dokundurarak veya okutarak menünüze saniyeler içinde ulaşabilir. Fiyatı sadece 1.500 TL'dir.";
-                } 
-                else if (lower.includes('web') || lower.includes('site') || lower.includes('tasarım') || lower.includes('kod')) {
-                    reply = "Web sitelerimiz %100 mobil uyumlu (responsive), modern, hızlı ve SEO dostudur. Tasarım ve altyapı 5.000 TL'den başlamaktadır.";
-                } 
-                else if (lower.includes('hüseyin') || lower.includes('kim') || lower.includes('kurucu')) {
-                    reply = "Hüseyin Güçlü, Doğuş Üniversitesi'nde Web Tasarım ve Kodlama eğitimi alan profesyonel bir web geliştiricidir ve işletmenizi dijitalde zirveye taşımak için çalışır.";
-                } 
-                else if (lower.includes('iletişim') || lower.includes('telefon') || lower.includes('ulaş') || lower.includes('numara') || lower.includes('mail')) {
-                    reply = "Bize doğrudan 0544 364 28 30 numaralı telefondan veya huseyinguclu123456789@gmail.com e-posta adresinden ulaşabilirsiniz!";
+                else if (lower.includes('fiyat') || lower.includes('price') || lower.includes('cost') || lower.includes('ücret')) {
+                    reply = currentLang === 'tr' ? "Web siteleri 5.000 TL, NFC çözümlerimiz 1.500 TL'den başlamaktadır." : "Websites start at $180, and NFC solutions start at $55.";
                 }
-                else if (lower.includes('teşekkür') || lower.includes('sağol') || lower.includes('harika')) {
-                    reply = "Rica ederim! Başka bir sorunuz olursa buradayım. Projenizi hayata geçirmek için sabırsızlanıyoruz! 🚀";
+                else if (lower.includes('iletisim') || lower.includes('contact') || lower.includes('phone') || lower.includes('telefon')) {
+                    reply = currentLang === 'tr' ? "Bize 0544 364 28 30 numarasından ulaşabilirsiniz!" : "You can reach us at 0544 364 28 30!";
                 }
 
                 msgArea.innerHTML += `
-                    <div class="bg-corpCard p-3 rounded-xl border border-gray-800 max-w-[85%] text-gray-200 self-start">
+                    <div class="corp-box p-3 rounded-xl max-w-[85%] self-start">
                         ${reply}
                     </div>
                 `;
@@ -509,23 +711,22 @@
             const pass = document.getElementById('adminPasswordInput').value;
             if (pass === '2007') {
                 isAdminLoggedIn = true;
-                sessionStorage.setItem('huseyin_admin_v2', 'true');
+                sessionStorage.setItem('huseyin_admin_v3', 'true');
                 closeAdminModal();
                 checkAdminViewState();
-                alert('Gizli yönetici girişi başarılı!');
+                alert(currentLang === 'tr' ? 'Gizli yönetici girişi başarılı!' : 'Admin login successful!');
                 document.getElementById('adminPanelSection').scrollIntoView({ behavior: 'smooth' });
             } else {
-                alert('Hatalı şifre!');
+                alert(currentLang === 'tr' ? 'Hatalı şifre!' : 'Incorrect password!');
                 document.getElementById('adminPasswordInput').value = '';
             }
         }
 
         function lockAdminPanel() {
             isAdminLoggedIn = false;
-            sessionStorage.removeItem('huseyin_admin_v2');
+            sessionStorage.removeItem('huseyin_admin_v3');
             checkAdminViewState();
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            alert('Gizli oturum kapatıldı.');
         }
 
         function checkAdminViewState() {
@@ -548,7 +749,7 @@
                 services[editIndex].title = title;
                 services[editIndex].price = price;
                 services[editIndex].desc = desc;
-                alert('Hizmet başarıyla güncellendi!');
+                alert('Başarıyla güncellendi!');
             } else {
                 const newService = {
                     id: Date.now(),
@@ -558,7 +759,7 @@
                     icon: "fas fa-star"
                 };
                 services.push(newService);
-                alert('Yeni hizmet başarıyla eklendi!');
+                alert('Yeni hizmet eklendi!');
             }
 
             cancelEdit();
@@ -571,22 +772,16 @@
             document.getElementById('newPrice').value = s.price;
             document.getElementById('newDesc').value = s.desc;
             document.getElementById('editIndex').value = index;
-            document.getElementById('formTitle').innerHTML = '<i class="fas fa-pen-to-square"></i> Hizmeti Düzenle';
-            document.getElementById('formSubmitBtn').textContent = 'Değişiklikleri Kaydet';
-            document.getElementById('cancelEditBtn').classList.remove('hidden');
             document.getElementById('adminPanelSection').scrollIntoView({ behavior: 'smooth' });
         }
 
         window.cancelEdit = function() {
             document.getElementById('serviceForm').reset();
             document.getElementById('editIndex').value = -1;
-            document.getElementById('formTitle').innerHTML = '<i class="fas fa-plus-circle"></i> Yeni Hizmet Ekle';
-            document.getElementById('formSubmitBtn').textContent = 'Hizmeti Kaydet';
-            document.getElementById('cancelEditBtn').classList.add('hidden');
         }
 
         window.deleteService = function(id) {
-            if (confirm('Bu hizmeti silmek istediğinize emin misiniz?')) {
+            if (confirm(currentLang === 'tr' ? 'Silmek istediğinize emin misiniz?' : 'Are you sure you want to delete?')) {
                 services = services.filter(s => s.id !== id);
                 cancelEdit();
                 saveAndRender();
@@ -594,8 +789,8 @@
         }
 
         window.resetToDefaults = function() {
-            if (confirm('Tüm hizmetler ilk fabrika ayarlarına dönecek. Emin misiniz?')) {
-                services = [...defaultServices];
+            if (confirm('Fabrika ayarlarına dönülsün mü?')) {
+                services = currentLang === 'en' ? [...defaultServicesEn] : [...defaultServicesTr];
                 cancelEdit();
                 saveAndRender();
             }
@@ -615,7 +810,9 @@
             });
         });
 
-        saveAndRender();
+        // Initial setup calls
+        applyTheme();
+        applyLanguage();
     </script>
 </body>
 </html>
