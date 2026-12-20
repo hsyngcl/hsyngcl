@@ -1,799 +1,1260 @@
 <!DOCTYPE html>
-<html lang="tr" class="scroll-smooth" id="htmlRoot">
+<html lang="tr" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="metaTitle">Hüseyin Güçlü | Profesyonel Web Tasarım & NFC Dijital Çözümler</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        corpDark: '#0f172a',
-                        corpCard: '#1e293b',
-                        corpBlue: '#2563eb',
-                        corpLightBlue: '#38bdf8',
-                        corpGray: '#94a3b8',
-                        lightBg: '#f8fafc',
-                        lightCard: '#ffffff',
-                        lightText: '#0f172a',
-                        lightGray: '#64748b',
-                        lightBorder: '#e2e8f0'
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .corp-box { transition: all 0.3s ease; }
-        .dark .corp-box {
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            background-color: #1e293b;
-        }
-        .dark .corp-box:hover {
-            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.15);
-            border-color: rgba(38, 189, 248, 0.4);
-            transform: translateY(-3px);
-        }
-        .light .corp-box {
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            border: 1px solid #e2e8f0;
-            background-color: #ffffff;
-        }
-        .light .corp-box:hover {
-            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.1);
-            border-color: rgba(37, 99, 235, 0.4);
-            transform: translateY(-3px);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hüseyin Güçlü — Web Tasarımı, Kod & NFC/QR</title>
+  <meta name="description" content="Hüseyin Güçlü: Modern web tasarımı, QR menü ve NFC çözümleri geliştiren freelancer." />
+  <meta name="theme-color" content="#090a0c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hüseyin Güçlü — Web Tasarımı, Kod & NFC/QR" />
+  <meta property="og:description" content="İşletmeler için hızlı web siteleri, QR menü ve NFC sistemleri." />
+  <meta property="og:locale" content="tr_TR" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090a0c'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%2322c55e'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2322c55e' stroke-width='3' opacity='.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #090a0c;
+      --bg-elevated: #101216;
+      --bg-card: #12151a;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #22262f;
+      --border-hover: #3b4252;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.12);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --warn: #f59e0b;
+      --grid-color: rgba(255, 255, 255, 0.03);
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --disp: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    }
+    [data-theme="light"] {
+      --bg: #f5f3ee;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --text: #111827;
+      --text-muted: #57534e;
+      --border: #dcd8cf;
+      --border-hover: #a8a29e;
+      --accent: #15803d;
+      --accent-soft: rgba(21, 128, 61, 0.1);
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.08);
+      --warn: #b45309;
+      --grid-color: rgba(17, 24, 39, 0.045);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+      background-size: 36px 36px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+    body.intro-active { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .skip-link {
+      position: absolute; left: 12px; top: -60px; z-index: 10000;
+      background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 6px;
+      font-family: var(--mono); font-size: 0.8rem; transition: top 0.2s;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* ===== Scroll ilerleme çubuğu ===== */
+    #scrollBar {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+      background: var(--accent); z-index: 200; transition: width 0.1s linear;
+    }
+
+    /* ===== Arka plan canvas ===== */
+    #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    header, main, footer { position: relative; z-index: 1; }
+
+    /* ===== Hızlı Terminal Intro ===== */
+    #intro {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(120% 90% at 50% 0%, #10221a, #050806 70%);
+      display: grid; place-items: center;
+      font-family: var(--mono); color: #b7f5c8;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    #intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .skip-intro {
+      position: absolute; z-index: 60; top: max(16px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
+      font-family: var(--mono); font-size: 0.78rem; color: #fff; background: rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.3); padding: 8px 14px; border-radius: 999px; cursor: pointer; backdrop-filter: blur(6px);
+    }
+    .skip-intro:hover { color: #22c55e; border-color: #22c55e; }
+    .t-win {
+      width: min(92vw, 700px); border: 1px solid #1f3a28; border-radius: 10px;
+      background: rgba(5,12,8,.92); box-shadow: 0 30px 80px rgba(0,0,0,.6);
+      transition: opacity 0.45s ease, transform 0.45s ease, filter 0.45s ease;
+    }
+    .t-tb { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid #16301e; font-size: 12px; color: #5f8f70; }
+    .t-tb i { width: 10px; height: 10px; border-radius: 50%; background: #1f3a28; }
+    .t-tb span { margin-left: 8px; }
+    .t-body { padding: 18px 20px; font-size: clamp(12px, 2vw, 15px); line-height: 1.75; min-height: 220px; }
+    .t-row { white-space: pre-wrap; min-height: 1.75em; }
+    .t-cmd { color: #e8fff0; } .t-out { color: #6fae84; } .t-val { color: #4ade80; } .t-bar { color: #22c55e; }
+    .t-caret { display: inline-block; width: .6em; height: 1.1em; background: #4ade80; vertical-align: -.2em; animation: blink 1s steps(1) infinite; }
+    #intro.done .t-win { opacity: 0; transform: scale(.95); filter: blur(6px); }
+    .t-big {
+      position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+      gap: 14px; opacity: 0; transition: opacity 0.45s ease; padding: 0 16px; pointer-events: none;
+    }
+    #intro.done .t-big { opacity: 1; }
+    .t-big h2 {
+      font-family: var(--disp); font-weight: 700; font-size: clamp(2.2rem, 8vw, 4.8rem);
+      letter-spacing: -.03em; color: #ecfff3; text-shadow: 0 0 30px rgba(74,222,128,.35);
+    }
+    .t-big p { margin: 0; font-size: clamp(12px, 2vw, 16px); color: #6fae84; letter-spacing: .08em; }
+
+    /* ===== Header ===== */
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { font-family: var(--mono); font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: pulse 2s infinite; }
+    nav { display: flex; align-items: center; gap: 18px; }
+    nav a { font-size: 0.86rem; color: var(--text-muted); padding: 4px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    nav a:hover, nav a.active { color: var(--text); border-bottom-color: var(--accent); }
+    .theme-btn, .menu-btn, .cmd-btn {
+      font-family: var(--mono); font-size: 0.72rem; padding: 6px 10px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text); cursor: pointer;
+    }
+    .cmd-btn:hover, .theme-btn:hover { border-color: var(--accent); }
+    .menu-btn { display: none; }
+
+    /* ===== Sayfalar ===== */
+    .page { display: none; animation: pageIn 0.35s ease; min-height: calc(100vh - 160px); padding: 64px 0 80px; }
+    .page.active { display: block; }
+    @keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .tag-label { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; display: block; }
+    h1 { font-size: clamp(2.4rem, 5.5vw, 4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 16px; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px; }
+    .lead { color: var(--text-muted); font-size: 1.06rem; max-width: 650px; margin-bottom: 28px; }
+
+    .term {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 0.85rem; color: var(--accent);
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 14px; margin-bottom: 22px; max-width: 100%;
+    }
+    .term .prompt { color: var(--text-muted); }
+    .caret { display: inline-block; width: 8px; height: 1em; background: var(--accent); animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; border: 1px solid var(--border); transition: transform 0.2s, border-color 0.2s;
+    }
+    .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .btn-secondary { background: var(--bg-card); color: var(--text); }
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+    /* Marquee */
+    .marquee-wrap { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--bg-elevated) 88%, transparent); overflow: hidden; padding: 12px 0; white-space: nowrap; margin-top: 40px; }
+    .marquee-track { display: inline-flex; width: max-content; font-family: var(--mono); font-size: 0.8rem; color: var(--text-muted); animation: marquee 28s linear infinite; }
+    .marquee-item { padding-right: 32px; }
+    .marquee-item::before { content: "// "; color: var(--accent); }
+
+    /* Kartlar */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .pafta-meta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); border-bottom: 1px dashed var(--border); padding-bottom: 8px; margin-bottom: 14px; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tag { font-family: var(--mono); font-size: 0.7rem; padding: 3px 8px; border-radius: 4px; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-muted); }
+    .card-link { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); }
+    .card-link:hover { text-decoration: underline; }
+
+    /* Önizleme */
+    .mock { border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elevated); margin-bottom: 16px; overflow: hidden; }
+    .mock-bar { display: flex; gap: 5px; padding: 7px 10px; border-bottom: 1px solid var(--border); }
+    .mock-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--border-hover); }
+    .mock-body { height: 70px; display: flex; align-items: flex-end; gap: 6px; padding: 10px 12px; }
+    .mock-body b { flex: 1; background: var(--accent); opacity: 0.55; border-radius: 3px 3px 0 0; height: var(--h); transform-origin: bottom; animation: grow 2.4s ease-in-out infinite alternate; animation-delay: var(--d); }
+    @keyframes grow { from { transform: scaleY(0.55); } to { transform: scaleY(1); } }
+    .detail-box .mock-body { height: 110px; }
+
+    /* Proje detay */
+    .detail-box { background: color-mix(in srgb, var(--bg-card) 94%, transparent); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-top: 20px; }
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0; padding: 16px; border: 1px dashed var(--border); border-radius: 8px; font-family: var(--mono); font-size: 0.8rem; }
+    .detail-label { color: var(--text-muted); font-size: 0.7rem; display: block; margin-bottom: 4px; }
+    .detail-list { margin-left: 18px; color: var(--text-muted); margin-bottom: 24px; }
+    .detail-list li { margin-bottom: 6px; }
+
+    /* Zaman çizelgesi */
+    .timeline { border-left: 1px solid var(--border); padding-left: 26px; margin-left: 6px; }
+    .commit { position: relative; margin-bottom: 28px; }
+    .commit-dot { position: absolute; left: -32px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--border-hover); }
+    .commit.head .commit-dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 10px var(--accent); animation: pulse 2s infinite; }
+    .commit-hash { font-family: var(--mono); font-size: 0.76rem; color: var(--accent); margin-bottom: 4px; }
+    .commit p { color: var(--text-muted); }
+
+    /* Diff */
+    .diff-box { background: color-mix(in srgb, var(--bg-card) 94%, transparent); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-family: var(--mono); font-size: 0.84rem; margin-top: 28px; }
+    .diff-header { display: flex; justify-content: space-between; padding: 10px 16px; background: var(--bg-elevated); border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 0.76rem; }
+    .diff-line { padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 12px; }
+    .diff-line:last-child { border-bottom: none; }
+    .diff-line.del { background: var(--danger-soft); color: var(--danger); text-decoration: line-through; }
+    .diff-line.add { background: var(--accent-soft); }
+    .diff-sign { font-weight: 700; }
+    .diff-line.add .diff-sign { color: var(--accent); }
+
+    /* Yazılar */
+    details.card summary { list-style: none; cursor: pointer; }
+    details.card summary::-webkit-details-marker { display: none; }
+    details.card .more { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); font-size: 0.9rem; color: var(--text-muted); }
+    details.card .more p { margin-bottom: 10px; }
+    details.card[open] { border-color: var(--accent); }
+    .grid.articles { align-items: start; }
+    .art-code { font-family: var(--mono); font-size: 0.78rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow: auto; white-space: pre; color: var(--text); margin-top: 6px; }
+
+    /* İletişim */
+    .copy-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; font-family: var(--mono); font-size: 0.84rem; overflow-wrap: anywhere; }
+    .copy-btn { font-family: var(--mono); font-size: 0.74rem; padding: 4px 10px; border-radius: 5px; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text); cursor: pointer; flex-shrink: 0; }
+    form { display: flex; flex-direction: column; gap: 12px; background: var(--bg-card); padding: 20px; border: 1px solid var(--border); border-radius: 10px; }
+    input, textarea { width: 100%; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 0.9rem; }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    textarea { resize: vertical; }
+
+    /* Kod Lab */
+    .lab-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .lab-tab { font-family: var(--mono); font-size: 0.82rem; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted); cursor: pointer; }
+    .lab-tab.active { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
+    .lab { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; align-items: start; }
+    .lab-col { background: color-mix(in srgb, var(--bg-card) 94%, transparent); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+    .lab-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; background: var(--bg-elevated); border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: 0.76rem; color: var(--text-muted); }
+    .lab-bar select { width: auto; font-family: var(--mono); font-size: 0.74rem; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; max-width: 210px; }
+    .lab-editor { border: 0; border-radius: 0; min-height: 280px; font-family: var(--mono); font-size: 0.82rem; line-height: 1.6; tab-size: 2; white-space: pre; overflow: auto; resize: vertical; background: var(--bg); color: var(--text); }
+    .lab-extra { min-height: 90px; }
+    .lab-row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .lab-hint { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); }
+    .lab-note { font-size: 0.78rem; color: var(--text-muted); padding: 0 14px 14px; }
+    .lab-out { padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 280px; overflow: auto; font-family: var(--mono); font-size: 0.8rem; }
+    .lab-status { font-weight: 700; }
+    .lab-status.ok { color: var(--accent); }
+    .lab-status.err { color: var(--danger); }
+    .lab-status.busy { color: var(--warn); }
+    .lab-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-top: 4px; }
+    .lab-empty { color: var(--text-muted); }
+    .lab-block { white-space: pre-wrap; word-break: break-word; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); margin: 0; font-family: var(--mono); }
+    .lab-block.ok { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+    .lab-block.err { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+    .lab-block.out { color: var(--text); }
+    .lab-block .l-err { color: var(--danger); }
+    .lab-block .l-warn { color: var(--warn); }
+    .lab-block .l-dim { color: var(--text-muted); }
+    .lab-frame { width: 100%; height: 230px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    .codeview { border: 1px solid var(--border); border-radius: 8px; overflow: auto; background: var(--bg); }
+    .cl { display: flex; gap: 12px; padding: 1px 10px; white-space: pre; }
+    .cl .ln { color: var(--text-muted); min-width: 2ch; text-align: right; user-select: none; }
+    .cl.err { background: var(--danger-soft); color: var(--danger); box-shadow: inset 3px 0 0 var(--danger); }
+    .cl.warn { background: rgba(245, 158, 11, 0.12); color: var(--warn); box-shadow: inset 3px 0 0 var(--warn); }
+    .cmsg { padding: 3px 10px 5px 46px; font-size: 0.74rem; white-space: pre-wrap; }
+    .cmsg.err { color: var(--danger); background: var(--danger-soft); }
+    .cmsg.warn { color: var(--warn); background: rgba(245, 158, 11, 0.08); }
+    .rtable-wrap { overflow: auto; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 4px; }
+    .rtable { border-collapse: collapse; width: 100%; font-size: 0.78rem; }
+    .rtable th, .rtable td { border-bottom: 1px solid var(--border); padding: 6px 10px; text-align: left; white-space: nowrap; }
+    .rtable th { background: var(--bg-elevated); color: var(--accent); }
+    .rtable tr:last-child td { border-bottom: 0; }
+
+    /* Komut Paleti (Ctrl+K) */
+    #cmdModal {
+      position: fixed; inset: 0; z-index: 10000; display: none; place-items: start center;
+      background: rgba(0,0,0,0.65); padding: 12vh 16px 16px; backdrop-filter: blur(4px);
+    }
+    #cmdModal.open { display: grid; }
+    .cmd-box { width: min(500px, 100%); background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+    .cmd-box input { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 14px 16px; font-family: var(--mono); font-size: 0.88rem; background: var(--bg-elevated); }
+    .cmd-list { max-height: 280px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .cmd-item {
+      display: flex; justify-content: space-between; align-items: center;
+      width: 100%; text-align: left; padding: 10px 12px; border-radius: 8px;
+      border: 0; background: transparent; color: var(--text); font-family: var(--mono); font-size: 0.82rem; cursor: pointer;
+    }
+    .cmd-item:hover, .cmd-item.sel { background: var(--accent-soft); color: var(--accent); }
+    .cmd-item span { font-size: 0.72rem; color: var(--text-muted); }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 24px; font-family: var(--mono); font-size: 0.76rem; color: var(--text-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+    .replay-btn { font-family: var(--mono); font-size: 0.74rem; color: var(--text); background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+    .replay-btn:hover { border-color: var(--accent); }
+    #toast { position: fixed; bottom: 24px; right: 24px; background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-family: var(--mono); font-size: 0.8rem; opacity: 0; transform: translateY(10px); transition: 0.25s; pointer-events: none; z-index: 999; }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.65; transform: scale(1.2); } }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    @media (max-width: 760px) {
+      .menu-btn { display: inline-block; }
+      nav {
+        display: none; position: absolute; top: 64px; left: 0; right: 0;
+        flex-direction: column; align-items: flex-start; gap: 14px;
+        padding: 18px 24px; background: var(--bg); border-bottom: 1px solid var(--border);
+      }
+      nav.open { display: flex; }
+      .page { padding: 40px 0 64px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
 </head>
-<body class="bg-corpDark text-gray-100 font-sans selection:bg-corpBlue selection:text-white transition-colors duration-300" id="bodyElement">
+<body class="intro-active">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <div id="scrollBar" aria-hidden="true"></div>
+  <canvas id="bg" aria-hidden="true"></canvas>
 
-    <!-- HEADER / NAVBAR -->
-    <header class="fixed top-0 left-0 w-full z-50 bg-corpDark/90 dark:bg-corpDark/90 light:bg-white/90 backdrop-blur-md border-b border-gray-800 dark:border-gray-800 light:border-lightBorder transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="#hero" class="text-2xl font-extrabold tracking-wider text-white dark:text-white light:text-lightText">
-                HÜSEYİN <span class="text-corpLightBlue">GÜÇLÜ</span>
-            </a>
-
-            <!-- Desktop Menu -->
-            <nav class="hidden lg:flex items-center gap-6 font-medium">
-                <a href="#hero" data-i18n="nav_home" class="hover:text-corpLightBlue transition">Ana Sayfa</a>
-                <a href="#services" data-i18n="nav_services" class="hover:text-corpLightBlue transition">Hizmetler & Fiyatlar</a>
-                <a href="#calculator" data-i18n="nav_calc" class="hover:text-corpLightBlue transition">Bütçe Hesapla</a>
-                <a href="#about" data-i18n="nav_about" class="hover:text-corpLightBlue transition">Hakkımda</a>
-                
-                <!-- Theme Toggle Button -->
-                <button onclick="toggleTheme()" id="themeToggleBtn" class="w-10 h-10 rounded-xl bg-corpCard light:bg-lightBorder text-corpLightBlue flex items-center justify-center hover:scale-105 transition cursor-pointer" title="Tema Değiştir">
-                    <i class="fas fa-moon" id="themeIcon"></i>
-                </button>
-
-                <!-- Language Toggle Button -->
-                <button onclick="toggleLanguage()" id="langToggleBtn" class="px-3 py-2 rounded-xl bg-corpBlue/20 text-corpLightBlue font-bold text-xs hover:bg-corpBlue hover:text-white transition cursor-pointer flex items-center gap-1.5">
-                    <i class="fas fa-globe"></i> <span id="langText">EN</span>
-                </button>
-
-                <a href="#contact" data-i18n="nav_contact" class="px-5 py-2.5 rounded-xl bg-corpBlue text-white font-bold hover:bg-blue-700 transition shadow-lg shadow-corpBlue/20">İletişim</a>
-            </nav>
-
-            <!-- Mobile Action Buttons & Menu Trigger -->
-            <div class="flex items-center gap-3 lg:hidden">
-                <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-corpCard light:bg-lightBorder text-corpLightBlue flex items-center justify-center">
-                    <i class="fas fa-moon" id="themeIconMobile"></i>
-                </button>
-                <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg bg-corpBlue/20 text-corpLightBlue font-bold text-xs flex items-center gap-1">
-                    <i class="fas fa-globe"></i> <span id="langTextMobile">EN</span>
-                </button>
-                <button id="menuBtn" class="text-2xl text-corpLightBlue focus:outline-none">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Menu -->
-        <div id="mobileMenu" class="hidden lg:hidden absolute top-20 left-0 w-full bg-corpCard light:bg-white backdrop-blur-xl border-b border-gray-800 dark:border-gray-800 light:border-lightBorder py-6 px-6 flex flex-col gap-4 text-center">
-            <a href="#hero" data-i18n="nav_home" class="mobile-link text-lg hover:text-corpLightBlue transition">Ana Sayfa</a>
-            <a href="#services" data-i18n="nav_services" class="mobile-link text-lg hover:text-corpLightBlue transition">Hizmetler & Fiyatlar</a>
-            <a href="#calculator" data-i18n="nav_calc" class="mobile-link text-lg hover:text-corpLightBlue transition">Bütçe Hesapla</a>
-            <a href="#about" data-i18n="nav_about" class="mobile-link text-lg hover:text-corpLightBlue transition">Hakkımda</a>
-            <a href="#contact" data-i18n="nav_contact" class="mobile-link px-5 py-3 rounded-xl bg-corpBlue text-white font-bold">İletişim</a>
-        </div>
-    </header>
-
-    <!-- SECRET ADMIN LOGIN MODAL -->
-    <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center px-4">
-        <div class="corp-box p-8 rounded-3xl max-w-md w-full relative">
-            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl"><i class="fas fa-times"></i></button>
-            <div class="text-center mb-6">
-                <div class="w-12 h-12 rounded-xl bg-corpBlue/20 text-corpLightBlue flex items-center justify-center text-xl mx-auto mb-3">
-                    <i class="fas fa-user-shield"></i>
-                </div>
-                <h3 class="text-xl font-bold" data-i18n="admin_title">Gizli Yönetici Girişi</h3>
-                <p class="text-xs text-corpGray mt-1" data-i18n="admin_desc">Bu alana sadece yetkili (Hüseyin Güçlü) erişebilir.</p>
-            </div>
-            <form onsubmit="checkAdminPassword(event)" class="space-y-4">
-                <input type="password" id="adminPasswordInput" placeholder="Yönetici Şifresi" data-i18n-placeholder="admin_pass_placeholder" required class="w-full px-4 py-3 rounded-xl bg-corpDark dark:bg-corpDark light:bg-lightBg border border-gray-700 dark:border-gray-700 light:border-lightBorder focus:border-corpLightBlue outline-none transition text-center text-lg tracking-widest text-white dark:text-white light:text-lightText">
-                <button type="submit" data-i18n="admin_btn" class="w-full py-3 rounded-xl bg-corpBlue text-white font-extrabold hover:bg-blue-700 transition text-sm shadow-lg">
-                    Paneli Aç
-                </button>
-            </form>
-        </div>
+  <!-- Hızlı Terminal Açılışı -->
+  <div id="intro" role="dialog" aria-label="Hüseyin Güçlü — açılış">
+    <button class="skip-intro" id="skipIntro" type="button">Geç →</button>
+    <div class="t-win">
+      <div class="t-tb"><i></i><i></i><i></i><span>huseyin@dev: ~</span></div>
+      <div class="t-body" id="tBody"></div>
     </div>
-
-    <!-- HERO SECTION -->
-    <section id="hero" class="min-h-screen pt-32 pb-20 flex items-center justify-center px-6 relative overflow-hidden">
-        <div class="max-w-4xl mx-auto text-center z-10">
-            <span data-i18n="hero_badge" class="px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-corpBlue/10 text-corpLightBlue border border-corpBlue/20 mb-6 inline-block">
-                Profesyonel Web Tasarım & Dijital Çözümler
-            </span>
-            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight text-white dark:text-white light:text-lightText">
-                <span data-i18n="hero_title_1">İşletmenizi Dijital Dünyaya</span> <span class="text-corpLightBlue" data-i18n="hero_title_2">Taşıyın</span>
-            </h1>
-            <p data-i18n="hero_desc" class="text-corpGray text-lg md:text-xl mb-10 max-w-2xl mx-auto">
-                Modern web tasarım projelerinden akıllı NFC menü sistemlerine kadar ihtiyacınız olan tüm kurumsal çözümler.
-            </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#services" data-i18n="hero_btn_services" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-corpBlue text-white font-bold text-lg hover:bg-blue-700 transition shadow-lg shadow-corpBlue/25">
-                    Hizmetleri İncele
-                </a>
-                <a href="tel:05443642830" class="w-full sm:w-auto px-8 py-4 rounded-xl corp-box font-bold text-lg transition flex items-center justify-center gap-3 text-white dark:text-white light:text-lightText">
-                    <i class="fas fa-phone text-corpLightBlue"></i> 0544 364 28 30
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- SERVICES & PRICING -->
-    <section id="services" class="py-24 px-6 max-w-7xl mx-auto">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl md:text-5xl font-extrabold mb-4 text-white dark:text-white light:text-lightText">
-                <span data-i18n="services_title_1">Hizmetlerimiz &</span> <span class="text-corpLightBlue" data-i18n="services_title_2">Fiyatlar</span>
-            </h2>
-            <p data-i18n="services_desc" class="text-corpGray">Şeffaf fiyatlandırma ve kaliteli kurumsal çözümler.</p>
-        </div>
-
-        <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Dynamic Services -->
-        </div>
-    </section>
-
-    <!-- ADVANCED SECRET ADMIN PANEL SECTION -->
-    <section id="adminPanelSection" class="py-24 px-6 max-w-4xl mx-auto hidden">
-        <div class="corp-box p-8 md:p-12 rounded-3xl border border-corpBlue/50">
-            <div class="text-center mb-10 flex flex-col md:flex-row items-center justify-between gap-4">
-                <div class="text-left">
-                    <span class="px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-corpBlue/10 text-corpLightBlue border border-corpBlue/20 mb-2 inline-block">
-                        🔐 GitHub Bulut Paneli Aktif
-                    </span>
-                    <h2 class="text-2xl font-extrabold text-white dark:text-white light:text-lightText">Gelişmiş <span class="text-corpLightBlue">Kontrol Merkezi</span></h2>
-                </div>
-                <div class="flex items-center gap-3">
-                    <button onclick="resetToDefaults()" class="px-4 py-2 rounded-xl bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500 hover:text-darkBg transition text-xs font-bold">
-                        <i class="fas fa-rotate"></i> Varsayılanlara Dön
-                    </button>
-                    <button onclick="lockAdminPanel()" class="px-4 py-2 rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition text-xs font-bold">
-                        <i class="fas fa-lock"></i> Oturumu Kapat
-                    </button>
-                </div>
-            </div>
-
-            <!-- Stats Bar -->
-            <div class="grid grid-cols-2 gap-4 mb-8">
-                <div class="bg-corpDark dark:bg-corpDark light:bg-lightBg p-4 rounded-xl border border-gray-800 dark:border-gray-800 light:border-lightBorder text-center">
-                    <div class="text-2xl font-extrabold text-corpLightBlue" id="statCount">0</div>
-                    <div class="text-xs text-corpGray">Aktif Hizmet Sayısı</div>
-                </div>
-                <div class="bg-corpDark dark:bg-corpDark light:bg-lightBg p-4 rounded-xl border border-gray-800 dark:border-gray-800 light:border-lightBorder text-center">
-                    <div class="text-2xl font-extrabold text-green-400">GitHub Senkronize</div>
-                    <div class="text-xs text-corpGray">Bulut Durumu</div>
-                </div>
-            </div>
-            
-            <!-- Add / Edit Form -->
-            <form id="serviceForm" onsubmit="handleServiceForm(event)" class="space-y-4 mb-10 bg-corpDark dark:bg-corpDark light:bg-lightBg p-6 rounded-2xl border border-gray-800 dark:border-gray-800 light:border-lightBorder">
-                <h3 id="formTitle" class="text-lg font-bold text-corpLightBlue mb-4"><i class="fas fa-plus-circle"></i> Yeni Hizmet Ekle</h3>
-                <input type="hidden" id="editIndex" value="-1">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <input type="text" id="newTitle" placeholder="Hizmet Adı (Örn: Mobil Uygulama)" required class="px-4 py-3 rounded-xl corp-box outline-none transition text-sm text-white dark:text-white light:text-lightText">
-                    <input type="text" id="newPrice" placeholder="Fiyat (Örn: 3.000 TL)" required class="px-4 py-3 rounded-xl corp-box outline-none transition text-sm text-white dark:text-white light:text-lightText">
-                </div>
-                <textarea id="newDesc" rows="2" placeholder="Hizmet Açıklaması..." required class="w-full px-4 py-3 rounded-xl corp-box outline-none transition text-sm text-white dark:text-white light:text-lightText"></textarea>
-                <div class="flex gap-2">
-                    <button type="submit" id="formSubmitBtn" class="flex-1 py-3 rounded-xl bg-corpBlue text-white font-extrabold hover:bg-blue-700 transition text-sm shadow-lg">
-                        Hizmeti GitHub'a Kaydet
-                    </button>
-                    <button type="button" id="cancelEditBtn" onclick="cancelEdit()" class="hidden px-5 py-3 rounded-xl bg-gray-700 text-white font-bold hover:bg-gray-600 transition text-sm">
-                        İptal
-                    </button>
-                </div>
-            </form>
-
-            <h3 class="text-lg font-bold mb-4 text-gray-300 dark:text-gray-300 light:text-lightText">Hizmetleri Düzenle veya Kaldır</h3>
-            <div id="adminServicesList" class="space-y-3">
-                <!-- Admin items -->
-            </div>
-        </div>
-    </section>
-
-    <!-- INTERACTIVE COST CALCULATOR -->
-    <section id="calculator" class="py-24 px-6 max-w-4xl mx-auto">
-        <div class="corp-box p-8 md:p-12 rounded-3xl">
-            <div class="text-center mb-10">
-                <h2 class="text-2xl md:text-3xl font-extrabold mb-2 text-white dark:text-white light:text-lightText">
-                    <span data-i18n="calc_title_1">Hızlı Proje</span> <span class="text-corpLightBlue" data-i18n="calc_title_2">Bütçe Hesaplayıcı</span>
-                </h2>
-                <p data-i18n="calc_desc" class="text-corpGray text-sm">İhtiyacınız olan hizmetleri seçin, tahmini bütçeyi anında görün.</p>
-            </div>
-            
-            <div id="calculatorList" class="space-y-4 mb-8">
-                <!-- Calculator items -->
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-center justify-between pt-6 border-t border-gray-800 dark:border-gray-800 light:border-lightBorder gap-4">
-                <div>
-                    <span data-i18n="calc_total" class="text-corpGray text-sm">Tahmini Toplam Tutar:</span>
-                    <div id="totalPrice" class="text-3xl font-extrabold text-corpLightBlue">0 TL</div>
-                </div>
-                <a href="#contact" data-i18n="calc_btn" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-corpBlue text-white font-bold text-center hover:bg-blue-700 transition shadow-lg shadow-corpBlue/25">
-                    Bu Paketle Teklif İste
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section id="about" class="py-24 px-6 max-w-5xl mx-auto text-center">
-        <h2 data-i18n="about_title" class="text-3xl md:text-5xl font-extrabold mb-6 text-white dark:text-white light:text-lightText">Hakkımda</h2>
-        <p data-i18n="about_desc" class="text-corpGray text-lg leading-relaxed max-w-3xl mx-auto mb-10">
-            Merhaba, ben <strong class="text-white dark:text-white light:text-lightText">Hüseyin Güçlü</strong>. Doğuş Üniversitesi'nde Web Tasarım ve Kodlama eğitimi alıyor; modern kurumsal web siteleri, mobil uyumlu arayüzler ve işletmeler için yeni nesil NFC teknolojileri geliştiriyorum.
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="corp-box p-6 rounded-2xl">
-                <div class="text-3xl font-extrabold text-corpLightBlue mb-2">%100</div>
-                <div data-i18n="about_box1" class="text-corpGray text-sm">Mobil Uyumluluk</div>
-            </div>
-            <div class="corp-box p-6 rounded-2xl">
-                <div class="text-3xl font-extrabold text-corpLightBlue mb-2" data-i18n="about_box2_val">Modern</div>
-                <div data-i18n="about_box2" class="text-corpGray text-sm">Kurumsal Tasarım</div>
-            </div>
-            <div class="corp-box p-6 rounded-2xl">
-                <div class="text-3xl font-extrabold text-corpLightBlue mb-2" data-i18n="about_box3_val">Hızlı</div>
-                <div data-i18n="about_box3" class="text-corpGray text-sm">Teslimat & Destek</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="py-24 px-6 max-w-4xl mx-auto">
-        <div class="corp-box p-8 md:p-12 rounded-3xl">
-            <div class="text-center mb-12">
-                <h2 data-i18n="contact_title" class="text-3xl font-extrabold mb-3 text-white dark:text-white light:text-lightText">İletişime Geçin</h2>
-                <p data-i18n="contact_desc" class="text-corpGray">Projelerinizi hayata geçirmek için hemen arayın veya mesaj gönderin.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-                <a href="tel:05443642830" class="flex items-center gap-4 p-5 rounded-2xl bg-corpDark dark:bg-corpDark light:bg-lightBg border border-gray-800 dark:border-gray-800 light:border-lightBorder hover:border-corpLightBlue transition">
-                    <div class="w-12 h-12 rounded-xl bg-corpBlue/20 text-corpLightBlue flex items-center justify-center text-xl">
-                        <i class="fas fa-phone"></i>
-                    </div>
-                    <div>
-                        <div data-i18n="contact_phone_label" class="text-xs text-corpGray">Telefon</div>
-                        <div class="font-bold text-lg text-white dark:text-white light:text-lightText">0544 364 28 30</div>
-                    </div>
-                </a>
-
-                <a href="mailto:huseyinguclu123456789@gmail.com" class="flex items-center gap-4 p-5 rounded-2xl bg-corpDark dark:bg-corpDark light:bg-lightBg border border-gray-800 dark:border-gray-800 light:border-lightBorder hover:border-corpLightBlue transition">
-                    <div class="w-12 h-12 rounded-xl bg-corpBlue/20 text-corpLightBlue flex items-center justify-center text-xl">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <div>
-                        <div data-i18n="contact_email_label" class="text-xs text-corpGray">E-posta</div>
-                        <div class="font-bold text-sm truncate max-w-[200px] text-white dark:text-white light:text-lightText">huseyinguclu123456789@gmail.com</div>
-                    </div>
-                </a>
-            </div>
-
-            <form onsubmit="event.preventDefault(); alert(currentLang === 'tr' ? 'Mesajınız başarıyla Hüseyin Güçlüye iletildi!' : 'Your message has been successfully sent to Hüseyin Güçlü!');" class="space-y-6">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <input type="text" placeholder="Adınız Soyadınız" data-i18n-placeholder="form_name" required class="w-full px-5 py-4 rounded-xl bg-corpDark dark:bg-corpDark light:bg-lightBg border border-gray-800 dark:border-gray-800 light:border-lightBorder focus:border-corpLightBlue outline-none transition text-white dark:text-white light:text-lightText">
-                    <input type="tel" placeholder="Telefon Numaranız" data-i18n-placeholder="form_phone" required class="w-full px-5 py-4 rounded-xl bg-corpDark dark:bg-corpDark light:bg-lightBg border border-gray-800 dark:border-gray-800 light:border-lightBorder focus:border-corpLightBlue outline-none transition text-white dark:text-white light:text-lightText">
-                </div>
-                <textarea rows="4" placeholder="Projeniz veya talebiniz hakkında bilgi verin..." data-i18n-placeholder="form_msg" required class="w-full px-5 py-4 rounded-xl bg-corpDark dark:bg-corpDark light:bg-lightBg border border-gray-800 dark:border-gray-800 light:border-lightBorder focus:border-corpLightBlue outline-none transition text-white dark:text-white light:text-lightText"></textarea>
-                <button type="submit" data-i18n="form_btn" class="w-full py-4 rounded-xl bg-corpBlue text-white font-extrabold text-lg hover:bg-blue-700 transition shadow-lg shadow-corpBlue/25">
-                    Mesaj Gönder
-                </button>
-            </form>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="py-8 border-t border-gray-800 dark:border-gray-800 light:border-lightBorder text-center text-corpGray text-sm">
-        <p><span id="secretTrigger" class="cursor-pointer select-none">&copy;</span> 2026 Hüseyin Güçlü. <span data-i18n="footer_rights">Tüm hakları saklıdır.</span></p>
-    </footer>
-
-    <!-- AI CHATBOT WIDGET -->
-    <div class="fixed bottom-6 right-6 z-40">
-        <button onclick="toggleAiChat()" id="aiChatBtn" class="w-14 h-14 rounded-full bg-corpBlue text-white flex items-center justify-center text-xl shadow-2xl hover:bg-blue-700 transition transform hover:scale-105 cursor-pointer">
-            <i class="fas fa-robot"></i>
-        </button>
-
-        <div id="aiChatWindow" class="hidden absolute bottom-20 right-0 w-80 sm:w-96 corp-box rounded-2xl shadow-2xl overflow-hidden flex flex-col">
-            <div class="bg-corpDark dark:bg-corpDark light:bg-lightCard p-4 border-b border-gray-800 dark:border-gray-800 light:border-lightBorder flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-full bg-corpBlue/20 text-corpLightBlue flex items-center justify-center font-bold">
-                        <i class="fas fa-robot text-sm"></i>
-                    </div>
-                    <div>
-                        <h4 data-i18n="ai_name" class="font-bold text-sm text-white dark:text-white light:text-lightText">Hüseyin AI Asistan</h4>
-                        <span data-i18n="ai_status" class="text-xs text-green-400 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> Akıllı Sohbet Aktif</span>
-                    </div>
-                </div>
-                <button onclick="toggleAiChat()" class="text-gray-400 hover:text-white cursor-pointer"><i class="fas fa-times"></i></button>
-            </div>
-
-            <div id="aiChatMessages" class="p-4 h-80 overflow-y-auto space-y-3 text-sm bg-corpDark/50 dark:bg-corpDark/50 light:bg-lightBg flex flex-col">
-                <div id="aiInitialMsg" class="corp-box p-3 rounded-xl max-w-[85%] text-gray-200 dark:text-gray-200 light:text-lightText self-start">
-                    Merhaba! Ben Hüseyin Güçlü'nün yapay zeka asistanıyım. Projeleriniz, web tasarımı veya NFC çözümleri hakkında benimle sohbet edebilir, aklınıza takılan her şeyi sorabilirsiniz! 😊
-                </div>
-            </div>
-
-            <div class="p-3 bg-corpDark dark:bg-corpDark light:bg-lightCard border-t border-gray-800 dark:border-gray-800 light:border-lightBorder flex gap-2">
-                <input type="text" id="aiUserInput" placeholder="Asistanla sohbet edin..." data-i18n-placeholder="ai_input_placeholder" onkeypress="if(event.key === 'Enter') sendAiMessage()" class="flex-1 px-4 py-2.5 rounded-xl corp-box text-xs text-white dark:text-white light:text-lightText outline-none">
-                <button onclick="sendAiMessage()" class="px-4 py-2.5 rounded-xl bg-corpBlue text-white font-bold text-xs hover:bg-blue-700 transition cursor-pointer">
-                    <i class="fas fa-paper-plane"></i>
-                </button>
-            </div>
-        </div>
+    <div class="t-big">
+      <h2 id="tName"></h2>
+      <p id="tSub"></p>
     </div>
+  </div>
 
-    <!-- JAVASCRIPT & GITHUB CLOUD ENGINE -->
-    <script>
-        // GITHUB CONFIGURATION
-        const GH_USER = "hsyngcl";
-        const GH_REPO = "hsyngcl";
-        const GH_FILE = "services.json";
-        const GH_TOKEN = "Ghp_YMnLqQRpmhF2dvSzWzQXUxjLxJmS6335SSfQ"; // Tanımlanan GitHub Token
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="Ana sayfa"><span class="brand-dot"></span>hüseyin güçlü</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">menü</button>
+      <nav id="mainNav" aria-label="Ana menü">
+        <a href="#projeler" data-nav="projeler">Projeler</a>
+        <a href="#neler-yapiyorum" data-nav="neler-yapiyorum">Neler yapıyorum</a>
+        <a href="#hakkimda" data-nav="hakkimda">Hakkımda</a>
+        <a href="#yazilar" data-nav="yazilar">Yazılar</a>
+        <a href="#kod-lab" data-nav="kod-lab">Kod Lab</a>
+        <a href="#iletisim" data-nav="iletisim">İletişim</a>
+        <button class="cmd-btn" id="cmdBtn" type="button" title="Komut paleti (Ctrl+K)">⌘K</button>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Temayı değiştir">pafta / koyu</button>
+      </nav>
+    </div>
+  </header>
 
-        const translations = {
-            tr: {
-                metaTitle: "Hüseyin Güçlü | Profesyonel Web Tasarım & NFC Dijital Çözümler",
-                nav_home: "Ana Sayfa",
-                nav_services: "Hizmetler & Fiyatlar",
-                nav_calc: "Bütçe Hesapla",
-                nav_about: "Hakkımda",
-                nav_contact: "İletişim",
-                admin_title: "Gizli Yönetici Girişi",
-                admin_desc: "Bu alana sadece yetkili (Hüseyin Güçlü) erişebilir.",
-                admin_pass_placeholder: "Yönetici Şifresi",
-                admin_btn: "Paneli Aç",
-                hero_badge: "Profesyonel Web Tasarım & Dijital Çözümler",
-                hero_title_1: "İşletmenizi Dijital Dünyaya",
-                hero_title_2: "Taşıyın",
-                hero_desc: "Modern web tasarım projelerinden akıllı NFC menü sistemlerine kadar ihtiyacınız olan tüm kurumsal çözümler.",
-                hero_btn_services: "Hizmetleri İncele",
-                services_title_1: "Hizmetlerimiz &",
-                services_title_2: "Fiyatlar",
-                services_desc: "Şeffaf fiyatlandırma ve kaliteli kurumsal çözümler.",
-                calc_title_1: "Hızlı Proje",
-                calc_title_2: "Bütçe Hesaplayıcı",
-                calc_desc: "İhtiyacınız olan hizmetleri seçin, tahmini bütçeyi anında görün.",
-                calc_total: "Tahmini Toplam Tutar:",
-                calc_btn: "Bu Paketle Teklif İste",
-                about_title: "Hakkımda",
-                about_desc: "Merhaba, ben Hüseyin Güçlü. Doğuş Üniversitesi'nde Web Tasarım ve Kodlama eğitimi alıyor; modern kurumsal web siteleri, mobil uyumlu arayüzler ve işletmeler için yeni nesil NFC teknolojileri geliştiriyorum.",
-                about_box1: "Mobil Uyumluluk",
-                about_box2_val: "Modern",
-                about_box2: "Kurumsal Tasarım",
-                about_box3_val: "Hızlı",
-                about_box3: "Teslimat & Destek",
-                contact_title: "İletişime Geçin",
-                contact_desc: "Projelerinizi hayata geçirmek için hemen arayın veya mesaj gönderin.",
-                contact_phone_label: "Telefon",
-                contact_email_label: "E-posta",
-                form_name: "Adınız Soyadınız",
-                form_phone: "Telefon Numaranız",
-                form_msg: "Projeniz veya talebiniz hakkında bilgi verin...",
-                form_btn: "Mesaj Gönder",
-                footer_rights: "Tüm hakları saklıdır.",
-                ai_name: "Hüseyin AI Asistan",
-                ai_status: "Akıllı Sohbet Aktif",
-                ai_input_placeholder: "Asistanla sohbet edin...",
-                ai_welcome: "Merhaba! Ben Hüseyin Güçlü'nün yapay zeka asistanıyım. Projeleriniz, web tasarımı veya NFC çözümleri hakkında benimle sohbet edebilir, aklınıza takılan her şeyi sorabilirsiniz! 😊"
-            },
-            en: {
-                metaTitle: "Hüseyin Güçlü | Professional Web Design & NFC Digital Solutions",
-                nav_home: "Home",
-                nav_services: "Services & Pricing",
-                nav_calc: "Cost Calculator",
-                nav_about: "About Me",
-                nav_contact: "Contact",
-                admin_title: "Secret Admin Login",
-                admin_desc: "Only authorized personnel (Hüseyin Güçlü) can access this area.",
-                admin_pass_placeholder: "Admin Password",
-                admin_btn: "Open Panel",
-                hero_badge: "Professional Web Design & Digital Solutions",
-                hero_title_1: "Take Your Business to the",
-                hero_title_2: "Digital World",
-                hero_desc: "All the corporate solutions you need, from modern web design projects to smart NFC menu systems.",
-                hero_btn_services: "Explore Services",
-                services_title_1: "Our Services &",
-                services_title_2: "Pricing",
-                services_desc: "Transparent pricing and quality corporate solutions.",
-                calc_title_1: "Quick Project",
-                calc_title_2: "Cost Calculator",
-                calc_desc: "Select the services you need and instantly see the estimated budget.",
-                calc_total: "Estimated Total:",
-                calc_btn: "Request Quote with This Package",
-                about_title: "About Me",
-                about_desc: "Hello, I am Hüseyin Güçlü. I am studying Web Design and Coding at Doğuş University, developing modern corporate websites, mobile-friendly interfaces, and next-generation NFC technologies for businesses.",
-                about_box1: "Mobile Compatibility",
-                about_box2_val: "Modern",
-                about_box2: "Corporate Design",
-                about_box3_val: "Fast",
-                about_box3: "Delivery & Support",
-                contact_title: "Get in Touch",
-                contact_desc: "Call immediately or send a message to bring your projects to life.",
-                contact_phone_label: "Phone",
-                contact_email_label: "E-mail",
-                form_name: "Your Name & Surname",
-                form_phone: "Your Phone Number",
-                form_msg: "Provide info about your project or request...",
-                form_btn: "Send Message",
-                footer_rights: "All rights reserved.",
-                ai_name: "Hüseyin AI Assistant",
-                ai_status: "Smart Chat Active",
-                ai_input_placeholder: "Chat with assistant...",
-                ai_welcome: "Hello! I am Hüseyin Güçlü's AI assistant. You can chat with me about your projects, web design, or NFC solutions, and ask anything on your mind! 😊"
-            }
-        };
+  <main class="container" id="main" tabindex="-1">
+    <!-- ANA SAYFA -->
+    <section id="page-home" class="page active">
+      <span class="tag-label">Web Tasarımı &amp; Kodlama · Yeni işlere açık</span>
+      <h1>Hüseyin Güçlü</h1>
+      <div class="term" aria-hidden="true"><span class="prompt">$</span><span id="typed"></span><span class="caret"></span></div>
+      <p class="lead">
+        Modern web arayüzleri, QR menü sistemleri ve NFC yönlendirme çözümleri geliştiren freelancer.
+        Her iş bir sorunla başlar, hızlı ve çalışan tek bir ürüne döner.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#projeler">Projeleri gör</a>
+        <a class="btn btn-secondary" href="#iletisim">İletişime geç</a>
+        <a class="btn btn-secondary" href="#kod-lab">Kod Lab'ı dene</a>
+      </div>
 
-        const defaultServicesTr = [
-            { id: 1, title: "Profesyonel Web Sitesi", price: "5.000 TL", desc: "Mobil uyumlu, SEO optimize edilmiş, modern ve hızlı kurumsal/e-ticaret web altyapısı.", icon: "fas fa-laptop-code" },
-            { id: 2, title: "NFC & QR Menü", price: "1.500 TL", desc: "Kafe, restoran ve işletmeler için dokunmatik telefonlarla anında açılan akıllı menü çözümü.", icon: "fas fa-utensils" },
-            { id: 3, title: "NFC Sosyal Medya Kartı", price: "1.500 TL", desc: "Tek dokunuşla Instagram, TikTok, web siteniz ve tüm sosyal hesaplarınızın rehbere/ekrana aktarılması.", icon: "fas fa-share-nodes" },
-            { id: 4, title: "NFC Google Yorum Kartı", price: "1.500 TL", desc: "Müşterilerinizin telefona tek dokunuşuyla doğrudan Google İşletme profilinize 5 yıldız vermesini sağlayın.", icon: "fas fa-star" }
+      <span class="tag-label" id="featuredLabel">Öne Çıkan Paftalar</span>
+      <div class="grid" id="featuredGrid"></div>
+
+      <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-track" id="marquee"></div>
+      </div>
+    </section>
+
+    <!-- PROJELER -->
+    <section id="page-projeler" class="page">
+      <span class="tag-label">Seçili İşler</span>
+      <h2>Her proje kendi paftasında</h2>
+      <p class="lead">İncelemek istediğin projenin üzerine tıkla; pafta detayları açılsın.</p>
+      <div class="grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- PROJE DETAY -->
+    <section id="page-detay" class="page">
+      <a class="btn btn-secondary" href="#projeler" style="margin-bottom:24px;">← Projelere dön</a>
+      <div id="projectDetailContent" class="detail-box"></div>
+    </section>
+
+    <!-- NELER YAPIYORUM -->
+    <section id="page-neler-yapiyorum" class="page">
+      <span class="tag-label">Neler Yapıyorum</span>
+      <h2>Her iş bir web sitesi değil</h2>
+      <p class="lead">Bazen bir tanıtım arayüzü, bazen masadaki NFC yorum standı, bazen de bir SQL sorgusu ya da özel web aracı.</p>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <h3>Web Platformları &amp; Portföy</h3>
+            <p>Mobil uyumlu, hızlı açılan ve modern tasarımlı tanıtım, işletme ve kişisel portföy siteleri.</p>
+          </div>
+          <div class="tags"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">GitHub Pages</span></div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>QR Menü &amp; NFC Sistemleri</h3>
+            <p>Tek dokunuşla menüye, sosyal medyaya veya Google yorumlarına yönlendiren dijital kart ve stantlar.</p>
+          </div>
+          <div class="tags"><span class="tag">NFC</span><span class="tag">QR Menü</span><span class="tag">Mobil UX</span></div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Kod &amp; Veritabanı</h3>
+            <p>SQL sorguları, CSS düzenleri ve C++ alıştırmaları. Kod Lab bölümünde kendin deneyebilirsin.</p>
+          </div>
+          <div class="tags"><span class="tag">SQL</span><span class="tag">CSS</span><span class="tag">C++</span></div>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:32px;">
+        <a class="btn btn-primary" href="#iletisim">Teklif iste →</a>
+        <a class="btn btn-secondary" href="#kod-lab">Kod Lab'ı dene</a>
+      </div>
+    </section>
+
+    <!-- HAKKIMDA -->
+    <section id="page-hakkimda" class="page">
+      <span class="tag-label">git log &amp; diff</span>
+      <h2>Hakkımda</h2>
+      <div class="timeline">
+        <div class="commit">
+          <span class="commit-dot"></span>
+          <div class="commit-hash">git show a1b2c3d · Temeller</div>
+          <h3>İlk Arayüzler &amp; HTML/CSS</h3>
+          <p>Web tasarım ve temel yazılım mantığıyla ilk projeler ve denemeler.</p>
+        </div>
+        <div class="commit">
+          <span class="commit-dot"></span>
+          <div class="commit-hash">git show 7b8c9d0 · Dijital Çözümler</div>
+          <h3>QR Menü &amp; NFC Sistemleri</h3>
+          <p>İşletmelerin mobil deneyimini hızlandıran QR menü, dijital kartvizit ve NFC yönlendirme çözümleri.</p>
+        </div>
+        <div class="commit">
+          <span class="commit-dot"></span>
+          <div class="commit-hash">git show d4e5f6a · Eğitim</div>
+          <h3>Web Tasarımı ve Kodlama</h3>
+          <p>Veri Tabanı (SQL), Duyarlı Web Tasarım, Algoritma (C++) ve Versiyon Kontrol (Git) çalışmaları.</p>
+        </div>
+        <div class="commit head">
+          <span class="commit-dot"></span>
+          <div class="commit-hash">HEAD · Bugün</div>
+          <h3>Sıradaki commit: senin projen</h3>
+          <p>Bir web sitesi, QR/NFC sistemi ya da özel arayüz için iletişim sayfasından yazabilirsin.</p>
+        </div>
+      </div>
+
+      <div class="diff-box">
+        <div class="diff-header"><span>hakkimda.md</span><span>+4 −2</span></div>
+        <div class="diff-line add"><span class="diff-sign">+</span><span>Merhaba, ben Hüseyin Güçlü.</span></div>
+        <div class="diff-line del"><span class="diff-sign">-</span><span>Sadece derslerde teorik olarak kod öğrenmeye çalışıyorum.</span></div>
+        <div class="diff-line add"><span class="diff-sign">+</span><span>Gerçek işletme sorunlarını çözen web siteleri ve arayüzler geliştiriyorum.</span></div>
+        <div class="diff-line del"><span class="diff-sign">-</span><span>Karmaşık, yavaş açılan ve mobilde zorlanan siteler.</span></div>
+        <div class="diff-line add"><span class="diff-sign">+</span><span>Hızlı, sade ve doğrudan ihtiyaca yönelik QR menü ve NFC sistemleri kuruyorum.</span></div>
+        <div class="diff-line add"><span class="diff-sign">+</span><span>VS Code ve GitHub Pages ile projelerimi hızlıca yayına alıp sürekli geliştiriyorum.</span></div>
+      </div>
+    </section>
+
+    <!-- YAZILAR -->
+    <section id="page-yazilar" class="page">
+      <span class="tag-label">Yazılar &amp; Notlar</span>
+      <h2>Web tasarım notları</h2>
+      <p class="lead">Web tasarımı üzerine kısa, uygulamalı notlar. Kartlara tıklayarak yazıyı aç.</p>
+      <div class="grid articles" id="articlesGrid"></div>
+    </section>
+
+    <!-- KOD LAB -->
+    <section id="page-kod-lab" class="page">
+      <span class="tag-label">Kod Laboratuvarı</span>
+      <h2>Kodu yaz, çalıştır, hatayı gör</h2>
+      <p class="lead">SQL, CSS ve C++ kodunu yaz, çalıştır. Çıktı sağda görünür; hatalı satırlar <span style="color:var(--danger);font-weight:600;">kırmızıyla</span> işaretlenir.</p>
+
+      <div class="lab-tabs" role="tablist" aria-label="Dil seçimi">
+        <button type="button" role="tab" class="lab-tab active" data-lab="sql" aria-selected="true">SQL</button>
+        <button type="button" role="tab" class="lab-tab" data-lab="css" aria-selected="false">CSS</button>
+        <button type="button" role="tab" class="lab-tab" data-lab="cpp" aria-selected="false">C++</button>
+      </div>
+
+      <div class="lab">
+        <div class="lab-col">
+          <div class="lab-bar">
+            <span id="labTitle">sorgu.sql</span>
+            <select id="labPreset" aria-label="Örnek seç"></select>
+          </div>
+          <textarea id="labCode" class="lab-editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Kod editörü"></textarea>
+          <div id="labExtraWrap" hidden>
+            <div class="lab-bar" style="border-top:1px solid var(--border);"><label id="labExtraLabel" for="labExtra">HTML</label></div>
+            <textarea id="labExtra" class="lab-editor lab-extra" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          </div>
+          <div class="lab-row">
+            <button type="button" class="btn btn-primary" id="labRun">▶ Çalıştır</button>
+            <button type="button" class="btn btn-secondary" id="labReset" hidden>Veritabanını sıfırla</button>
+            <span class="lab-hint">Ctrl + Enter</span>
+          </div>
+          <p class="lab-note" id="labNote"></p>
+        </div>
+
+        <div class="lab-col">
+          <div class="lab-bar"><span>Çıktı</span><span id="labStatus" class="lab-status"></span></div>
+          <div id="labOut" class="lab-out" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section id="page-iletisim" class="page">
+      <span class="tag-label">dal açılıyor:</span>
+      <h2>İletişim</h2>
+      <p class="lead">Ne yapmak istediğini birkaç cümleyle yaz; en kısa sürede dönüş yaparım.</p>
+      <div class="grid">
+        <div>
+          <div class="copy-card">
+            <span>0544 364 28 30</span>
+            <button class="copy-btn" type="button" data-copy="05443642830">Kopyala</button>
+          </div>
+          <div class="copy-card">
+            <span>huseyinguclu123456789@gmail.com</span>
+            <button class="copy-btn" type="button" data-copy="huseyinguclu123456789@gmail.com">Kopyala</button>
+          </div>
+          <div class="copy-card">
+            <span>github.com/hsyngcl</span>
+            <button class="copy-btn" type="button" data-copy="https://github.com/hsyngcl">Kopyala</button>
+          </div>
+          <a id="waBtn" class="btn btn-secondary" target="_blank" rel="noopener" hidden>WhatsApp'tan yaz →</a>
+        </div>
+        <form id="contactForm">
+          <input type="text" id="name" placeholder="Adın" autocomplete="name" required />
+          <input type="text" id="subject" placeholder="Konu (ör: QR Menü, Web Sitesi)" required />
+          <textarea id="message" rows="4" placeholder="Projeni veya fikrini kısaca yaz..." required></textarea>
+          <button type="submit" class="btn btn-primary" style="justify-content:center;">Mesajı gönder</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>© <span id="year">2026</span> Hüseyin Güçlü · Web Tasarımı &amp; Kodlama</span>
+    <span>v2026.12 · hsyngcl.github.io</span>
+    <button class="replay-btn" id="replayIntro" type="button">↻ Açılışı oynat</button>
+  </footer>
+
+  <!-- Komut Paleti (Ctrl+K) -->
+  <div id="cmdModal" role="dialog" aria-label="Hızlı komut paleti">
+    <div class="cmd-box">
+      <input type="text" id="cmdInput" placeholder="Sayfa veya eylem ara..." autocomplete="off" />
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite">Kopyalandı!</div>
+
+  <script>
+    const WHATSAPP_NUMBER = '905443642830';
+    const FORM_ENDPOINT   = '';
+    const CONTACT_EMAIL   = 'huseyinguclu123456789@gmail.com';
+
+    const projects = {};
+    const PROJECT_KEYS = Object.keys(projects);
+    const SKILLS = ['HTML5 & CSS3', 'JavaScript', 'CSS Grid & Flexbox', 'SQL & C++', 'GitHub Pages', 'QR Menü & NFC'];
+
+    function el(tag, cls, text) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    function mockEl(viz) {
+      const m = el('div', 'mock'), bar = el('div', 'mock-bar');
+      for (let i = 0; i < 3; i++) bar.appendChild(el('i'));
+      const body = el('div', 'mock-body');
+      viz.forEach((h, i) => {
+        const b = document.createElement('b');
+        b.style.setProperty('--h', h + '%');
+        b.style.setProperty('--d', (i * 0.25) + 's');
+        body.appendChild(b);
+      });
+      m.append(bar, body);
+      return m;
+    }
+    function projectCard(key, withTags) {
+      const p = projects[key], card = el('div', 'card'), top = el('div');
+      const meta = el('div', 'pafta-meta');
+      meta.append(el('span', null, p.pafta), el('span', null, p.year));
+      top.append(meta, mockEl(p.viz), el('h3', null, p.short), el('p', null, p.card));
+      if (withTags) {
+        const tags = el('div', 'tags');
+        p.tags.forEach(t => tags.appendChild(el('span', 'tag', t)));
+        top.appendChild(tags);
+      }
+      const link = el('a', 'card-link', 'Paftayı aç →');
+      link.href = '#proje/' + key;
+      card.append(top, link);
+      return card;
+    }
+
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+    async function copyText(text) {
+      try { await navigator.clipboard.writeText(text); return true; }
+      catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (__) {}
+        ta.remove();
+        return ok;
+      }
+    }
+
+    PROJECT_KEYS.slice(0, 2).forEach(k => document.getElementById('featuredGrid').appendChild(projectCard(k, false)));
+    PROJECT_KEYS.forEach(k => document.getElementById('projectsGrid').appendChild(projectCard(k, true)));
+    if (!PROJECT_KEYS.length) {
+      document.getElementById('featuredLabel').hidden = true;
+      document.getElementById('featuredGrid').hidden = true;
+      const pg = document.getElementById('projectsGrid');
+      pg.style.display = 'block';
+      const empty = el('div', 'card');
+      empty.append(el('h3', null, 'Yeni projeler yolda'), el('p', null, 'Şu an yeni paftalar üzerinde çalışıyorum. Bir web sitesi, QR menü ya da NFC sistemi fikrin varsa ilk commit senin olabilir.'));
+      const a = el('a', 'btn btn-primary', 'Bana yaz →');
+      a.href = '#iletisim'; a.style.alignSelf = 'flex-start';
+      empty.appendChild(a);
+      pg.appendChild(empty);
+    }
+    document.getElementById('marquee').append(...SKILLS.concat(SKILLS).map(s => el('span', 'marquee-item', s)));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function renderProject(key) {
+      const p = projects[key], box = document.getElementById('projectDetailContent');
+      box.replaceChildren();
+      box.appendChild(el('span', 'tag-label', p.pafta));
+      box.appendChild(el('h2', null, p.title));
+      box.appendChild(mockEl(p.viz));
+      const grid = el('div', 'detail-grid');
+      [['YIL', p.year], ['YIĞIN', p.stack]].forEach(([label, val]) => {
+        const d = el('div');
+        d.append(el('span', 'detail-label', label), document.createTextNode(val));
+        grid.appendChild(d);
+      });
+      box.appendChild(grid);
+      box.appendChild(el('p', 'lead', p.summary));
+      const ul = el('ul', 'detail-list');
+      p.points.forEach(pt => ul.appendChild(el('li', null, pt)));
+      box.appendChild(ul);
+      const a = el('a', 'btn btn-primary', p.url ? 'Canlı projeyi aç →' : 'Benzer proje için yaz →');
+      a.href = p.url || '#iletisim';
+      if (p.url) { a.target = '_blank'; a.rel = 'noopener'; }
+      box.appendChild(a);
+    }
+
+    /* ===== Hash Router ===== */
+    const PAGES = {
+      'home': 'Hüseyin Güçlü — Web Tasarımı, Kod & NFC/QR',
+      'projeler': 'Projeler — Hüseyin Güçlü',
+      'neler-yapiyorum': 'Neler Yapıyorum — Hüseyin Güçlü',
+      'hakkimda': 'Hakkımda — Hüseyin Güçlü',
+      'yazilar': 'Yazılar — Hüseyin Güçlü',
+      'kod-lab': 'Kod Lab — Hüseyin Güçlü',
+      'iletisim': 'İletişim — Hüseyin Güçlü'
+    };
+    const navEl = document.getElementById('mainNav');
+    const menuBtn = document.getElementById('menuBtn');
+    function show(page, navKey, title) {
+      document.querySelectorAll('.page').forEach(s => s.classList.toggle('active', s.id === 'page-' + page));
+      document.querySelectorAll('nav a[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === navKey));
+      document.title = title;
+      navEl.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      window.scrollTo(0, 0);
+    }
+    function route() {
+      let h = '';
+      try { h = decodeURIComponent(location.hash.slice(1)); } catch (_) {}
+      if (!h) h = 'home';
+      if (h.startsWith('proje/')) {
+        const key = h.split('/')[1];
+        if (projects[key]) { renderProject(key); show('detay', 'projeler', projects[key].short + ' — Hüseyin Güçlü'); return; }
+        h = 'projeler';
+      }
+      if (!PAGES[h]) h = 'home';
+      show(h, h, PAGES[h]);
+    }
+    window.addEventListener('hashchange', route);
+    route();
+    menuBtn.addEventListener('click', () => {
+      const open = navEl.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    /* ===== Scroll Bar ===== */
+    const scrollBar = document.getElementById('scrollBar');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      scrollBar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+    }, { passive: true });
+
+    /* ===== Hızlı Terminal Intro (~3.8s) ===== */
+    (function () {
+      const intro = document.getElementById('intro');
+      const body = document.getElementById('tBody');
+      const nameEl = document.getElementById('tName');
+      const subEl = document.getElementById('tSub');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let timers = [], dead = false, isOpen = false;
+
+      const sleep = ms => new Promise(r => { if (!dead) timers.push(setTimeout(r, ms)); });
+      async function typeText(node, text, ms) { for (const ch of text) { if (dead) return; node.nodeValue += ch; await sleep(ms); } }
+
+      function close() {
+        if (!isOpen) return;
+        isOpen = false; dead = true;
+        timers.forEach(clearTimeout); timers = [];
+        intro.classList.add('hide');
+        document.body.classList.remove('intro-active');
+      }
+
+      async function play() {
+        timers.forEach(clearTimeout); timers = [];
+        dead = false; isOpen = true;
+        body.replaceChildren(); nameEl.textContent = ''; subEl.textContent = '';
+        intro.classList.remove('done', 'hide');
+        document.body.classList.add('intro-active');
+
+        const caret = document.createElement('span'); caret.className = 't-caret';
+        const lines = [
+          ['$ whoami', 't-cmd'],
+          ['hüseyin-güçlü · web tasarımı & kodlama', 't-val'],
+          ['$ ./yetenekler --yukle', 't-cmd'],
+          ['__BAR__', 't-bar'],
+          ['HTML  CSS  JavaScript  SQL  C++  QR/NFC', 't-val'],
+          ['$ ./baslat', 't-cmd']
         ];
 
-        let currentLang = localStorage.getItem('huseyin_lang') || 'tr';
-        let currentTheme = localStorage.getItem('huseyin_theme') || 'dark';
-        let services = [];
-        let fileSha = ""; // GitHub dosyasının güncelleme hash kodu
-        let isAdminLoggedIn = sessionStorage.getItem('huseyin_admin_v3') === 'true';
-
-        // GitHub'dan Verileri Çekme Fonksiyonu
-        async function fetchServicesFromGitHub() {
-            try {
-                const response = await fetch(`https://api.github.com/repos/${GH_USER}/${GH_REPO}/contents/${GH_FILE}`, {
-                    headers: { 'Authorization': `token ${GH_TOKEN}` }
-                });
-                if (response.ok) {
-                    const data = await response.json();
-                    fileSha = data.sha;
-                    const decodedContent = decodeURIComponent(escape(atob(data.content)));
-                    services = JSON.parse(decodedContent);
-                } else {
-                    services = [...defaultServicesTr];
-                }
-            } catch (err) {
-                services = [...defaultServicesTr];
+        await sleep(120);
+        for (const [txt, cls] of lines) {
+          if (dead) return;
+          const row = document.createElement('div'); row.className = 't-row ' + cls;
+          const t = document.createTextNode(''); row.append(t, caret); body.appendChild(row);
+          if (cls === 't-cmd') { await typeText(t, txt, 16); await sleep(100); }
+          else if (txt === '__BAR__') {
+            for (let k = 0; k <= 10; k++) {
+              if (dead) return;
+              t.nodeValue = '[' + '█'.repeat(k * 2) + '░'.repeat(20 - k * 2) + '] ' + (k * 10) + '%';
+              await sleep(28);
             }
-            renderAll();
+            await sleep(70);
+          } else { t.nodeValue = txt; await sleep(100); }
         }
+        await sleep(220);
+        if (dead) return;
+        intro.classList.add('done');
+        await sleep(180);
+        const nt = document.createTextNode(''); nameEl.append(nt, caret.cloneNode());
+        await typeText(nt, 'Hüseyin Güçlü', 36);
+        subEl.textContent = 'web tasarımı & kodlama  ·  qr & nfc';
+        await sleep(650);
+        close();
+      }
 
-        // GitHub'a Verileri Kaydetme Fonksiyonu
-        async function saveServicesToGitHub() {
-            const contentEncoded = btoa(unescape(encodeURIComponent(JSON.stringify(services, null, 2))));
-            try {
-                const response = await fetch(`https://api.github.com/repos/${GH_USER}/${GH_REPO}/contents/${GH_FILE}`, {
-                    method: 'PUT',
-                    headers: {
-                        'Authorization': `token ${GH_TOKEN}`,
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        message: "Update services.json via Admin Panel",
-                        content: contentEncoded,
-                        sha: fileSha
-                    })
-                });
-                if (response.ok) {
-                    const data = await response.json();
-                    fileSha = data.content.sha;
-                    alert(currentLang === 'tr' ? 'Değişiklikler GitHub Buluta başarıyla kaydedildi! Diğer kullanıcılar artık yeni listeyi görebilecek.' : 'Successfully saved to GitHub Cloud!');
-                } else {
-                    alert('GitHub kayıt hatası oluştu!');
-                }
-            } catch (err) {
-                alert('Bağlantı hatası!');
-            }
-            renderAll();
+      document.getElementById('skipIntro').addEventListener('click', e => { e.stopPropagation(); close(); });
+      intro.addEventListener('click', close);
+      document.getElementById('replayIntro').addEventListener('click', play);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen) close(); });
+
+      if (reduce) { intro.classList.add('hide'); document.body.classList.remove('intro-active'); }
+      else play();
+    })();
+
+    /* ===== Komut Paleti (Ctrl+K) ===== */
+    (function () {
+      const modal = document.getElementById('cmdModal');
+      const input = document.getElementById('cmdInput');
+      const list = document.getElementById('cmdList');
+      const CMDS = [
+        { label: 'Ana Sayfa', hint: '#home', act: () => location.hash = '#home' },
+        { label: 'Projeler', hint: '#projeler', act: () => location.hash = '#projeler' },
+        { label: 'Neler Yapıyorum', hint: '#neler-yapiyorum', act: () => location.hash = '#neler-yapiyorum' },
+        { label: 'Hakkımda', hint: '#hakkimda', act: () => location.hash = '#hakkimda' },
+        { label: 'Yazılar', hint: '#yazilar', act: () => location.hash = '#yazilar' },
+        { label: 'Kod Lab', hint: '#kod-lab', act: () => location.hash = '#kod-lab' },
+        { label: 'İletişim', hint: '#iletisim', act: () => location.hash = '#iletisim' },
+        { label: 'Temayı Değiştir', hint: 'pafta / koyu', act: () => document.getElementById('themeToggle').click() },
+        { label: 'Terminal Açılışını Oynat', hint: 'intro', act: () => document.getElementById('replayIntro').click() }
+      ];
+      function render(q) {
+        list.replaceChildren();
+        const items = CMDS.filter(c => c.label.toLowerCase().includes(q.toLowerCase()));
+        items.forEach(c => {
+          const b = el('button', 'cmd-item', c.label);
+          b.type = 'button';
+          b.appendChild(el('span', null, c.hint));
+          b.addEventListener('click', () => { modal.classList.remove('open'); c.act(); });
+          list.appendChild(b);
+        });
+      }
+      function open() { render(''); input.value = ''; modal.classList.add('open'); input.focus(); }
+      document.getElementById('cmdBtn').addEventListener('click', open);
+      modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+      input.addEventListener('input', () => render(input.value));
+      document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); modal.classList.contains('open') ? modal.classList.remove('open') : open(); }
+        if (e.key === 'Escape' && modal.classList.contains('open')) modal.classList.remove('open');
+      });
+    })();
+
+    /* ===== Tema ===== */
+    const themeToggle = document.getElementById('themeToggle');
+    function themeLabel() { themeToggle.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? 'pafta / koyu' : 'pafta / açık'; }
+    themeLabel();
+    themeToggle.addEventListener('click', () => {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (_) {}
+      themeLabel();
+      if (window.__bgRefresh) window.__bgRefresh();
+    });
+
+    /* ===== Kopyala ===== */
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const ok = await copyText(btn.dataset.copy);
+        showToast(ok ? 'Kopyalandı!' : 'Kopyalanamadı, elle seçip kopyala.');
+      });
+    });
+
+    /* ===== İletişim ===== */
+    if (WHATSAPP_NUMBER) {
+      const wa = document.getElementById('waBtn');
+      wa.href = 'https://wa.me/' + WHATSAPP_NUMBER.replace(/\D/g, '') + '?text=' + encodeURIComponent('Merhaba Hüseyin, siteni gördüm; bir proje için yazıyorum.');
+      wa.hidden = false;
+    }
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const name = form.name.value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !subject || !message) return;
+      if (FORM_ENDPOINT) {
+        try {
+          const r = await fetch(FORM_ENDPOINT, {
+            method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ name, subject, message })
+          });
+          if (r.ok) { form.reset(); showToast('Mesajın gönderildi ✓'); return; }
+        } catch (_) {}
+        showToast('Gönderilemedi, e-posta uygulaman açılıyor...');
+      } else showToast('E-posta uygulaman açılıyor...');
+      location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent('Gönderen: ' + name + '\n\n' + message);
+    });
+
+    /* ===== Yazılar ===== */
+    const ARTICLES = [
+      { tag: 'Duyarlı Tasarım', t: 'Mobil Öncelikli Tasarım Neden Mantıklı?', s: 'Önce en küçük ekranı çiz, sonra büyüt.', p: ['Mobil öncelikli yaklaşım, tasarıma en dar ekranla başlamak demek. Küçük ekran seni neyin gerçekten gerekli olduğuna karar vermeye zorlar.', 'CSS\'te temel stilleri koşulsuz yaz, ekran genişledikçe min-width medya sorgularıyla yeni kurallar ekle.', 'Dokunma hedeflerini en az 44×44 px tut.'], c: '.kartlar { display: grid; gap: 16px; }\n\n@media (min-width: 700px) {\n  .kartlar { grid-template-columns: repeat(2, 1fr); }\n}' },
+      { tag: 'CSS', t: 'Flexbox mı, Grid mi?', s: 'Tek boyut mu, iki boyut mu: seçimi bu soru belirler.', p: ['Flexbox tek eksende dizilim için tasarlandı. Grid ise satır ve sütunu birlikte yönetir.', 'Yerleşimi içeriğin boyutu belirleyecekse Flexbox, yerleşimi sen belirleyeceksen Grid kullan.'], c: '.galeri {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 16px;\n}' },
+      { tag: 'Tipografi', t: 'Okunabilir Metin İçin Tipografi Kuralları', s: 'Satır uzunluğu, satır aralığı ve ölçek.', p: ['Gövde metni için 16 px civarı alt sınırdır. 45–75 karakter arası genelde rahat okunur.', 'Başlık boyutlarını clamp() ile ekrana göre akıcı hale getirebilirsin.'], c: 'p  { max-width: 65ch; line-height: 1.6; }\nh1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; }' },
+      { tag: 'Renk', t: 'Renk Paleti ve Kontrast', s: 'Güzel görünmek yetmez, okunabilmek gerekir.', p: ['WCAG AA seviyesi için normal metinde en az 4,5:1, büyük metinde 3:1 kontrast oranı aranır.', 'Bir ana renk, bir vurgu rengi ve nötr tonlarla başlamak en güvenli yoldur.'] },
+      { tag: 'Arayüz', t: 'Boşluk ve Görsel Hiyerarşi', s: 'Boşluk israf değil, düzenin kendisidir.', p: ['Boşlukları 4 ya da 8 tabanlı bir ölçekle (4, 8, 16, 24, 32…) seçmek tutarlılık sağlar.', 'Hiyerarşiyi boyut, kalınlık ve renk farkıyla kur.'] },
+      { tag: 'Erişilebilirlik', t: 'Erişilebilirlik Temelleri', s: 'Herkesin kullanabildiği site daha iyi bir sitedir.', p: ['Doğru HTML elemanını seç: button, nav, main. Görsellere alt metni, form alanlarına label ekle.', 'Odak çerçevesi görünür olmalı.'], c: ':focus-visible {\n  outline: 2px solid #22c55e;\n  outline-offset: 3px;\n}' },
+      { tag: 'Performans', t: 'Görsel Optimizasyonu ve Hız', s: 'Sayfa ağırlığının çoğu genelde görsellerdir.', p: ['WebP ya da AVIF kullan. Ekranın altında kalan görsellere loading="lazy" ekle.'], c: '<img src="kapak.webp" width="800" height="450" alt="Örnek görsel" loading="lazy">' },
+      { tag: 'Yayın', t: 'GitHub Pages ile Sıfır Maliyetli Yayın', s: 'Statik siteni dakikalar içinde canlıya al.', p: ['Depo oluştur, index.html yükle, Settings → Pages bölümünden dalı seç. Birkaç dakika içinde yayında.'] }
+    ];
+    (function () {
+      const grid = document.getElementById('articlesGrid');
+      ARTICLES.forEach((a, i) => {
+        const d = el('details', 'card'), sm = document.createElement('summary'), meta = el('div', 'pafta-meta');
+        meta.append(el('span', null, 'NOT ' + String(i + 1).padStart(2, '0')), el('span', null, a.tag));
+        sm.append(meta, el('h3', null, a.t), el('p', null, a.s));
+        const more = el('div', 'more');
+        a.p.forEach(x => more.appendChild(el('p', null, x)));
+        if (a.c) more.appendChild(el('pre', 'art-code', a.c));
+        d.append(sm, more);
+        grid.appendChild(d);
+      });
+    })();
+
+    /* ===== Kod Lab ===== */
+    (function () {
+      const $ = id => document.getElementById(id);
+      const WANDBOX = 'https://wandbox.org/api/compile.json';
+      const SQLJS_BASE = 'https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/';
+      const tabs = [...document.querySelectorAll('.lab-tab')];
+      const code = $('labCode'), extra = $('labExtra'), extraWrap = $('labExtraWrap'), extraLabel = $('labExtraLabel');
+      const out = $('labOut'), statusEl = $('labStatus'), preset = $('labPreset');
+      const runBtn = $('labRun'), resetBtn = $('labReset'), titleEl = $('labTitle'), noteEl = $('labNote');
+
+      const SEED = `CREATE TABLE ogrenciler (id INTEGER PRIMARY KEY, ad TEXT, bolum TEXT, not_ort REAL);
+INSERT INTO ogrenciler (ad, bolum, not_ort) VALUES
+  ('Ayşe', 'Web Tasarımı', 3.60), ('Mehmet', 'Web Tasarımı', 2.90),
+  ('Zeynep', 'Bilgisayar Programcılığı', 3.25), ('Can', 'Bilgisayar Programcılığı', 2.70),
+  ('Elif', 'Web Tasarımı', 3.85), ('Burak', 'Grafik Tasarım', 3.10);`;
+
+      const LANGS = {
+        sql: { file: 'sorgu.sql', note: 'Hazır tablo: ogrenciler (id, ad, bolum, not_ort). SQLite tarayıcında çalışır.', presets: [
+          { name: '✓ Bölüme göre ortalama', code: `SELECT bolum, COUNT(*) AS kisi, ROUND(AVG(not_ort), 2) AS ortalama\nFROM ogrenciler\nGROUP BY bolum\nORDER BY ortalama DESC;` },
+          { name: '✓ INSERT + SELECT', code: `INSERT INTO ogrenciler (ad, bolum, not_ort)\nVALUES ('Deniz', 'Web Tasarımı', 3.45);\n\nSELECT * FROM ogrenciler WHERE not_ort >= 3.0 ORDER BY not_ort DESC;` },
+          { name: '✕ Yazım hatası (FORM)', code: `SELECT ad, bolum\nFORM ogrenciler\nWHERE not_ort > 3;` }
+        ]},
+        css: { file: 'stil.css', extraLabel: 'HTML (önizleme için)', note: 'Tarayıcı hatalı CSS satırlarını yok sayar; burada kırmızıyla gösterilir.', presets: [
+          { name: '✓ Gradyan kart', extra: `<div class="kart"><h3>Merhaba</h3><p>Bu bir kart.</p><button>Tıkla</button></div>`, code: `.kart {\n  max-width: 260px;\n  padding: 20px;\n  border-radius: 14px;\n  background: linear-gradient(135deg, #22c55e, #0ea5e9);\n  color: #fff;\n}` },
+          { name: '✕ Hatalı CSS', extra: `<div class="kart"><h3>Merhaba</h3><p>Bu bir kart.</p></div>`, code: `.kart {\n  colour: red;\n  padding 20px;\n  background: #zzz;\n}` }
+        ]},
+        cpp: { file: 'main.cpp', extraLabel: 'Girdi (stdin, isteğe bağlı)', note: 'C++ kodu Wandbox ile derlenip çalıştırılır; internet gerekir.', presets: [
+          { name: '✓ Döngü ve toplam', code: `#include <iostream>\nusing namespace std;\n\nint main() {\n  int toplam = 0;\n  for (int i = 1; i <= 5; i++) {\n    toplam += i;\n    cout << i << ". adim, toplam = " << toplam << endl;\n  }\n  return 0;\n}` },
+          { name: '✕ Derleme hatası', code: `#include <iostream>\nusing namespace std;\nint main() {\n  int sayi = "merhaba";\n  cout << sayi << endl\n  return 0;\n}` }
+        ]}
+      };
+
+      function setStatus(kind, text) { statusEl.className = 'lab-status ' + kind; statusEl.textContent = text; }
+      function block(cls, text) { out.appendChild(el('pre', 'lab-block ' + cls, text)); }
+      function label(text) { out.appendChild(el('div', 'lab-label', text)); }
+      function codeView(src, marks) {
+        const wrap = el('div', 'codeview');
+        src.split('\n').forEach((txt, i) => {
+          const n = i + 1, m = marks.get(n);
+          const row = el('div', 'cl' + (m ? ' ' + m.type : ''));
+          row.append(el('span', 'ln', String(n)), el('span', 'lt', txt || ' '));
+          wrap.appendChild(row);
+          if (m && m.msg) wrap.appendChild(el('div', 'cmsg ' + m.type, m.msg));
+        });
+        return wrap;
+      }
+
+      let SQL = null, db = null, sqlP = null;
+      function loadSql() {
+        if (sqlP) return sqlP;
+        sqlP = new Promise((res, rej) => {
+          const s = document.createElement('script'); s.src = SQLJS_BASE + 'sql-wasm.js';
+          s.onload = () => initSqlJs({ locateFile: f => SQLJS_BASE + f }).then(res, rej);
+          s.onerror = () => rej(new Error('SQL motoru yüklenemedi.'));
+          document.head.appendChild(s);
+        });
+        return sqlP;
+      }
+      function splitSql(src) {
+        const res = []; let cur = '', line = 1, start = 0, q = null;
+        for (let i = 0; i < src.length; i++) {
+          const c = src[i], n = src[i + 1];
+          if (q) { cur += c; if (c === '\n') line++; if (c === q) q = null; continue; }
+          if (c === '-' && n === '-') { while (i < src.length && src[i] !== '\n') i++; i--; continue; }
+          if (c === "'" || c === '"' || c === '`') { if (!start && !cur.trim()) start = line; q = c; cur += c; continue; }
+          if (c === ';') { if (cur.trim()) res.push({ text: cur.trim(), line: start }); cur = ''; start = 0; continue; }
+          if (c === '\n') { line++; cur += c; continue; }
+          if (!cur.trim() && !/\s/.test(c)) start = line;
+          cur += c;
         }
+        if (cur.trim()) res.push({ text: cur.trim(), line: start });
+        return res;
+      }
+      function tableEl(r) {
+        const box = el('div'), wrap = el('div', 'rtable-wrap'), t = el('table', 'rtable');
+        const th = document.createElement('thead'), hr = document.createElement('tr');
+        r.columns.forEach(c => hr.appendChild(el('th', null, c)));
+        th.appendChild(hr); t.appendChild(th);
+        const tb = document.createElement('tbody');
+        r.values.slice(0, 200).forEach(row => {
+          const tr = document.createElement('tr');
+          row.forEach(v => tr.appendChild(el('td', null, v === null ? 'NULL' : String(v))));
+          tb.appendChild(tr);
+        });
+        t.appendChild(tb); wrap.appendChild(t);
+        box.append(wrap, el('div', 'lab-label', r.values.length + ' satır'));
+        return box;
+      }
+      async function runSql() {
+        out.replaceChildren(); setStatus('busy', 'çalışıyor…'); runBtn.disabled = true;
+        try { if (!SQL) SQL = await loadSql(); if (!db) { db = new SQL.Database(); db.run(SEED); } }
+        catch (e) { block('err', '✕ ' + e.message); setStatus('err', '✕ Hata'); runBtn.disabled = false; return; }
+        const stmts = splitSql(code.value), marks = new Map(); let failed = false;
+        for (const s of stmts) {
+          try {
+            const res = db.exec(s.text);
+            if (res.length) res.forEach(r => out.appendChild(tableEl(r)));
+            else block('ok', '✓ ' + s.text.split(/\s+/)[0].toUpperCase() + ' tamam (' + db.getRowsModified() + ' satır etkilendi)');
+          } catch (e) { marks.set(s.line, { type: 'err', msg: e.message }); block('err', '✕ SQL hatası: ' + e.message); failed = true; break; }
+        }
+        if (failed) { label('Kod (hatalı satır işaretli)'); out.appendChild(codeView(code.value, marks)); }
+        setStatus(failed ? 'err' : 'ok', failed ? '✕ Hata' : '✓ Başarılı');
+        runBtn.disabled = false;
+      }
 
-        function applyTheme() {
-            const html = document.getElementById('htmlRoot');
-            const body = document.getElementById('bodyElement');
-            const icon1 = document.getElementById('themeIcon');
-            const icon2 = document.getElementById('themeIconMobile');
-
-            if (currentTheme === 'light') {
-                html.classList.remove('dark');
-                html.classList.add('light');
-                body.classList.remove('bg-corpDark', 'text-gray-100');
-                body.classList.add('bg-lightBg', 'text-lightText');
-                if(icon1) icon1.className = "fas fa-sun";
-                if(icon2) icon2.className = "fas fa-sun";
+      function runCss() {
+        out.replaceChildren();
+        const marks = new Map();
+        const lines = code.value.split('\n');
+        let inBlock = false;
+        lines.forEach((raw, idx) => {
+          const line = raw.trim();
+          const lineNo = idx + 1;
+          if (!line || line.startsWith('/*')) return;
+          if (line.includes('{')) { inBlock = true; return; }
+          if (line.includes('}')) { inBlock = false; return; }
+          if (inBlock) {
+            if (!line.includes(':')) {
+              marks.set(lineNo, { type: 'err', msg: 'Eksik ":" (özellik: değer; formatında olmalı)' });
             } else {
-                html.classList.remove('light');
-                html.classList.add('dark');
-                body.classList.remove('bg-lightBg', 'text-lightText');
-                body.classList.add('bg-corpDark', 'text-gray-100');
-                if(icon1) icon1.className = "fas fa-moon";
-                if(icon2) icon2.className = "fas fa-moon";
+              const [prop, ...rest] = line.split(':');
+              const p = prop.trim();
+              const v = rest.join(':').trim();
+              if (/^colour$/i.test(p)) {
+                marks.set(lineNo, { type: 'err', msg: 'Geçersiz özellik "colour" — doğrusu "color"' });
+              } else if (/#[^0-9a-fA-F;,\s)]+/.test(v)) {
+                marks.set(lineNo, { type: 'err', msg: 'Geçersiz hex renk değeri' });
+              } else if (!line.endsWith(';')) {
+                marks.set(lineNo, { type: 'warn', msg: 'Satır sonunda ";" eksik olabilir' });
+              }
             }
-            localStorage.setItem('huseyin_theme', currentTheme);
-        }
-
-        function toggleTheme() {
-            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            applyTheme();
-        }
-
-        function applyLanguage() {
-            document.getElementById('langText').textContent = currentLang === 'tr' ? 'EN' : 'TR';
-            document.getElementById('langTextMobile').textContent = currentLang === 'tr' ? 'EN' : 'TR';
-            document.getElementById('metaTitle').textContent = translations[currentLang].metaTitle;
-            document.getElementById('aiInitialMsg').textContent = translations[currentLang].ai_welcome;
-
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
-            });
-
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-                const key = el.getAttribute('data-i18n-placeholder');
-                if (translations[currentLang][key]) el.placeholder = translations[currentLang][key];
-            });
-
-            localStorage.setItem('huseyin_lang', currentLang);
-            renderAll();
-        }
-
-        function toggleLanguage() {
-            currentLang = currentLang === 'tr' ? 'en' : 'tr';
-            applyLanguage();
-        }
-
-        function renderAll() {
-            renderServices();
-            renderCalculator();
-            renderAdminList();
-            checkAdminViewState();
-            document.getElementById('statCount').textContent = services.length;
-        }
-
-        function renderServices() {
-            const grid = document.getElementById('servicesGrid');
-            grid.innerHTML = '';
-            services.forEach(s => {
-                const btnText = currentLang === 'tr' ? 'Teklif Al' : 'Get Quote';
-                grid.innerHTML += `
-                    <div class="corp-box p-8 rounded-2xl flex flex-col justify-between">
-                        <div>
-                            <div class="w-14 h-14 rounded-xl bg-corpBlue/10 text-corpLightBlue flex items-center justify-center text-2xl mb-6">
-                                <i class="${s.icon || 'fas fa-cogs'}"></i>
-                            </div>
-                            <h3 class="text-2xl font-bold mb-3">${s.title}</h3>
-                            <p class="text-corpGray mb-6 text-sm">${s.desc}</p>
-                        </div>
-                        <div>
-                            <div class="text-3xl font-extrabold text-corpLightBlue mb-6">${s.price}</div>
-                            <a href="#contact" class="block text-center py-3 rounded-xl bg-corpBlue/10 text-corpLightBlue font-bold hover:bg-corpBlue hover:text-white transition">${btnText}</a>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        function renderCalculator() {
-            const calcList = document.getElementById('calculatorList');
-            calcList.innerHTML = '';
-            services.forEach((s) => {
-                const numericPrice = parseInt(s.price.replace(/[^0-9]/g, '')) || 0;
-                calcList.innerHTML += `
-                    <label class="flex items-center justify-between p-4 rounded-xl corp-box cursor-pointer transition">
-                        <div class="flex items-center gap-3">
-                            <input type="checkbox" data-price="${numericPrice}" class="calc-checkbox w-5 h-5 accent-corpBlue rounded">
-                            <span class="font-medium">${s.title}</span>
-                        </div>
-                        <span class="text-corpLightBlue font-bold">${s.price}</span>
-                    </label>
-                `;
-            });
-
-            const checkboxes = document.querySelectorAll('.calc-checkbox');
-            const totalPriceEl = document.getElementById('totalPrice');
-
-            checkboxes.forEach(cb => {
-                cb.addEventListener('change', () => {
-                    let total = 0;
-                    checkboxes.forEach(item => {
-                        if (item.checked) total += parseInt(item.getAttribute('data-price'));
-                    });
-                    const currency = currentLang === 'tr' ? ' TL' : '$';
-                    totalPriceEl.textContent = total.toLocaleString(currentLang === 'tr' ? 'tr-TR' : 'en-US') + currency;
-                });
-            });
-        }
-
-        function renderAdminList() {
-            const adminList = document.getElementById('adminServicesList');
-            adminList.innerHTML = '';
-            services.forEach((s, index) => {
-                adminList.innerHTML += `
-                    <div class="flex items-center justify-between p-4 rounded-xl corp-box gap-4">
-                        <div class="overflow-hidden">
-                            <div class="font-bold truncate">${s.title}</div>
-                            <div class="text-xs text-corpLightBlue">${s.price}</div>
-                        </div>
-                        <div class="flex items-center gap-2 flex-shrink-0">
-                            <button onclick="editService(${index})" class="px-3 py-1.5 rounded-lg bg-corpBlue/10 text-corpLightBlue hover:bg-corpBlue hover:text-white transition text-xs font-bold">
-                                <i class="fas fa-pen"></i> ${currentLang === 'tr' ? 'Düzenle' : 'Edit'}
-                            </button>
-                            <button onclick="deleteService(${s.id})" class="px-3 py-1.5 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition text-xs font-bold">
-                                <i class="fas fa-trash"></i> ${currentLang === 'tr' ? 'Sil' : 'Delete'}
-                            </button>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        function toggleAiChat() {
-            document.getElementById('aiChatWindow').classList.toggle('hidden');
-        }
-
-        function sendAiMessage() {
-            const input = document.getElementById('aiUserInput');
-            const text = input.value.trim();
-            if (!text) return;
-            const msgArea = document.getElementById('aiChatMessages');
-            msgArea.innerHTML += `<div class="bg-corpBlue text-white p-3 rounded-xl max-w-[85%] self-end">${text}</div>`;
-            input.value = '';
-            msgArea.scrollTop = msgArea.scrollHeight;
-
-            setTimeout(() => {
-                let reply = currentLang === 'tr' 
-                    ? "Bu konuda size memnuniyetle yardımcı olurum! Hüseyin Güçlü profesyonel web tasarım ve NFC çözümleri sunmaktadır." 
-                    : "I'll be happy to help you with that! Hüseyin Güçlü offers professional web design and NFC solutions.";
-                msgArea.innerHTML += `<div class="corp-box p-3 rounded-xl max-w-[85%] self-start">${reply}</div>`;
-                msgArea.scrollTop = msgArea.scrollHeight;
-            }, 700);
-        }
-
-        // Secret Trigger Logic
-        let clickCount = 0;
-        document.getElementById('secretTrigger').addEventListener('click', () => {
-            clickCount++;
-            if (clickCount >= 3) {
-                clickCount = 0;
-                openAdminModal();
-            }
-            setTimeout(() => { clickCount = 0; }, 1000);
+          }
         });
 
-        function openAdminModal() {
-            if (isAdminLoggedIn) {
-                document.getElementById('adminPanelSection').scrollIntoView({ behavior: 'smooth' });
+        label('Önizleme');
+        const frame = document.createElement('iframe');
+        frame.className = 'lab-frame'; frame.title = 'CSS önizleme'; frame.setAttribute('sandbox', '');
+        frame.srcdoc = '<!doctype html><meta charset="utf-8"><style>body{font-family:system-ui,sans-serif;margin:16px;}</style><style>' + code.value + '</style>' + extra.value;
+        out.appendChild(frame);
+
+        if (marks.size) {
+          label('Kod kontrolü (hatalı/uyarı satırları)');
+          out.appendChild(codeView(code.value, marks));
+          const hasErr = [...marks.values()].some(m => m.type === 'err');
+          setStatus(hasErr ? 'err' : 'busy', hasErr ? '✕ Hata bulundu' : '⚠ Uyarı var');
+        } else {
+          setStatus('ok', '✓ Güncellendi');
+        }
+      }
+
+      async function runCpp() {
+        out.replaceChildren();
+        setStatus('busy', 'derleniyor…');
+        runBtn.disabled = true;
+
+        try {
+          const r = await fetch(WANDBOX, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              compiler: 'gcc-head',
+              code: code.value,
+              stdin: extra.value,
+              'compiler-option-raw': '-std=c++17\n-Wall',
+              save: false
+            })
+          });
+
+          if (!r.ok) {
+            throw new Error(`Sunucu yanıt vermedi (HTTP ${r.status}).`);
+          }
+
+          const d = await r.json();
+          const cmsg = (d.compiler_message || ((d.compiler_error || '') + (d.compiler_output || ''))).trim();
+          const hasCompileError = d.status !== '0' && !d.program_output && !d.program_error && cmsg;
+          const marks = new Map();
+
+          if (cmsg) {
+            const re = /prog\.[^:]+:(\d+)(?::\d+)?:\s*(error|fatal error|warning):\s*(.+)/gi;
+            let m;
+            while ((m = re.exec(cmsg)) !== null) {
+              const lineNo = parseInt(m[1], 10);
+              const type = m[2].toLowerCase().includes('error') ? 'err' : 'warn';
+              const prev = marks.get(lineNo);
+              if (!prev || type === 'err') {
+                marks.set(lineNo, { type, msg: m[3].trim() });
+              }
+            }
+          }
+
+          if (hasCompileError || /fatal error|\berror:/i.test(cmsg)) {
+            block('err', '✕ Derleme hatası:\n' + (cmsg || 'Bilinmeyen derleme hatası'));
+            if (marks.size) {
+              label('Kod (hatalı satırlar işaretli)');
+              out.appendChild(codeView(code.value, marks));
+            }
+            setStatus('err', '✕ Derleme Hatası');
+          } else {
+            if (cmsg) {
+              label('Derleyici uyarıları');
+              block('out', cmsg);
+            }
+            if (d.program_output) {
+              label('Program çıktısı');
+              block('out', d.program_output);
+            }
+            if (d.program_error) {
+              label('Hata çıktısı (stderr)');
+              block('err', d.program_error);
+            }
+            if (!d.program_output && !d.program_error) {
+              label('Program çıktısı');
+              block('out', '(çıktı yok)');
+            }
+            if (d.status && d.status !== '0') {
+              setStatus('err', `✕ Çıkış kodu: ${d.status}`);
             } else {
-                document.getElementById('adminModal').classList.remove('hidden');
-                document.getElementById('adminPasswordInput').focus();
+              setStatus('ok', '✓ Başarılı');
             }
+          }
+        } catch (e) {
+          block('err', '✕ Bağlantı/API hatası: ' + e.message + '\n(İnternet bağlantını kontrol et veya birkaç saniye sonra tekrar dene.)');
+          setStatus('err', '✕ Hata');
         }
 
-        function closeAdminModal() {
-            document.getElementById('adminModal').classList.add('hidden');
-            document.getElementById('adminPasswordInput').value = '';
+        runBtn.disabled = false;
+      }
+
+      let lang = null; const saved = {};
+      function applyPreset(i) { const p = LANGS[lang].presets[i]; code.value = p.code; extra.value = p.extra || ''; preset.selectedIndex = i; }
+      function setLang(l) {
+        if (lang) saved[lang] = { code: code.value, extra: extra.value, p: preset.selectedIndex };
+        lang = l;
+        tabs.forEach(t => { const on = t.dataset.lab === l; t.classList.toggle('active', on); t.setAttribute('aria-selected', String(on)); });
+        const L = LANGS[l]; titleEl.textContent = L.file; noteEl.textContent = L.note;
+        preset.replaceChildren(...L.presets.map((p, i) => { const o = document.createElement('option'); o.value = i; o.textContent = p.name; return o; }));
+        extraWrap.hidden = !L.extraLabel; extraLabel.textContent = L.extraLabel || '';
+        resetBtn.hidden = l !== 'sql';
+        if (saved[l]) { code.value = saved[l].code; extra.value = saved[l].extra; preset.selectedIndex = saved[l].p; } else applyPreset(0);
+        out.replaceChildren(); setStatus('', '');
+      }
+      tabs.forEach(t => t.addEventListener('click', () => setLang(t.dataset.lab)));
+      preset.addEventListener('change', () => applyPreset(+preset.value));
+      runBtn.addEventListener('click', () => ({ sql: runSql, css: runCss, cpp: runCpp })[lang]());
+      resetBtn.addEventListener('click', () => { db = null; showToast('Veritabanı sıfırlandı'); });
+      code.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ({ sql: runSql, css: runCss, cpp: runCpp })[lang](); }
+      });
+      setLang('sql');
+    })();
+
+    /* ===== Terminal Yazı Efekti ===== */
+    (function () {
+      const target = document.getElementById('typed');
+      const lines = [
+        ' git commit -m "yeni tasarım eklendi"',
+        ' git push origin main',
+        ' nfc.write("google-yorum-standi")',
+        ' qr.generate("dijital-menu")',
+        ' SELECT * FROM projeler;'
+      ];
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { target.textContent = lines[0]; return; }
+      let li = 0, ci = 0, del = false;
+      function tick() {
+        const s = lines[li];
+        if (!del) { ci++; target.textContent = s.slice(0, ci); if (ci === s.length) { del = true; return setTimeout(tick, 1400); } return setTimeout(tick, 45); }
+        ci -= 2;
+        if (ci <= 0) { ci = 0; del = false; li = (li + 1) % lines.length; target.textContent = ''; return setTimeout(tick, 280); }
+        target.textContent = s.slice(0, ci);
+        setTimeout(tick, 18);
+      }
+      tick();
+    })();
+
+    /* ===== Arka Plan Canvas ===== */
+    (function () {
+      const cv = document.getElementById('bg'), ctx = cv.getContext('2d');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const WORDS = ['git commit', 'git push', 'NFC', 'QR', 'SELECT', 'flex', 'grid', '<div>', 'main', 'merge', '.menu', 'tap', '#include', '{ }', 'cout', 'pafta'];
+      let W = 0, H = 0, dpr = 1, t = 0, raf = 0, C = [34, 197, 94];
+      let nodes = [], tokens = [], waves = [], pulses = [];
+      const mouse = { x: -9999, y: -9999 }, LINK = 150, N = 9, CELL = 7;
+      const qr = Array.from({ length: N * N }, () => Math.random() > 0.55);
+      const isFinder = (x, y) => (x < 3 && y < 3) || (x >= N - 3 && y < 3) || (x < 3 && y >= N - 3);
+      function hexToRgb(hex) { hex = hex.replace('#', ''); if (hex.length === 3) hex = hex.split('').map(c => c + c).join(''); const n = parseInt(hex, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+      function refreshColor() { const v = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(); if (v) C = hexToRgb(v); if (reduce) draw(); }
+      window.__bgRefresh = refreshColor;
+      const rgba = a => 'rgba(' + C[0] + ',' + C[1] + ',' + C[2] + ',' + a + ')';
+      function newToken(r) { return { s: WORDS[(Math.random() * WORDS.length) | 0], x: Math.random() * W, y: r ? Math.random() * H : H + 20, v: 0.15 + Math.random() * 0.25, a: 0.07 + Math.random() * 0.1 }; }
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight;
+        cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        nodes = Array.from({ length: Math.max(18, Math.min(60, Math.floor(W * H / 24000))) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3, r: 1.6 + Math.random() * 1.8 }));
+        tokens = Array.from({ length: Math.max(6, Math.floor(W / 150)) }, () => newToken(true));
+        if (reduce) draw();
+      }
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        const sy = (t * 0.6) % (H + 240) - 120;
+        const g = ctx.createLinearGradient(0, sy - 70, 0, sy + 70);
+        g.addColorStop(0, rgba(0)); g.addColorStop(0.5, rgba(0.07)); g.addColorStop(1, rgba(0));
+        ctx.fillStyle = g; ctx.fillRect(0, sy - 70, W, 140);
+        ctx.font = '12px "JetBrains Mono", monospace';
+        for (const k of tokens) { ctx.fillStyle = rgba(k.a); ctx.fillText(k.s, k.x, k.y); if (!reduce) { k.y -= k.v; if (k.y < -20) Object.assign(k, newToken(false)); } }
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          if (!reduce) { a.x += a.vx; a.y += a.vy; if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1; }
+          for (let j = i + 1; j < nodes.length; j++) { const b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < LINK) { ctx.strokeStyle = rgba((1 - d / LINK) * 0.22); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+          const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+          if (dm < 190) { ctx.strokeStyle = rgba((1 - dm / 190) * 0.5); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+          ctx.fillStyle = rgba(0.55); ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.2832); ctx.fill();
         }
-
-        function checkAdminPassword(e) {
-            e.preventDefault();
-            if (document.getElementById('adminPasswordInput').value === '2007') {
-                isAdminLoggedIn = true;
-                sessionStorage.setItem('huseyin_admin_v3', 'true');
-                closeAdminModal();
-                checkAdminViewState();
-                alert(currentLang === 'tr' ? 'Gizli yönetici girişi başarılı!' : 'Admin login successful!');
-                document.getElementById('adminPanelSection').scrollIntoView({ behavior: 'smooth' });
-            } else {
-                alert(currentLang === 'tr' ? 'Hatalı şifre!' : 'Incorrect password!');
-                document.getElementById('adminPasswordInput').value = '';
-            }
+        if (!reduce) {
+          if (t % 70 === 0 && nodes.length) {
+            const a = nodes[(Math.random() * nodes.length) | 0]; let best = null, bd = LINK;
+            for (const b of nodes) { if (b === a) continue; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d < bd) { bd = d; best = b; } }
+            if (best) pulses.push({ a, b: best, p: 0 });
+          }
+          pulses = pulses.filter(u => u.p < 1);
+          for (const u of pulses) { u.p += 0.018; const x = u.a.x + (u.b.x - u.a.x) * u.p, y = u.a.y + (u.b.y - u.a.y) * u.p; ctx.fillStyle = rgba(0.9); ctx.beginPath(); ctx.arc(x, y, 3, 0, 6.2832); ctx.fill(); }
+          if (t % 300 === 0) waves.push({ x: Math.random() * W, y: Math.random() * H, r: 0 });
+          waves = waves.filter(w => w.r < 230);
+          for (const w of waves) { w.r += 1.4; for (let i = 0; i < 3; i++) { const r = w.r - i * 20; if (r <= 0) continue; ctx.strokeStyle = rgba((1 - w.r / 230) * 0.3 * (1 - i * 0.25)); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(w.x, w.y, r, -0.9, 0.9); ctx.stroke(); } }
         }
-
-        function lockAdminPanel() {
-            isAdminLoggedIn = false;
-            sessionStorage.removeItem('huseyin_admin_v3');
-            checkAdminViewState();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (W > 640) {
+          if (!reduce && t % 18 === 0) for (let i = 0; i < 3; i++) { const idx = (Math.random() * qr.length) | 0; if (!isFinder(idx % N, (idx / N) | 0)) qr[idx] = !qr[idx]; }
+          const ox = W - 28 - N * CELL, oy = H - 28 - N * CELL;
+          for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (isFinder(x, y) || qr[y * N + x]) { ctx.fillStyle = rgba(0.16); ctx.fillRect(ox + x * CELL, oy + y * CELL, CELL - 1, CELL - 1); }
         }
-
-        function checkAdminViewState() {
-            const section = document.getElementById('adminPanelSection');
-            if (isAdminLoggedIn) section.classList.remove('hidden');
-            else section.classList.add('hidden');
-        }
-
-        function handleServiceForm(e) {
-            e.preventDefault();
-            const title = document.getElementById('newTitle').value;
-            const price = document.getElementById('newPrice').value;
-            const desc = document.getElementById('newDesc').value;
-            const editIndex = parseInt(document.getElementById('editIndex').value);
-
-            if (editIndex > -1) {
-                services[editIndex].title = title;
-                services[editIndex].price = price;
-                services[editIndex].desc = desc;
-            } else {
-                services.push({ id: Date.now(), title, price, desc, icon: "fas fa-star" });
-            }
-
-            cancelEdit();
-            saveServicesToGitHub();
-        }
-
-        window.editService = function(index) {
-            const s = services[index];
-            document.getElementById('newTitle').value = s.title;
-            document.getElementById('newPrice').value = s.price;
-            document.getElementById('newDesc').value = s.desc;
-            document.getElementById('editIndex').value = index;
-            document.getElementById('adminPanelSection').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        window.cancelEdit = function() {
-            document.getElementById('serviceForm').reset();
-            document.getElementById('editIndex').value = -1;
-        }
-
-        window.deleteService = function(id) {
-            if (confirm(currentLang === 'tr' ? 'Silmek istediğinize emin misiniz?' : 'Are you sure?')) {
-                services = services.filter(s => s.id !== id);
-                cancelEdit();
-                saveServicesToGitHub();
-            }
-        }
-
-        window.resetToDefaults = function() {
-            if (confirm('Fabrika ayarlarına dönülsün mü?')) {
-                services = [...defaultServicesTr];
-                cancelEdit();
-                saveServicesToGitHub();
-            }
-        }
-
-        const menuBtn = document.getElementById('menuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-        mobileLinks.forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
-
-        // Initial setup
-        applyTheme();
-        applyLanguage();
-        fetchServicesFromGitHub();
-    </script>
+      }
+      function loop() { t++; draw(); raf = requestAnimationFrame(loop); }
+      window.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+      window.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+      window.addEventListener('pointerdown', e => { if (!reduce) waves.push({ x: e.clientX, y: e.clientY, r: 0 }); });
+      let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
+      document.addEventListener('visibilitychange', () => { if (reduce) return; if (document.hidden) cancelAnimationFrame(raf); else { cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); } });
+      refreshColor(); resize(); if (!reduce) raf = requestAnimationFrame(loop);
+    })();
+  </script>
 </body>
 </html>
